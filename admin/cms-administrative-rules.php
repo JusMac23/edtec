@@ -1,4 +1,4 @@
-<section id="manage-policy" class="dashboard-section">
+<section id="manage-administrative" class="dashboard-section">
 
     <div class="section-header">
         <h2>Manage Policy and Guidelines Content</h2>

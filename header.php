@@ -43,9 +43,9 @@
 
     /* Left Nav / Email Styling */
     .nav-left { color: var(--accent); } 
-    .email-link { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--accent); font-size: 14px; font-weight: 700; opacity: 0.85; transition: all 0.3s ease; }
-    .email-link:hover { opacity: 1; color: #000080; transform: translateX(3px); }
-    .email-icon { width: 18px; height: 18px; }
+    .email-link { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #000080; font-size: 14px; font-weight: 600; opacity: 0.85; transition: all 0.3s ease; }
+    .email-link:hover { opacity: 1; color: #020277; transform: translateX(3px); }
+    .email-icon { width: 16px; height: 16px; }
 
     /* Right Nav Links Structure */
     .nav-links { display: flex; align-items: center; gap: 1rem; height: 100%; }
@@ -180,7 +180,7 @@
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
-                <span class="email-text"><?= htmlspecialchars($org_email ?? '', ENT_QUOTES, 'UTF-8'); ?></span>
+                <span class="email-text"><?= htmlspecialchars($org_email ?? 'contact@yourdomain.com', ENT_QUOTES, 'UTF-8'); ?></span>
             </a>
         </div>
 
@@ -255,11 +255,6 @@
                         </a>
                     </div>
                 </div>
-            <?php else: ?>
-                <a href="<?= $pathPrefix ?>login.php" class="admin-link-btn" title="Admin Login">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    <span class="btn-text">Admin Portal</span>
-                </a>
             <?php endif; ?>
         </div>
     </div>
@@ -306,8 +301,14 @@
                     </ul>
                 </div>
 
+                <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'administrative-rules.php') echo ' active'; ?>">
+                    <span>Policy Guidelines</span>
+                    <ul<?php if (basename($_SERVER['PHP_SELF']) === 'administrative-rules.php') echo ' class="active"'; ?>>
+                        <li><a href="academic-rules.php"><span class="slash">//</span> Academic Rules</a></li>
+                        <li><a href="administrative-rules.php"><span class="slash">//</span> Administrative Rules</a></li>  
+                    </ul>
+                </div>
                 <a href="contact.php" class="nav-item">Contact Us</a>
-                <a href="policy.php" class="nav-item">Policy Guidelines</a>
             <?php endif; ?>
         </div>
     </nav>

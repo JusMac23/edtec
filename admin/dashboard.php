@@ -754,121 +754,12 @@ if ($db instanceof PDO) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS Administrative Workspace - EDTEC</title>
-    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/index-styles.css">
+    <link rel="stylesheet" href="../css/dashboard-styles.css">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
-<style>
-    body { font-family: 'Poppins', system-ui, sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; }
-    .cms-wrapper { max-width: 1500px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; }
-    .cms-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; border-bottom: 1px solid #e2e8f0; padding-bottom: 24px; flex-wrap: wrap; gap: 20px; }
-    h1 { font-size: 1.85rem; color: #0f172a; font-weight: 700; margin: 0; }
-
-    /* Dashboard Layout Architecture (Horizontal Navbar + Content) */
-    .dashboard-layout { display: flex; flex-direction: column; gap: 30px; }
-    
-    /* Horizontal Navbar Styling */
-    .navbar-menu { width: 100%; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; padding: 12px 16px; box-sizing: border-box; z-index: 10; position: sticky; top: 20px; }
-    .navbar-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-    .navbar-menu li { padding: 10px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: #475569; font-weight: 500; font-size: 0.95rem; transition: all 0.2s ease; white-space: nowrap; }
-    .navbar-menu li:hover { background-color: #f1f5f9; color: #1e293b; }
-    .navbar-menu li.active { background-color: #e0f2fe; color: #0369a1; font-weight: 600; }
-    .navbar-menu li .material-symbols-outlined { font-size: 20px; }
-
-    .dashboard-content { width: 100%; min-width: 0; }
-    .dashboard-section { display: none; animation: fadeIn 0.3s ease; }
-    .dashboard-section.active { display: block; }
-
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 15px; }
-    h2 { font-size: 1.35rem; color: #1e293b; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px; }
-
-    /* Layout Card & Table Architecture */
-    .cms-table-card { background: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e2e8f0; margin-bottom: 40px; }
-    .table-responsive-wrapper { overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
-    .cms-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; min-width: 700px; }
-    .cms-table th { background: #f8fafc; padding: 14px 20px; font-weight: 500; color: #64748b; border-bottom: 1px solid #e2e8f0; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
-    .cms-table td { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; color: #334155; vertical-align: middle; }
-    .cms-table tr:last-child td { border-bottom: none; }
-
-    /* Action Elements & State Badges */
-    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; background: #dcfce7; color: #15803d; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; text-transform: capitalize; }
-    .badge-admin { background-color: #e0f2fe; color: #0369a1; }
-    .badge-user { background-color: #f1f5f9; color: #475569; }
-
-    .action-container { display: flex; gap: 8px; align-items: center; }
-    .action-trash-btn { background: #fef2f2; color: #991b1b; border: 1px solid #fee2e2; padding: 8px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
-    .action-trash-btn:hover { background: #991b1b; color: #ffffff; border-color: #991b1b; }
-    .action-edit-btn { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; padding: 8px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; text-decoration: none; }
-    .action-edit-btn:hover { background: #5b21b6; color: #ffffff; border-color: #5b21b6; }
-
-    .icon-btn.action-accent-btn { background-color: #2563eb; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); transition: background 0.2s ease; }
-    .icon-btn.action-accent-btn:hover { background-color: #1d4ed8; }
-    .icon-btn.action-accent-btn svg { width: 18px; height: 18px; }
-
-    .welcome-badge { color: #64748b; margin-top: 6px; font-size: 0.875rem; }
-    .cms-card-heading { padding: 16px 20px; font-size: 1rem; font-weight: 600; border-bottom: 1px solid #e2e8f0; background: #fafafa; color: #334155; }
-
-    /* Unified System Forms UI Engine */
-    .about-cms-form, .policy-cms-form, .contact-cms-form, .footer-cms-form, .officers-cms-form, .courses-cms-form { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
-    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-size: 0.85rem; font-weight: 500; color: #475569; }
-    .form-group input[type="text"], .form-group input[type="url"], .form-group textarea, .form-group input[type="email"], .form-group input[type="tel"] { font-family: inherit; font-size: 0.9rem; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; color: #1e293b; background-color: #ffffff; box-shadow: inset 0 1px 2px rgba(0,0,0,0.02); transition: border-color 0.15s ease, box-shadow 0.15s ease; width: 100%; box-sizing: border-box; }
-    .form-group input:focus, .form-group textarea:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
-
-    .btn { font-family: inherit; font-size: 0.9rem; font-weight: 500; padding: 10px 20px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; }
-    .btn-primary { background-color: #4f46e5; color: white; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.15); }
-    .btn-primary:hover { background-color: #4338ca; }
-    .btn-secondary { background-color: #f1f5f9; color: #475569; border-color: #cbd5e1; }
-    .btn-secondary:hover { background-color: #e2e8f0; color: #334155; }
-
-    .inline-preview-box { display: flex; align-items: center; gap: 15px; margin-top: 8px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px dashed #cbd5e1; }
-    .inline-preview-box img { width: 80px; height: 55px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0; }
-    .inline-preview-box span { font-size: 0.8rem; color: #64748b; }
-
-    /* Modal System Layout definitions */
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; padding: 20px; }
-    .modal-overlay.active { opacity: 1; pointer-events: auto; }
-    .modal-card { background: white; border-radius: 12px; width: 100%; max-width: 600px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-height: 90vh; display: flex; flex-direction: column; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes slideUp { from { transform: translateY(15px); } to { transform: translateY(0); } }
-    .modal-header { padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-    .modal-header h2 { margin: 0; font-size: 1.25rem; }
-    .modal-close-btn { background: none; border: none; font-size: 1.5rem; color: #94a3b8; cursor: pointer; transition: color 0.15s ease; }
-    .modal-close-btn:hover { color: #475569; }
-    .modal-form { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin: 0; }
-    .modal-actions-footer { border-top: 1px solid #e2e8f0; padding: 16px 24px; display: flex; justify-content: flex-end; gap: 12px; background: #f8fafc; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
-
-    /* Upload Tab Systems */
-    .upload-tabs { display: flex; border-bottom: 1px solid #e2e8f0; gap: 4px; margin-bottom: 10px; }
-    .upload-tabs .tab-btn { background: none; border: none; padding: 8px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 500; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s ease; }
-    .upload-tabs .tab-btn.active { color: #2563eb; border-bottom-color: #2563eb; }
-    .upload-slot { display: none; }
-    .upload-slot.active { display: block; }
-
-    .dropzone-area { border: 2px dashed #cbd5e1; padding: 20px; border-radius: 8px; text-align: center; background: #f8fafc; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .dropzone-area:hover { background: #f1f5f9; border-color: #94a3b8; }
-    .dropzone-icon { width: 28px; height: 28px; color: #64748b; }
-    .dropzone-text { font-size: 0.85rem; font-weight: 500; color: #334155; }
-    .dropzone-hint { font-size: 0.75rem; color: #94a3b8; }
-    .dropzone-area input[type="file"] { display: none; }
-    .file-name-indicator { font-size: 0.8rem; color: #16a34a; margin-top: 6px; font-weight: 500; }
-
-    .flash-alert { padding: 14px 20px; border-radius: 8px; margin: 20px auto 0 auto; max-width: 1160px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 500; border: 1px solid #bbf7d0; background-color: #f0fdf4; color: #166534; animation: fadeIn 0.3s ease; }
-    .flash-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: inherit; line-height: 1; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-
-    @media (max-width: 768px) { 
-        .navbar-menu { position: static; }
-        .navbar-menu ul { flex-direction: column; }
-        .navbar-menu li { width: 100%; box-sizing: border-box; }
-        .form-grid-2 { grid-template-columns: 1fr; gap: 16px; } 
-        .cms-header-row { flex-direction: column; align-items: flex-start; }
-        .icon-btn.action-accent-btn { width: 100%; justify-content: center; }
-    }
-</style>
 
 <body>
 
@@ -931,8 +822,8 @@ if ($db instanceof PDO) {
                     <li data-target="manage-contact">
                         <span class="material-symbols-outlined">contact_page</span>Contact Us
                     </li>
-                    <li data-target="manage-policy">
-                        <span class="material-symbols-outlined">policy</span>Policy Guidelines
+                    <li data-target="manage-administrative">
+                        <span class="material-symbols-outlined">policy</span>Administrative Rules
                     </li>
                     <li data-target="manage-footer">
                         <span class="material-symbols-outlined">page_footer</span>Footer
@@ -965,8 +856,8 @@ if ($db instanceof PDO) {
                     <?php include dirname(__DIR__) . '/admin/cms-contact.php'; ?>
                 </section>
 
-                <section id="manage-policy" class="dashboard-section">
-                    <?php include dirname(__DIR__) . '/admin/cms-policy.php'; ?>
+                <section id="manage-administrative" class="dashboard-section">
+                    <?php include dirname(__DIR__) . '/admin/cms-administrative-rules.php'; ?>
                 </section>
 
                 <section id="system-users" class="dashboard-section">
@@ -1110,5 +1001,6 @@ if ($db instanceof PDO) {
             }
         });
     </script>
+    
 </body>
 </html>
