@@ -7,7 +7,7 @@ chdir(dirname(__DIR__));
 require_once './auth/auth.php';
 
 // Strict Security Fence: Block guests AND non-admins
-if (!isset($userId) || !$userId || ($currentUser['role'] ?? '') !== 'admin') {
+if (!isset($userId) || !$userId || ($currentUser['role'] ?? '') !== 'administrator') {
     
     http_response_code(403); // Forbidden
     
@@ -49,7 +49,6 @@ if (!isset($userId) || !$userId || ($currentUser['role'] ?? '') !== 'admin') {
 
 // Ensure database connection instance is mapped
 $db = $pdo ?? $conn ?? null;
-
 
 // ==========================================
 // CENTRAL CONTROLLER ENGINE BASE STATE
@@ -622,6 +621,7 @@ if ($db instanceof PDO) {
 
 // Safe programmatic fallback values instantiated inside dashboard workspace
 $contactData = [
+    'org_name' => 'Company Name', 
     'org_address' => 'Cubao, Quezon City, Metro Manila, Philippines',
     'org_email' => 'sample@gmail.com',
     'org_contact_number_globe' => 'No Contact Number.',
@@ -629,37 +629,48 @@ $contactData = [
 ];
 
 if ($db instanceof PDO) {
+
     // 1. HANDLE SYNCHRONOUS DATABASE UPDATE
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_contact_cms') {
         try {
-            // Prepare dataset payload
+            // Prepare dataset payload (matching the exact database columns)
             $payload = [
+                ':org_name' => $_POST['org_name'] ?? '',
                 ':org_address' => $_POST['org_address'] ?? '',
                 ':org_email' => $_POST['org_email'] ?? '',
                 ':org_contact_number_globe' => $_POST['org_contact_number_globe'] ?? '',
                 ':org_contact_number_smart' => $_POST['org_contact_number_smart'] ?? '',
             ];
 
-            // Verify if record exists to decide between INSERT or UPDATE
-            $count = $db->query("SELECT COUNT(*) FROM cms_contact_page")->fetchColumn();
+            // Check if record exists and grab its ID
+            $check = $db->query("SELECT org_id FROM cms_contact_page LIMIT 1")->fetch(PDO::FETCH_ASSOC);
 
-            if ($count == 0) {
+            if (!$check) {
                 $sql = "INSERT INTO cms_contact_page (
-                            org_address, org_email, org_contact_number_globe, org_contact_number_smart
+                            org_name, org_address, org_email, org_contact_number_globe, org_contact_number_smart
                         ) VALUES (
-                            :org_address, :org_email, :org_contact_number_globe, :org_contact_number_smart
+                            :org_name, :org_address, :org_email, :org_contact_number_globe, :org_contact_number_smart
                         )";
+                $stmt = $db->prepare($sql);
+                $stmt->execute($payload);
             } else {
+                // Safely update specific row using Primary Key instead of LIMIT 1
+                $payload[':org_id'] = $check['org_id'];
                 $sql = "UPDATE cms_contact_page SET 
-                            org_address = :org_address, org_email = :org_email, org_contact_number_globe = :org_contact_number_globe, org_contact_number_smart = :org_contact_number_smart
-                        LIMIT 1";
+                            org_name = :org_name, 
+                            org_address = :org_address, 
+                            org_email = :org_email, 
+                            org_contact_number_globe = :org_contact_number_globe, 
+                            org_contact_number_smart = :org_contact_number_smart
+                        WHERE org_id = :org_id";
+                $stmt = $db->prepare($sql);
+                $stmt->execute($payload);
             }
 
-            $stmt = $db->prepare($sql);
-            $stmt->execute($payload);
             $messageSuccess = "Contact information updated and synchronized successfully!";
         } catch (PDOException $e) {
-            $messageError = "Database Error: " . htmlspecialchars($e->getMessage()) . " Please check your input and try again.";
+            // This will now print the exact database error in red
+            $messageError = "Database Error: " . htmlspecialchars($e->getMessage());
         }
     }
 
@@ -754,8 +765,8 @@ if ($db instanceof PDO) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS Administrative Workspace - EDTEC</title>
-    <link rel="stylesheet" href="../css/index-styles.css">
-    <link rel="stylesheet" href="../css/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">

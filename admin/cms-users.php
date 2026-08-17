@@ -40,7 +40,7 @@
                                 <td style="font-weight: 600; color: #0f172a;"><?= htmlspecialchars(($userProfileItem['first_name'] ?? '') . ' ' . ($userProfileItem['last_name'] ?? '')) ?></td>
                                 <td style="color: #475569;"><?= htmlspecialchars($userProfileItem['email'] ?? '') ?></td>
                                 <td>
-                                    <span class="badge badge-<?= (($userProfileItem['role'] ?? '') === 'admin') ? 'admin' : 'user' ?>">
+                                    <span class="badge badge-<?= (($userProfileItem['role'] ?? '') === 'administrator') ? 'administrator' : 'subscriber' ?>">
                                         <?= htmlspecialchars($userProfileItem['role'] ?? 'user') ?>
                                     </span>
                                 </td>
@@ -119,7 +119,7 @@
                         <?php else: ?>
                             <select id="role" name="role" required>
                                 <option value="subscriber" <?= (isset($_POST['role']) && $_POST['role'] === 'subscriber') ? 'selected' : '' ?>>Subscriber</option>
-                                <option value="admin" <?= (isset($_POST['role']) && $_POST['role'] === 'admin') ? 'selected' : '' ?>>Administrator</option>
+                                <option value="administrator" <?= (isset($_POST['role']) && $_POST['role'] === 'administrator') ? 'selected' : '' ?>>Administrator</option>
                             </select>
                         <?php endif; ?>
                     </div>
@@ -156,6 +156,11 @@
 </section>
 
 <style>
+
+    /*  ==============================
+        Modal Styling
+    =================================*/
+
     /* User Modal Overlay Styling */
     .user-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .user-modal-overlay.active { opacity: 1; pointer-events: auto; }
@@ -163,6 +168,13 @@
     /* User Modal Card */
     .user-modal-card { background-color: #ffffff; width: 100%; max-width: 580px; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); border: 1px solid #e2e8f0; overflow: hidden; transform: scale(0.95); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
     .user-modal-overlay.active .user-modal-card { transform: scale(1); }
+
+    /* Action Elements & State Badges */
+    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; background: #dcfce7; color: #15803d; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; text-transform: capitalize; }
+    .badge-administrator, .badge-subscriber { background-color: #e0f2fe; color: #0369a1; }
+    .badge-user { background-color: #f1f5f9; color: #475569; }
+
 
     /* Modal Header */
     .user-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid #f1f5f9; background-color: #f8fafc; }

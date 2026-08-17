@@ -138,6 +138,11 @@
 </section>
 
 <style>
+
+    /* ==============================
+    Modal Styling
+    =================================*/
+
     /* Article Modal Overlay Styling */
     .article-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .article-modal-overlay.active { opacity: 1; pointer-events: auto; }

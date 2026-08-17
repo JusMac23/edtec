@@ -1,0 +1,224 @@
+<style>
+    /* ==========================================================================
+       DASHBOARD CMS THEME ENGINE (Light & Dark Modes)
+       ========================================================================== */
+    :root {
+        --dash-bg: #f8fafc;
+        --dash-card-bg: #ffffff;
+        --dash-card-subtle-bg: #fafafa;
+        --dash-text-main: #1e293b;
+        --dash-text-heading: #0f172a;
+        --dash-text-muted: #64748b;
+        --dash-text-subtle: #475569;
+        --dash-text-td: #334155;
+        --dash-border: #e2e8f0;
+        --dash-border-subtle: #f1f5f9;
+        --dash-border-input: #cbd5e1;
+        --dash-shadow: rgba(0, 0, 0, 0.05);
+        
+        /* Navigation State Tokens */
+        --dash-nav-hover-bg: #f1f5f9;
+        --dash-nav-hover-text: #1e293b;
+        --dash-nav-active-bg: #e0f2fe;
+        --dash-nav-active-text: #0369a1;
+
+        /* Form Inputs & Secondary Actions */
+        --dash-input-bg: #ffffff;
+        --dash-btn-sec-bg: #f1f5f9;
+        --dash-btn-sec-text: #475569;
+        --dash-btn-sec-border: #cbd5e1;
+        --dash-btn-sec-hover-bg: #e2e8f0;
+        --dash-btn-sec-hover-text: #334155;
+
+        /* Badges & Actions */
+        --dash-status-green-bg: #dcfce7;
+        --dash-status-green-text: #15803d;
+        --dash-badge-sub-bg: #e0f2fe;
+        --dash-badge-sub-text: #0369a1;
+        --dash-badge-user-bg: #f1f5f9;
+        --dash-badge-user-text: #475569;
+
+        --dash-trash-bg: #fef2f2;
+        --dash-trash-text: #991b1b;
+        --dash-trash-border: #fee2e2;
+        
+        --dash-edit-bg: #f5f3ff;
+        --dash-edit-text: #5b21b6;
+        --dash-edit-border: #ddd6fe;
+
+        /* Modals & Dropzones */
+        --dash-modal-overlay: rgba(15, 23, 42, 0.4);
+        --dash-modal-shadow: rgba(0, 0, 0, 0.1);
+        --dash-close-btn: #94a3b8;
+        --dash-close-btn-hover: #475569;
+
+        /* Alerts */
+        --dash-alert-bg: #f0fdf4;
+        --dash-alert-border: #bbf7d0;
+        --dash-alert-text: #166534;
+    }
+
+    [data-theme="dark"] {
+        --dash-bg: #0f172a;
+        --dash-card-bg: #1e293b;
+        --dash-card-subtle-bg: #0f172a;
+        --dash-text-main: #f8fafc;
+        --dash-text-heading: #ffffff;
+        --dash-text-muted: #94a3b8;
+        --dash-text-subtle: #cbd5e1;
+        --dash-text-td: #e2e8f0;
+        --dash-border: #334155;
+        --dash-border-subtle: #1e293b;
+        --dash-border-input: #475569;
+        --dash-shadow: rgba(0, 0, 0, 0.4);
+
+        /* Navigation State Tokens */
+        --dash-nav-hover-bg: #334155;
+        --dash-nav-hover-text: #f8fafc;
+        --dash-nav-active-bg: rgba(3, 105, 161, 0.25);
+        --dash-nav-active-text: #38bdf8;
+
+        /* Form Inputs & Secondary Actions */
+        --dash-input-bg: #0f172a;
+        --dash-btn-sec-bg: #334155;
+        --dash-btn-sec-text: #e2e8f0;
+        --dash-btn-sec-border: #475569;
+        --dash-btn-sec-hover-bg: #475569;
+        --dash-btn-sec-hover-text: #ffffff;
+
+        /* Badges & Actions */
+        --dash-status-green-bg: rgba(34, 197, 94, 0.15);
+        --dash-status-green-text: #4ade80;
+        --dash-badge-sub-bg: rgba(56, 189, 248, 0.15);
+        --dash-badge-sub-text: #38bdf8;
+        --dash-badge-user-bg: #334155;
+        --dash-badge-user-text: #cbd5e1;
+
+        --dash-trash-bg: rgba(239, 68, 68, 0.15);
+        --dash-trash-text: #fca5a5;
+        --dash-trash-border: rgba(239, 68, 68, 0.3);
+
+        --dash-edit-bg: rgba(139, 92, 246, 0.15);
+        --dash-edit-text: #c4b5fd;
+        --dash-edit-border: rgba(139, 92, 246, 0.3);
+
+        /* Modals & Dropzones */
+        --dash-modal-overlay: rgba(0, 0, 0, 0.7);
+        --dash-modal-shadow: rgba(0, 0, 0, 0.5);
+        --dash-close-btn: #64748b;
+        --dash-close-btn-hover: #cbd5e1;
+
+        /* Alerts */
+        --dash-alert-bg: rgba(34, 197, 94, 0.1);
+        --dash-alert-border: rgba(34, 197, 94, 0.3);
+        --dash-alert-text: #86efac;
+    }
+
+    body { font-family: 'Poppins', system-ui, sans-serif; background-color: var(--dash-bg); color: var(--dash-text-main); margin: 0; transition: background-color 0.3s ease, color 0.3s ease; }
+    .cms-wrapper { max-width: 1500px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; }
+    .cms-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; border-bottom: 1px solid var(--dash-border); padding-bottom: 24px; flex-wrap: wrap; gap: 20px; transition: border-color 0.3s ease; }
+    h1 { font-size: 1.85rem; color: var(--dash-text-heading); font-weight: 700; margin: 0; transition: color 0.3s ease; }
+
+    /* Dashboard Layout Architecture (Horizontal Navbar + Content) */
+    .dashboard-layout { display: flex; flex-direction: column; gap: 30px; }
+
+    /* Horizontal Navbar Styling */
+    .navbar-menu { width: 100%; background: var(--dash-card-bg); border-radius: 12px; box-shadow: 0 4px 6px -1px var(--dash-shadow); border: 1px solid var(--dash-border); padding: 12px 16px; box-sizing: border-box; z-index: 10; position: sticky; top: 20px; transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+    .navbar-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .navbar-menu li { padding: 10px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--dash-text-subtle); font-weight: 500; font-size: 0.95rem; transition: all 0.2s ease; white-space: nowrap; }
+    .navbar-menu li:hover { background-color: var(--dash-nav-hover-bg); color: var(--dash-nav-hover-text); }
+    .navbar-menu li.active { background-color: var(--dash-nav-active-bg); color: var(--dash-nav-active-text); font-weight: 600; }
+    .navbar-menu li .material-symbols-outlined { font-size: 20px; }
+
+    .dashboard-content { width: 100%; min-width: 0; }
+    .dashboard-section { display: none; animation: fadeIn 0.3s ease; }
+    .dashboard-section.active { display: block; }
+
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 15px; }
+    h2 { font-size: 1.35rem; color: var(--dash-text-main); font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px; transition: color 0.3s ease; }
+
+    /* Layout Card & Table Architecture */
+    .cms-table-card { background: var(--dash-card-bg); border-radius: 12px; box-shadow: 0 4px 6px -1px var(--dash-shadow), 0 2px 4px -2px var(--dash-shadow); overflow: hidden; border: 1px solid var(--dash-border); margin-bottom: 40px; transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+    .table-responsive-wrapper { overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
+    .cms-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; min-width: 700px; }
+    .cms-table th { background: var(--dash-card-subtle-bg); padding: 14px 20px; font-weight: 500; color: var(--dash-text-muted); border-bottom: 1px solid var(--dash-border); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+    .cms-table td { padding: 16px 20px; border-bottom: 1px solid var(--dash-border-subtle); color: var(--dash-text-td); vertical-align: middle; transition: border-color 0.3s ease, color 0.3s ease; }
+    .cms-table tr:last-child td { border-bottom: none; }
+
+    /* Action Elements & State Badges */
+    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; background: var(--dash-status-green-bg); color: var(--dash-status-green-text); transition: all 0.3s ease; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; text-transform: capitalize; transition: all 0.3s ease; }
+    .badge-administrator, .badge-subscriber { background-color: var(--dash-badge-sub-bg); color: var(--dash-badge-sub-text); }
+    .badge-user { background-color: var(--dash-badge-user-bg); color: var(--dash-badge-user-text); }
+
+    .action-container { display: flex; gap: 8px; align-items: center; }
+    .action-trash-btn { background: var(--dash-trash-bg); color: var(--dash-trash-text); border: 1px solid var(--dash-trash-border); padding: 8px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+    .action-trash-btn:hover { background: #991b1b; color: #ffffff; border-color: #991b1b; }
+    .action-edit-btn { background: var(--dash-edit-bg); color: var(--dash-edit-text); border: 1px solid var(--dash-edit-border); padding: 8px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; text-decoration: none; }
+    .action-edit-btn:hover { background: #5b21b6; color: #ffffff; border-color: #5b21b6; }
+
+    .icon-btn.action-accent-btn { background-color: #2563eb; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); transition: background 0.2s ease; }
+    .icon-btn.action-accent-btn:hover { background-color: #1d4ed8; }
+    .icon-btn.action-accent-btn svg { width: 18px; height: 18px; }
+
+    .welcome-badge { color: var(--dash-text-muted); margin-top: 6px; font-size: 0.875rem; transition: color 0.3s ease; }
+    .cms-card-heading { padding: 16px 20px; font-size: 1rem; font-weight: 600; border-bottom: 1px solid var(--dash-border); background: var(--dash-card-subtle-bg); color: var(--dash-text-td); transition: all 0.3s ease; }
+
+    /* Unified System Forms UI Engine */
+    .about-cms-form, .policy-cms-form, .contact-cms-form, .footer-cms-form, .officers-cms-form, .courses-cms-form { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.85rem; font-weight: 500; color: var(--dash-text-subtle); transition: color 0.3s ease; }
+    .form-group input[type="text"], .form-group input[type="url"], .form-group textarea, .form-group input[type="email"], .form-group input[type="tel"] { font-family: inherit; font-size: 0.9rem; padding: 10px 14px; border: 1px solid var(--dash-border-input); border-radius: 6px; color: var(--dash-text-main); background-color: var(--dash-input-bg); box-shadow: inset 0 1px 2px var(--dash-shadow); transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease, color 0.3s ease; width: 100%; box-sizing: border-box; }
+    .form-group input:focus, .form-group textarea:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+
+    .btn { font-family: inherit; font-size: 0.9rem; font-weight: 500; padding: 10px 20px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; }
+    .btn-primary { background-color: #4f46e5; color: white; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.15); }
+    .btn-primary:hover { background-color: #4338ca; }
+    .btn-secondary { background-color: var(--dash-btn-sec-bg); color: var(--dash-btn-sec-text); border-color: var(--dash-btn-sec-border); transition: all 0.3s ease; }
+    .btn-secondary:hover { background-color: var(--dash-btn-sec-hover-bg); color: var(--dash-btn-sec-hover-text); }
+
+    .inline-preview-box { display: flex; align-items: center; gap: 15px; margin-top: 8px; background: var(--dash-card-subtle-bg); padding: 12px; border-radius: 8px; border: 1px dashed var(--dash-border-input); transition: all 0.3s ease; }
+    .inline-preview-box img { width: 80px; height: 55px; object-fit: cover; border-radius: 6px; border: 1px solid var(--dash-border); }
+    .inline-preview-box span { font-size: 0.8rem; color: var(--dash-text-muted); }
+
+    /* Modal System Layout definitions */
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--dash-modal-overlay); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, background 0.3s ease; padding: 20px; }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-card { background: var(--dash-card-bg); border-radius: 12px; width: 100%; max-width: 600px; box-shadow: 0 20px 25px -5px var(--dash-modal-shadow); max-height: 90vh; display: flex; flex-direction: column; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+    @keyframes slideUp { from { transform: translateY(15px); } to { transform: translateY(0); } }
+    .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--dash-border); display: flex; justify-content: space-between; align-items: center; transition: border-color 0.3s ease; }
+    .modal-header h2 { margin: 0; font-size: 1.25rem; }
+    .modal-close-btn { background: none; border: none; font-size: 1.5rem; color: var(--dash-close-btn); cursor: pointer; transition: color 0.15s ease; }
+    .modal-close-btn:hover { color: var(--dash-close-btn-hover); }
+    .modal-form { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin: 0; }
+    .modal-actions-footer { border-top: 1px solid var(--dash-border); padding: 16px 24px; display: flex; justify-content: flex-end; gap: 12px; background: var(--dash-card-subtle-bg); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; transition: all 0.3s ease; }
+
+    /* Upload Tab Systems */
+    .upload-tabs { display: flex; border-bottom: 1px solid var(--dash-border); gap: 4px; margin-bottom: 10px; transition: border-color 0.3s ease; }
+    .upload-tabs .tab-btn { background: none; border: none; padding: 8px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 500; color: var(--dash-text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s ease; }
+    .upload-tabs .tab-btn.active { color: #2563eb; border-bottom-color: #2563eb; }
+    .upload-slot { display: none; }
+    .upload-slot.active { display: block; }
+
+    .dropzone-area { border: 2px dashed var(--dash-border-input); padding: 20px; border-radius: 8px; text-align: center; background: var(--dash-card-subtle-bg); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.3s ease; }
+    .dropzone-area:hover { background: var(--dash-nav-hover-bg); border-color: var(--dash-close-btn); }
+    .dropzone-icon { width: 28px; height: 28px; color: var(--dash-text-muted); }
+    .dropzone-text { font-size: 0.85rem; font-weight: 500; color: var(--dash-text-td); }
+    .dropzone-hint { font-size: 0.75rem; color: var(--dash-text-muted); }
+    .dropzone-area input[type="file"] { display: none; }
+    .file-name-indicator { font-size: 0.8rem; color: #16a34a; margin-top: 6px; font-weight: 500; }
+
+    .flash-alert { padding: 14px 20px; border-radius: 8px; margin: 20px auto 0 auto; max-width: 1160px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 500; border: 1px solid var(--dash-alert-border); background-color: var(--dash-alert-bg); color: var(--dash-alert-text); animation: fadeIn 0.3s ease; transition: all 0.3s ease; }
+    .flash-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: inherit; line-height: 1; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) { 
+        .navbar-menu { position: static; }
+        .navbar-menu ul { flex-direction: column; }
+        .navbar-menu li { width: 100%; box-sizing: border-box; }
+        .form-grid-2 { grid-template-columns: 1fr; gap: 16px; } 
+        .cms-header-row { flex-direction: column; align-items: flex-start; }
+        .icon-btn.action-accent-btn { width: 100%; justify-content: center; }
+    }
+</style>

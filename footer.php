@@ -25,33 +25,60 @@ if (file_exists($footerJsonPath)) {
 ?>
 
 <style>
+    /* Footer Dark & Light Theme Variables */
+    :root {
+        --footer-bg: var(--accent, #000080);
+        --footer-text: #ffffff;
+        --footer-text-subtle: rgba(255, 255, 255, 0.85);
+        --footer-shadow: rgba(0, 0, 0, 0.1);
+        --footer-icon-bg: rgba(255, 255, 255, 0.15);
+        --footer-icon-hover-bg: #ffffff;
+        --footer-icon-hover-border: #ffffff;
+        --footer-icon-shadow: rgba(0, 0, 0, 0.1);
+        --footer-icon-hover-shadow: rgba(0, 0, 0, 0.2);
+        --footer-twitter-hover: #000000;
+    }
+
+    [data-theme="dark"] {
+        --footer-bg: #111827;
+        --footer-text: #F3F4F6;
+        --footer-text-subtle: #9CA3AF;
+        --footer-shadow: rgba(0, 0, 0, 0.5);
+        --footer-icon-bg: #1F2937;
+        --footer-icon-hover-bg: #374151;
+        --footer-icon-hover-border: #4B5563;
+        --footer-icon-shadow: rgba(0, 0, 0, 0.4);
+        --footer-icon-hover-shadow: rgba(0, 0, 0, 0.6);
+        --footer-twitter-hover: #ffffff;
+    }
+
     /* Footer Layout Base */
-    footer { background-color: var(--accent); padding: 3rem 2rem; text-align: center; color: #ffffff; font-size: 0.95rem; font-weight: 500; width: 100%; box-sizing: border-box; margin-top: auto; box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+    footer { background-color: var(--footer-bg); padding: 3rem 2rem; text-align: center; color: var(--footer-text); font-size: 0.95rem; font-weight: 500; width: 100%; box-sizing: border-box; margin-top: auto; box-shadow: 0 -4px 20px var(--footer-shadow); display: flex; flex-direction: column; align-items: center; gap: 2rem; transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
     
     /* Footer Info Block */
     .footer-info { max-width: 600px; }
     /* Copyright & Blog Name */
-    .footer-info p { margin: 0 0 0.5rem 0; color: #ffffff; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
+    .footer-info p { margin: 0 0 0.5rem 0; color: var(--footer-text); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; transition: color 0.3s ease; }
     /* Footer Fallback Text Description */
-    .footer-info span { display: block; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); font-weight: 500; line-height: 1.5; }
+    .footer-info span { display: block; font-size: 0.9rem; color: var(--footer-text-subtle); font-weight: 500; line-height: 1.5; transition: color 0.3s ease; }
     
     /* Social Media Section */
     .footer-socials { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
     /* Follow Us Section Title */
-    .footer-socials-title { color: #ffffff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
+    .footer-socials-title { color: var(--footer-text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; transition: color 0.3s ease; }
     /* Social Icons Horizontal Flex Container */
     .social-icons-wrapper { display: flex; gap: 1.5rem; }
     
     /* Social Action Buttons */
-    .social-icon { color: #ffffff; background-color: rgba(255, 255, 255, 0.15); border: 2px solid transparent; border-radius: 50%; padding: 0.65rem; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+    .social-icon { color: var(--footer-text); background-color: var(--footer-icon-bg); border: 2px solid transparent; border-radius: 50%; padding: 0.65rem; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px var(--footer-icon-shadow); }
     /* Global Tactical Icon Hover Scaling Effect */
-    .social-icon:hover { transform: translateY(-5px) scale(1.15); background-color: #ffffff; border-color: #ffffff; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+    .social-icon:hover { transform: translateY(-5px) scale(1.15); background-color: var(--footer-icon-hover-bg); border-color: var(--footer-icon-hover-border); box-shadow: 0 8px 20px var(--footer-icon-hover-shadow); }
     
     /* Brand Color Transitions */
     .social-icon.facebook:hover { color: #1877F2; }
     .social-icon.youtube:hover { color: #FF0000; }
     .social-icon.instagram:hover { color: #E4405F; }
-    .social-icon.twitter:hover { color: #000000; } 
+    .social-icon.twitter:hover { color: var(--footer-twitter-hover); } 
     
     /* SVG & Media Queries */
     .social-icon svg { width: 22px; height: 22px; fill: currentColor; }
