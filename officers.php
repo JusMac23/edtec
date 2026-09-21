@@ -55,81 +55,99 @@ if ($pdo_conn) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Officers</title>
-    <link rel="stylesheet" href="./css/index.css">
+    <title>Academy Officers - EDTEC Academy</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
     <style>
-        /* Modern CSS Variables Design System */
+        /* Modern Design System Variables */
         :root {
-            --bg-primary: #f8fafc;
-            --bg-surface: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --accent: #1e40af;
-            --accent-light: #eff6ff;
+            --page-bg: #f8fafc;
+            --card-bg: #ffffff;
             --card-border: rgba(226, 232, 240, 0.8);
-            --radius-lg: 20px;
-            --radius-md: 12px;
+            --text-main: #0f172a;
+            --text-subtle: #64748b;
+            --accent-primary: #4f46e5;
+            --accent-primary-hover: #4338ca;
+            --accent-amber: #f59e0b;
+            --badge-bg: rgba(79, 70, 229, 0.08);
+            --badge-border: rgba(79, 70, 229, 0.2);
+            --badge-text: #4f46e5;
             --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 16px -6px rgba(15, 23, 42, 0.08);
-            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
         }
 
         [data-theme="dark"], body.dark {
-            --bg-primary: #0f172a;
-            --bg-surface: #1e293b;
+            --page-bg: #020617;
+            --card-bg: #0f172a;
+            --card-border: rgba(255, 255, 255, 0.08);
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #3b82f6;
-            --accent-light: rgba(59, 130, 246, 0.1);
-            --card-border: rgba(51, 65, 85, 0.5);
-            --shadow-md: 0 20px 30px -10px rgba(0, 0, 0, 0.3);
+            --text-subtle: #94a3b8;
+            --accent-primary: #6366f1;
+            --accent-primary-hover: #818cf8;
+            --accent-amber: #fbbf24;
+            --badge-bg: rgba(99, 102, 241, 0.15);
+            --badge-border: rgba(99, 102, 241, 0.3);
+            --badge-text: #a5b4fc;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
         }
 
-        /* Base Resets & Global Smoothness */
-        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-primary); color: var(--text-main); margin: 0; padding: 0; transition: background-color 0.3s ease, color 0.3s ease; }
-        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+        html, body { margin: 0; padding: 0; width: 100%; height: auto; overflow-x: hidden; overflow-y: auto; }
+        body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }
 
-        /* Layout Architecture */
-        .officers-container { width: 100%; max-width: 1300px; margin: 0 auto; padding: 5rem 2rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 5rem; animation: containerFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        /* Hero Banner */
+        .hero-banner { position: relative; z-index: 1; width: 100%; padding: 4.5rem 1.5rem 3rem; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; box-sizing: border-box; }
+        .hero-banner-content { max-width: 900px; margin: 0 auto; }
+        .hero-banner span.section-tag { color: var(--accent-amber); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .hero-banner h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.2; }
+        .hero-banner p { font-size: 1.1rem; color: var(--text-subtle); margin: 0; line-height: 1.6; }
 
-        /* Category Sub-containers */
-        .bot-container, .ofad-container, .tit-container { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem; width: 100%; }
-        .officers-container h1 { font-size: 2.25rem; font-weight: 800; color: var(--accent); margin: 0; letter-spacing: -0.03em; text-align: center; position: relative; padding-bottom: 0.5rem; }
-        .officers-container h1::before { content: ''; position: absolute; left: 50%; bottom: 0; top: auto; transform: translateX(-50%); height: 4px; width: 60px; background: var(--accent); border-radius: 4px; }
+        /* Main Container */
+        main.officers-wrapper { position: relative; z-index: 2; flex: 1; max-width: 1250px; width: 100%; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 4.5rem; }
 
-        /* Responsive Grid Framework */
-        .officers-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 320px)); justify-content: center; gap: 2.5rem; width: 100%; }
+        /* Group Sections */
+        .officer-group { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; width: 100%; }
+        .category-header { text-align: center; position: relative; }
+        .category-header h2 { font-size: clamp(1.65rem, 3.5vw, 2.25rem); font-weight: 800; color: var(--text-main); margin: 0; letter-spacing: -0.02em; position: relative; padding-bottom: 0.75rem; }
+        .category-header h2::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 4px; width: 50px; background: linear-gradient(90deg, var(--accent-primary), var(--accent-amber)); border-radius: 9999px; }
 
-        /* Modernized Profile Cards */
-        .officer-card { background: var(--bg-surface); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 2.5rem 2rem; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; width: 100%; box-sizing: border-box; }
-        .officer-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+        /* Officers Grid */
+        .officers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 320px)); justify-content: center; gap: 2rem; width: 100%; }
 
-        /* Dynamic Visual Accent Ring around Avatar */
-        .officers-photo-placeholder { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #6366f1); padding: 4px; box-shadow: 0 8px 20px -6px rgba(0,0,0,0.15); margin-bottom: 1.75rem; transition: var(--transition); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .officer-card:hover .officers-photo-placeholder { transform: scale(1.05) rotate(2deg); }
-        .officers-photo-placeholder img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: var(--bg-surface); }
-        .officers-photo-placeholder span { font-size: 8.0rem; color: #ffffff; font-weight: 500; padding: 1rem; text-align: center; line-height: 1.3; }
+        /* Officer Card */
+        .officer-card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 2.5rem 1.75rem; box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; position: relative; overflow: hidden; }
+        .officer-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: rgba(99, 102, 241, 0.4); }
 
-        /* Profile Typography */
-        .officer-card h2 { font-size: 1.35rem; font-weight: 700; margin: 0 0 0.5rem 0; color: var(--text-main); letter-spacing: -0.01em; line-height: 1.3; }
-        .officer-card .position-tag { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); background: var(--accent-light); padding: 0.4rem 1.2rem; border-radius: 30px; display: inline-block; }
+        /* Avatar Styling */
+        .officer-photo-ring { width: 130px; height: 130px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-amber)); padding: 3.5px; box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; transition: transform 0.3s ease; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .officer-card:hover .officer-photo-ring { transform: scale(1.04); }
+        .officer-photo-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background-color: var(--page-bg); }
+        .officer-photo-placeholder-icon { width: 100%; height: 100%; border-radius: 50%; background-color: var(--page-bg); display: flex; align-items: center; justify-content: center; color: var(--text-subtle); }
+        .officer-photo-placeholder-icon span { font-size: 3.5rem; }
 
-        /* Smooth Responsiveness Adjustments */
-        @media screen and (max-width: 1024px) { 
-            .officers-container { padding: 4rem 1.5rem; gap: 4rem; } 
-            .officers-container h1 { font-size: 1.85rem; } 
-        }
-        @media screen and (max-width: 600px) { 
-            .officers-container { padding: 3rem 1rem; gap: 3rem; } 
-            .officers-section { grid-template-columns: 1fr; gap: 1.5rem; } 
-            .officer-card { padding: 2rem 1.5rem; } 
+        /* Card Details */
+        .officer-card h3 { font-size: 1.25rem; font-weight: 700; margin: 0 0 0.65rem 0; color: var(--text-main); letter-spacing: -0.01em; line-height: 1.35; }
+        .position-badge { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--badge-text); background-color: var(--badge-bg); border: 1px solid var(--badge-border); padding: 0.4rem 1rem; border-radius: 9999px; display: inline-block; line-height: 1.2; }
+        .empty-group-msg { color: var(--text-subtle); font-size: 0.975rem; margin: 1rem 0; }
+
+        /* Non-blocking Keyframe Animation */
+        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: none; } }
+        .animate-fade-in { animation: containerFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Responsive Breakpoints */
+        @media screen and (max-width: 768px) {
+            .hero-banner { padding: 3.5rem 1rem 2rem; }
+            main.officers-wrapper { padding: 2.5rem 1rem 4rem; gap: 3rem; }
+            .officers-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .officer-card { padding: 2rem 1.25rem; }
         }
     </style>
 </head>
@@ -137,45 +155,58 @@ if ($pdo_conn) {
 
     <?php include("header.php"); ?>
 
-    <div id="officers" class="officers-container">
+    <!-- Hero Header Banner -->
+    <section class="hero-banner animate-fade-in">
+        <div class="hero-banner-content">
+            <span class="section-tag">// LEADERSHIP & FACULTY</span>
+            <h1>Academy Officers</h1>
+            <p>Meet the visionary leaders, administrative officers, and dedicated instructors guiding EDTEC Academy toward academic and technological excellence.</p>
+        </div>
+    </section>
 
-        <div class="bot-container">
-            <h1>Board of Trustees</h1>
-            <section class="officers-section">
+    <!-- Main Content Container -->
+    <main id="officers" class="officers-wrapper">
 
+        <!-- Board of Trustees Section -->
+        <section class="officer-group animate-fade-in">
+            <div class="category-header">
+                <h2>Board of Trustees</h2>
+            </div>
+            <div class="officers-grid">
                 <?php if (!empty($botOfficers)): ?>
                     <?php foreach ($botOfficers as $dbData): 
                         $filteredDbData = array_filter($dbData, function($value) {
                             return $value !== null && $value !== '';
                         });
                         $currentOfficer = array_merge($fallbackData, $filteredDbData);
-                        
-                        // Check for both 'officer_photo' and 'officers_photo' to prevent key mismatch bugs
                         $photoUrl = $currentOfficer['officer_photo'] ?? $currentOfficer['officers_photo'] ?? '';
                     ?>
-                        <div class="officer-card">
-                            <div class="officers-photo-placeholder">
+                        <article class="officer-card">
+                            <div class="officer-photo-ring">
                                 <?php if (!empty($photoUrl)): ?>
                                     <img src="<?= htmlspecialchars($photoUrl, ENT_QUOTES, 'UTF-8') ?>" alt="Officer Photo">
                                 <?php else: ?>
-                                    <span class="material-symbols-outlined">person</span>
+                                    <div class="officer-photo-placeholder-icon">
+                                        <span class="material-symbols-outlined">person</span>
+                                    </div>
                                 <?php endif; ?>
                             </div>
-                            <h2><?= htmlspecialchars(trim(($currentOfficer['officer_firstname'] ?? '') . ' ' . ($currentOfficer['officer_middleinitial'] ?? '') . ' ' . ($currentOfficer['officer_lastname'] ?? '')), ENT_QUOTES, 'UTF-8') ?></h2>
-                            <span class="position-tag"><?= htmlspecialchars($currentOfficer['officer_position'] ?? 'Trustee', ENT_QUOTES, 'UTF-8') ?></span>
-                        </div>
+                            <h3><?= htmlspecialchars(trim(($currentOfficer['officer_firstname'] ?? '') . ' ' . ($currentOfficer['officer_middleinitial'] ?? '') . ' ' . ($currentOfficer['officer_lastname'] ?? '')), ENT_QUOTES, 'UTF-8') ?></h3>
+                            <span class="position-badge"><?= htmlspecialchars($currentOfficer['officer_position'] ?? 'Trustee', ENT_QUOTES, 'UTF-8') ?></span>
+                        </article>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <p style="color: var(--text-muted);">No Board of Trustees profiles active at this time.</p>
+                    <p class="empty-group-msg">No Board of Trustees profiles active at this time.</p>
                 <?php endif; ?>
+            </div>
+        </section>
 
-            </section>
-        </div>
-
-        <div class="ofad-container">
-            <h1>Officers for Administration</h1>
-            <section class="officers-section">
-
+        <!-- Officers for Administration Section -->
+        <section class="officer-group animate-fade-in">
+            <div class="category-header">
+                <h2>Officers for Administration</h2>
+            </div>
+            <div class="officers-grid">
                 <?php if (!empty($ofadOfficers)): ?>
                     <?php foreach ($ofadOfficers as $dbData): 
                         $filteredDbData = array_filter($dbData, function($value) {
@@ -184,29 +215,32 @@ if ($pdo_conn) {
                         $currentOfficer = array_merge($fallbackData, $filteredDbData);
                         $photoUrl = $currentOfficer['officer_photo'] ?? $currentOfficer['officers_photo'] ?? '';
                     ?>
-                        <div class="officer-card">
-                            <div class="officers-photo-placeholder">
+                        <article class="officer-card">
+                            <div class="officer-photo-ring">
                                 <?php if (!empty($photoUrl)): ?>
                                     <img src="<?= htmlspecialchars($photoUrl, ENT_QUOTES, 'UTF-8') ?>" alt="Officer Photo">
                                 <?php else: ?>
-                                    <span class="material-symbols-outlined">person</span>
+                                    <div class="officer-photo-placeholder-icon">
+                                        <span class="material-symbols-outlined">person</span>
+                                    </div>
                                 <?php endif; ?>
                             </div>
-                            <h2><?= htmlspecialchars(trim(($currentOfficer['officer_firstname'] ?? '') . ' ' . ($currentOfficer['officer_middleinitial'] ?? '') . ' ' . ($currentOfficer['officer_lastname'] ?? '')), ENT_QUOTES, 'UTF-8') ?></h2>
-                            <span class="position-tag"><?= htmlspecialchars($currentOfficer['officer_position'] ?? 'Administrator', ENT_QUOTES, 'UTF-8') ?></span>
-                        </div>
+                            <h3><?= htmlspecialchars(trim(($currentOfficer['officer_firstname'] ?? '') . ' ' . ($currentOfficer['officer_middleinitial'] ?? '') . ' ' . ($currentOfficer['officer_lastname'] ?? '')), ENT_QUOTES, 'UTF-8') ?></h3>
+                            <span class="position-badge"><?= htmlspecialchars($currentOfficer['officer_position'] ?? 'Administrator', ENT_QUOTES, 'UTF-8') ?></span>
+                        </article>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <p style="color: var(--text-muted);">No Administration profiles active at this time.</p>
+                    <p class="empty-group-msg">No Administration profiles active at this time.</p>
                 <?php endif; ?>
+            </div>
+        </section>
 
-            </section>
-        </div>
-
-        <div class="tit-container">
-            <h1>Training and Instructions Team</h1>
-            <section class="officers-section">
-
+        <!-- Training and Instruction Team Section -->
+        <section class="officer-group animate-fade-in">
+            <div class="category-header">
+                <h2>Training and Instruction Team</h2>
+            </div>
+            <div class="officers-grid">
                 <?php if (!empty($titOfficers)): ?>
                     <?php foreach ($titOfficers as $dbData): 
                         $filteredDbData = array_filter($dbData, function($value) {
@@ -215,26 +249,27 @@ if ($pdo_conn) {
                         $currentOfficer = array_merge($fallbackData, $filteredDbData);
                         $photoUrl = $currentOfficer['officer_photo'] ?? $currentOfficer['officers_photo'] ?? '';
                     ?>
-                        <div class="officer-card">
-                            <div class="officers-photo-placeholder">
+                        <article class="officer-card">
+                            <div class="officer-photo-ring">
                                 <?php if (!empty($photoUrl)): ?>
                                     <img src="<?= htmlspecialchars($photoUrl, ENT_QUOTES, 'UTF-8') ?>" alt="Officer Photo">
                                 <?php else: ?>
-                                    <span class="material-symbols-outlined">person</span>
+                                    <div class="officer-photo-placeholder-icon">
+                                        <span class="material-symbols-outlined">person</span>
+                                    </div>
                                 <?php endif; ?>
                             </div>
-                            <h2><?= htmlspecialchars(trim(($currentOfficer['officer_firstname'] ?? '') . ' ' . ($currentOfficer['officer_middleinitial'] ?? '') . ' ' . ($currentOfficer['officer_lastname'] ?? '')), ENT_QUOTES, 'UTF-8') ?></h2>
-                            <span class="position-tag"><?= htmlspecialchars($currentOfficer['officer_position'] ?? 'Instructor', ENT_QUOTES, 'UTF-8') ?></span>
-                        </div>
+                            <h3><?= htmlspecialchars(trim(($currentOfficer['officer_firstname'] ?? '') . ' ' . ($currentOfficer['officer_middleinitial'] ?? '') . ' ' . ($currentOfficer['officer_lastname'] ?? '')), ENT_QUOTES, 'UTF-8') ?></h3>
+                            <span class="position-badge"><?= htmlspecialchars($currentOfficer['officer_position'] ?? 'Instructor', ENT_QUOTES, 'UTF-8') ?></span>
+                        </article>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <p style="color: var(--text-muted);">No Training Team profiles active at this time.</p>
+                    <p class="empty-group-msg">No Training Team profiles active at this time.</p>
                 <?php endif; ?>
+            </div>
+        </section>
 
-            </section>
-        </div>
-        
-    </div>
+    </main>
 
     <?php include("footer.php"); ?>
 

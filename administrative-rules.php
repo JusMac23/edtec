@@ -42,34 +42,54 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrative Rules</title>
-    <link rel="stylesheet" href="./css/index.css">
+    <title>Administrative Rules - EDTEC Academy</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    
     <style>
-        /* Animations & Keyframes */
-        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
-        @keyframes slideFromLeft { 0% { transform: translateX(-80px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
-        @keyframes slideFromRight { 0% { transform: translateX(80px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+        /* Theme System Aligned with Courses & Academic Rules Design */
+        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.8); --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
 
-        /* Global & Hero Banner Container */
-        .policy-container { width: 100%; background: linear-gradient(180deg, var(--bg-secondary, #f1f5f9) 0%, var(--bg-primary, #ffffff) 100%); border-bottom: 1px solid var(--card-border); box-sizing: border-box; text-align: center; padding: 6rem 2rem; animation: containerFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-        .policy-section { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
-        .policy-section h1 { font-size: 3.25rem; font-weight: 800; letter-spacing: -0.04em; margin: 0 0 1.5rem 0; color: var(--accent); line-height: 1.15; transition: color 0.3s ease; }
-        .policy-section h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 1rem 0; color: var(--text-secondary, var(--accent)); line-height: 1.4; transition: color 0.3s ease; }
-        .policy-section p { font-size: 1.15rem; text-align: justify; line-height: 1.6; color: var(--text-secondary, var(--accent)); margin: 0; transition: color 0.3s ease; }
+        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); }
 
-        /* DARK MODE OVERRIDES */
-        body.dark .policy-section h1, body.dark .policy-section p, [data-theme="dark"] .policy-section h1, [data-theme="dark"] .policy-section p { color: #ffffff !important; }
+        body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }
 
-        /* RESPONSIVE QUERIES */
-        @media screen and (max-width: 1024px) { 
-            .policy-container{ padding: 4rem 1.5rem; } 
-        }
+        /* Hero Container */
+        .hero-banner { width: 100%; padding: 3.5rem 1.5rem 2.5rem; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; box-sizing: border-box; }
+        .hero-banner-content { max-width: 900px; margin: 0 auto; }
+        .hero-banner span { color: var(--accent-amber); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .hero-banner h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.2; }
+        .hero-banner p { font-size: 1.1rem; color: var(--text-subtle); margin: 0; line-height: 1.6; }
 
-        @media screen and (max-width: 768px) { 
-            .policy-section h1 { font-size: 2.5rem; } .policy-section p { font-size: 1rem; }
+        /* Main Content Container */
+        main.policy-wrapper { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem 5rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 2.5rem; }
+
+        /* Policy Card Styling */
+        .policy-card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2.5rem; box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
+        .policy-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-amber) 100%); }
+        .policy-card:hover { box-shadow: var(--shadow-md); border-color: rgba(99, 102, 241, 0.3); }
+
+        /* Typography Inside Cards */
+        .section-title { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin: 0 0 1.5rem 0; line-height: 1.25; }
+        .policy-card h2 { color: var(--accent-primary); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* Badges & Paragraphs */
+        .policy-header-label { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent-amber); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .policy-paragraphs { display: flex; flex-direction: column; gap: 1.25rem; }
+        .policy-paragraphs p { font-size: 1.025rem; line-height: 1.7; color: var(--text-subtle); margin: 0; text-align: justify; }
+        .policy-paragraphs p:first-of-type { color: var(--text-main); }
+
+        /* Animations */
+        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: containerFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .hero-banner { padding: 2.5rem 1rem 1.5rem; }
+            main.policy-wrapper { padding: 2rem 1rem 3rem; gap: 1.75rem; }
+            .policy-card { padding: 1.5rem; }
+            .policy-paragraphs p { text-align: left; font-size: 0.95rem; }
         }
     </style>
 </head>
@@ -77,16 +97,37 @@ try {
 
     <?php include("header.php"); ?>
 
-    <div class="policy-container">
-        <div class="policy-section">
-            <h1><?= htmlspecialchars($policyData['policy_title'] ?? '', ENT_QUOTES, 'UTF-8') ?></h1>
-            <h2>POLICY and GUIDELINES:</h2>
-            <?php if(!empty($policyData['policy_desc1'])): ?><p><?= htmlspecialchars($policyData['policy_desc1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-            <?php if(!empty($policyData['policy_desc2'])): ?><p><?= htmlspecialchars($policyData['policy_desc2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-            <?php if(!empty($policyData['policy_desc3'])): ?><p><?= htmlspecialchars($policyData['policy_desc3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-            <?php if(!empty($policyData['policy_desc4'])): ?><p><?= htmlspecialchars($policyData['policy_desc4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+    <!-- Hero Header Banner -->
+    <section class="hero-banner">
+        <div class="hero-banner-content">
+            <span>// INSTITUTIONAL POLICIES</span>
+            <h1>Administration & Governance</h1>
+            <p>Review the core administrative rules, operational policies, and guidelines that govern the EDTEC Academy community.</p>
         </div>
-    </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="policy-wrapper">
+        
+        <article class="policy-card animate-fade-in">
+            <div class="policy-header-label">
+                <span class="material-symbols-outlined" style="font-size: 18px;">gavel</span>
+                Official Rules
+            </div>
+            
+            <h1 class="section-title"><?= htmlspecialchars($policyData['policy_title'] ?? '', ENT_QUOTES, 'UTF-8') ?></h1>
+            
+            <h2>Policy and Guidelines:</h2>
+            
+            <div class="policy-paragraphs">
+                <?php if(!empty($policyData['policy_desc1'])): ?><p><?= htmlspecialchars($policyData['policy_desc1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php if(!empty($policyData['policy_desc2'])): ?><p><?= htmlspecialchars($policyData['policy_desc2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php if(!empty($policyData['policy_desc3'])): ?><p><?= htmlspecialchars($policyData['policy_desc3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php if(!empty($policyData['policy_desc4'])): ?><p><?= htmlspecialchars($policyData['policy_desc4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+            </div>
+        </article>
+
+    </main>
 
     <?php include("footer.php"); ?>
 

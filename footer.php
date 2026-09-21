@@ -25,53 +25,60 @@ if (file_exists($footerJsonPath)) {
 ?>
 
 <style>
-    /* Footer Dark & Light Theme Variables */
+    /* Footer Theme Variables — Matched to Header Palette */
     :root {
-        --footer-bg: var(--accent, #000080);
-        --footer-text: #ffffff;
-        --footer-text-subtle: rgba(255, 255, 255, 0.85);
+        --footer-bg: rgba(15, 23, 42, 0.95);
+        --footer-border: rgba(255, 255, 255, 0.1);
+        --footer-text: #f8fafc; 
+        --footer-text-subtle: #94a3b8;
         --footer-shadow: rgba(0, 0, 0, 0.1);
-        --footer-icon-bg: rgba(255, 255, 255, 0.15);
-        --footer-icon-hover-bg: #ffffff;
-        --footer-icon-hover-border: #ffffff;
+        --footer-icon-bg: rgba(255, 255, 255, 0.08);
+        --footer-icon-hover-bg: rgba(255, 255, 255, 0.18);
+        --footer-icon-hover-border: #f59e0b;
         --footer-icon-shadow: rgba(0, 0, 0, 0.1);
-        --footer-icon-hover-shadow: rgba(0, 0, 0, 0.2);
-        --footer-twitter-hover: #000000;
+        --footer-icon-hover-shadow: rgba(245, 158, 11, 0.25);
+        --footer-twitter-hover: #ffffff;
     }
 
     [data-theme="dark"] {
-        --footer-bg: #111827;
-        --footer-text: #F3F4F6;
-        --footer-text-subtle: #9CA3AF;
-        --footer-shadow: rgba(0, 0, 0, 0.5);
-        --footer-icon-bg: #1F2937;
-        --footer-icon-hover-bg: #374151;
-        --footer-icon-hover-border: #4B5563;
+        --footer-bg: rgba(2, 6, 23, 0.95); 
+        --footer-border: rgba(255, 255, 255, 0.05);
+        --footer-text: #f8fafc;
+        --footer-text-subtle: #64748b;
+        --footer-shadow: rgba(0, 0, 0, 0.4);
+        --footer-icon-bg: rgba(255, 255, 255, 0.05);
+        --footer-icon-hover-bg: rgba(255, 255, 255, 0.12);
+        --footer-icon-hover-border: #fbbf24;
         --footer-icon-shadow: rgba(0, 0, 0, 0.4);
-        --footer-icon-hover-shadow: rgba(0, 0, 0, 0.6);
+        --footer-icon-hover-shadow: rgba(251, 191, 36, 0.2);
         --footer-twitter-hover: #ffffff;
     }
 
     /* Footer Layout Base */
-    footer { background-color: var(--footer-bg); padding: 3rem 2rem; text-align: center; color: var(--footer-text); font-size: 0.95rem; font-weight: 500; width: 100%; box-sizing: border-box; margin-top: auto; box-shadow: 0 -4px 20px var(--footer-shadow); display: flex; flex-direction: column; align-items: center; gap: 2rem; transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
+    footer { background-color: var(--footer-bg); border-top: 1px solid var(--footer-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 3rem 2rem; text-align: center; color: var(--footer-text); font-size: 0.95rem; font-weight: 500; width: 100%; box-sizing: border-box; margin-top: auto; box-shadow: 0 -4px 20px var(--footer-shadow); display: flex; flex-direction: column; align-items: center; gap: 2rem; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
     
     /* Footer Info Block */
     .footer-info { max-width: 600px; }
+    
     /* Copyright & Blog Name */
     .footer-info p { margin: 0 0 0.5rem 0; color: var(--footer-text); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; transition: color 0.3s ease; }
+    
     /* Footer Fallback Text Description */
     .footer-info span { display: block; font-size: 0.9rem; color: var(--footer-text-subtle); font-weight: 500; line-height: 1.5; transition: color 0.3s ease; }
     
     /* Social Media Section */
     .footer-socials { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    
     /* Follow Us Section Title */
     .footer-socials-title { color: var(--footer-text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; transition: color 0.3s ease; }
+    
     /* Social Icons Horizontal Flex Container */
     .social-icons-wrapper { display: flex; gap: 1.5rem; }
     
     /* Social Action Buttons */
-    .social-icon { color: var(--footer-text); background-color: var(--footer-icon-bg); border: 2px solid transparent; border-radius: 50%; padding: 0.65rem; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px var(--footer-icon-shadow); }
-    /* Global Tactical Icon Hover Scaling Effect */
+    .social-icon { color: var(--footer-text); background-color: var(--footer-icon-bg); border: 1px solid var(--footer-border); border-radius: 50%; padding: 0.65rem; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px var(--footer-icon-shadow); backdrop-filter: blur(4px); }
+    
+    /* Global Icon Hover Scaling Effect */
     .social-icon:hover { transform: translateY(-5px) scale(1.15); background-color: var(--footer-icon-hover-bg); border-color: var(--footer-icon-hover-border); box-shadow: 0 8px 20px var(--footer-icon-hover-shadow); }
     
     /* Brand Color Transitions */
@@ -82,8 +89,12 @@ if (file_exists($footerJsonPath)) {
     
     /* SVG & Media Queries */
     .social-icon svg { width: 22px; height: 22px; fill: currentColor; }
+    
     /* Mobile Device Responsiveness Breakpoint */
-    @media screen and (max-width: 480px) { footer { padding: 2.5rem 1rem; gap: 1.5rem; } .social-icons-wrapper { gap: 1rem; } }
+    @media screen and (max-width: 480px) { 
+        footer { padding: 2.5rem 1rem; gap: 1.5rem; } 
+        .social-icons-wrapper { gap: 1rem; } 
+    }
 </style>
 
 <footer>

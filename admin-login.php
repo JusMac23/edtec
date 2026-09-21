@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['role']       = $user['role'];
 
                     // Redirect to protected homepage
-                    header("Location: index.php");
+                    header("Location: admin/dashboard.php");
                     exit;
                 } else {
                     // SECURITY NOTE: Keep error messages vague to prevent user enumeration
@@ -80,15 +80,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="./css/auth-styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <div class="login-container">
-        <h1>Admin Login</h1>
-        <p class="subtitle">Please log in to access the website</p>
+        <h1>Admin Panel</h1>
+        <p class="subtitle">Please Sign In to access the Control Panel Management</p>
 
         <?php if (!empty($error)): ?>
             <div class="error-box" role="alert">
@@ -112,6 +109,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <svg class="eye-hide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
                     </button>
                 </div>
+                <div style="text-align: right; margin-top: 0.5rem; font-size: 0.875rem;">
+                    <a href="forgot-password.php" style="color: var(--accent); text-decoration: none;">Forgot Password?</a>
+                </div>
             </div>
 
             <button type="submit" class="submit-btn">Sign In</button>
@@ -123,6 +123,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </svg>
                 Back to Main Site
             </a>
+
+            <div class="system-warning-notice">
+                <svg class="warning-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>You are attempting to access a private system. Unauthorized access, or access in excess of your authority, may result in civil and criminal penalties. Your activities are being logged and monitored.</span>
+            </div>
         </form>
 
     </div>

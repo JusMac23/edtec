@@ -10,211 +10,234 @@ require_once __DIR__ . '/auth/auth.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academic Rules</title>
-    <link rel="stylesheet" href="./css/index.css">
+    <title>Academic Rules - EDTEC Academy</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    
     <style>
-        /* Animations & Keyframes */
-        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
-        
-        /* Global & Hero Banner Container */
-        .policy-container { width: 100%; background: linear-gradient(180deg, var(--bg-secondary, #f1f5f9) 0%, var(--bg-primary, #ffffff) 100%); border-bottom: 1px solid var(--card-border, #e2e8f0); box-sizing: border-box; padding: 6rem 2rem; animation: containerFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; font-family: 'Poppins', sans-serif; }
-        .policy-section { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+        /* Theme System Aligned with Courses Design */
+        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.8); --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
 
-        /* Enhanced Card Design for Divs */
-        .policy-card { background: var(--card-bg, #ffffff); border: 1px solid var(--card-border, #e2e8f0); border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); text-align: left; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .policy-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06); }
+        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); }
 
-        /* Typography inside cards */
-        .policy-card h2.section-title { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1.5rem 0; color: var(--accent, #2563eb); border-bottom: 2px solid var(--bg-secondary, #f1f5f9); padding-bottom: 0.75rem; }
-        .policy-card h3 { font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 1rem 0; color: var(--text-primary, #1e293b); }
-        .policy-card h4 { font-size: 1.1rem; font-weight: 600; margin: 1.25rem 0 0.5rem 0; color: var(--text-primary, #334155); }
-        .policy-card p, .policy-card li { font-size: 1rem; line-height: 1.7; color: var(--text-secondary, #475569); margin: 0 0 1rem 0; }
-        .policy-card ul, .policy-card ol { margin-left: 1.5rem; margin-bottom: 1.5rem; }
-        .policy-card li { margin-bottom: 0.5rem; }
+        body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }
 
-        /* Flex Lists for Fee Breakdowns */
-        .flex-list { list-style: none; margin-left: 0 !important; padding: 0; max-width: 600px; }
-        .flex-list li { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px dashed var(--card-border, #cbd5e1); font-weight: 500; }
-        .flex-list li.total-row { font-weight: 700; border-bottom: none; color: var(--accent, #2563eb); font-size: 1.1rem; }
+        /* Hero Container */
+        .hero-banner { width: 100%; padding: 3.5rem 1.5rem 2.5rem; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; box-sizing: border-box; }
+        .hero-banner-content { max-width: 900px; margin: 0 auto; }
+        .hero-banner span { color: var(--accent-amber); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .hero-banner h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.2; }
+        .hero-banner p { font-size: 1.1rem; color: var(--text-subtle); margin: 0; line-height: 1.6; }
 
-        /* Table Design */
-        .table-responsive { overflow-x: auto; margin: 1.5rem 0; border-radius: 8px; box-shadow: 0 0 0 1px var(--card-border, #e2e8f0); }
-        .styled-table { width: 100%; border-collapse: collapse; min-width: 700px; text-align: left; }
-        .styled-table thead tr { background-color: var(--accent, #2563eb); color: #ffffff; }
-        .styled-table th, .styled-table td { padding: 1rem 1.25rem; }
-        .styled-table tbody tr { border-bottom: 1px solid var(--card-border, #e2e8f0); transition: background-color 0.2s ease; }
-        .styled-table tbody tr:nth-of-type(even) { background-color: var(--bg-secondary, #f8fafc); }
-        .styled-table tbody tr:hover { background-color: var(--bg-secondary, #f1f5f9); }
-        .styled-table tbody tr:last-of-type { border-bottom: 2px solid var(--accent, #2563eb); }
+        /* Main Content Container */
+        main.policy-wrapper { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem 5rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 2.5rem; }
 
-        /* DARK MODE OVERRIDES */
-        body.dark .policy-card, [data-theme="dark"] .policy-card { background: #1e293b; border-color: #334155; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
-        body.dark .policy-card h2.section-title, [data-theme="dark"] .policy-card h2.section-title { border-bottom-color: #334155; }
-        body.dark .policy-card h3, body.dark .policy-card h4, [data-theme="dark"] .policy-card h3, [data-theme="dark"] .policy-card h4 { color: #f8fafc; }
-        body.dark .policy-card p, body.dark .policy-card li, [data-theme="dark"] .policy-card p, [data-theme="dark"] .policy-card li { color: #cbd5e1; }
-        body.dark .flex-list li, [data-theme="dark"] .flex-list li { border-bottom-color: #475569; }
-        body.dark .table-responsive, [data-theme="dark"] .table-responsive { box-shadow: 0 0 0 1px #475569; }
-        body.dark .styled-table tbody tr, [data-theme="dark"] .styled-table tbody tr { border-bottom-color: #475569; }
-        body.dark .styled-table tbody tr:nth-of-type(even), [data-theme="dark"] .styled-table tbody tr:nth-of-type(even) { background-color: #0f172a; }
-        body.dark .styled-table tbody tr:hover, [data-theme="dark"] .styled-table tbody tr:hover { background-color: #334155; }
+        /* Policy Card Styling */
+        .policy-card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2.5rem; box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
+        .policy-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-amber) 100%); }
+        .policy-card:hover { box-shadow: var(--shadow-md); border-color: rgba(99, 102, 241, 0.3); }
 
-        /* RESPONSIVE QUERIES */
-        @media screen and (max-width: 1024px) { .policy-container { padding: 4rem 1.5rem; } }
-        @media screen and (max-width: 768px) { .policy-card { padding: 1.5rem; } .policy-card h2.section-title { font-size: 1.5rem; } .styled-table th, .styled-table td { padding: 0.75rem 1rem; font-size: 0.9rem; } }
+        /* Typography Inside Cards */
+        .section-title { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin: 0 0 1.5rem 0; line-height: 1.25; }
+        .policy-card h3 { color: var(--accent-primary); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+        .policy-card h4 { color: var(--text-main); font-size: 1.05rem; font-weight: 600; margin: 1.5rem 0 0.75rem; }
+        .policy-card p { font-size: 1.025rem; line-height: 1.7; color: var(--text-subtle); margin: 0 0 1.25rem 0; text-align: justify; }
+        .policy-card strong { color: var(--text-main); }
+        .policy-card em { color: var(--accent-amber); font-style: normal; font-size: 0.9rem; font-weight: 600; }
+
+        /* Lists */
+        .policy-card ul:not(.flex-list), .policy-card ol { color: var(--text-subtle); line-height: 1.7; padding-left: 1.25rem; margin-bottom: 1.5rem; }
+        .policy-card ul:not(.flex-list) li, .policy-card ol li { margin-bottom: 0.5rem; }
+
+        /* Flex List (Schedules/Breakdowns) */
+        .flex-list { list-style: none; padding: 0; margin: 0 0 1.5rem 0; border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+        .flex-list li { display: flex; justify-content: space-between; padding: 1rem 1.5rem; background: var(--card-bg); border-bottom: 1px solid var(--card-border); color: var(--text-subtle); font-weight: 500; }
+        .flex-list li:last-child { border-bottom: none; }
+        .flex-list li span:last-child { color: var(--text-main); font-weight: 700; }
+        .flex-list li.total-row { background-color: var(--badge-bg); color: var(--text-main); font-weight: 800; }
+        .flex-list li.total-row span { color: var(--accent-primary); }
+
+        /* Table Styling */
+        .table-responsive { overflow-x: auto; margin-bottom: 1.5rem; border-radius: 8px; border: 1px solid var(--card-border); }
+        .styled-table { width: 100%; border-collapse: collapse; text-align: left; background: var(--card-bg); }
+        .styled-table thead tr { background-color: var(--page-bg); color: var(--text-main); }
+        .styled-table th { padding: 1rem 1.5rem; font-weight: 700; border-bottom: 2px solid var(--card-border); white-space: nowrap; }
+        .styled-table td { padding: 1rem 1.5rem; border-bottom: 1px solid var(--card-border); color: var(--text-subtle); }
+        .styled-table tbody tr:hover { background-color: var(--page-bg); }
+        .styled-table tbody tr:last-of-type td { border-bottom: none; }
+
+        /* Animations */
+        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: containerFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .hero-banner { padding: 2.5rem 1rem 1.5rem; }
+            main.policy-wrapper { padding: 2rem 1rem 3rem; gap: 1.75rem; }
+            .policy-card { padding: 1.5rem; }
+            .flex-list li, .styled-table th, .styled-table td { padding: 0.75rem 1rem; }
+        }
     </style>
 </head>
 <body>
 
     <?php include("header.php"); ?>
 
-    <div class="policy-container">
-        <div class="policy-section">
-            
-            <!-- Section A -->
-            <div class="policy-card">
-                <h2 class="section-title">A. Schedule and Breakdown of Tuition and Other Fees</h2>
-                
-                <h3>Tuition Fee Schedule</h3>
-                <ul class="flex-list">
-                    <li><span>Prelim</span> <span>20%</span></li>
-                    <li><span>Midterm</span> <span>20%</span></li>
-                    <li><span>Final</span> <span>20%</span></li>
-                    <li><span>Post Assessment</span> <span>40%</span></li>
-                    <li class="total-row"><span>Total</span> <span>100%</span></li>
-                </ul>
-
-                <h3>Breakdown of Tuition Fees</h3>
-                <ul>
-                    <li><strong>₱ 150</strong> / unit</li>
-                    <li><strong>₱ 1,200</strong> miscellaneous fee</li>
-                </ul>
-            </div>
-
-            <!-- Section B -->
-            <div class="policy-card">
-                <h2 class="section-title">B. Documented Grading System</h2> 
-                <p>EDTEC Academy Inc. makes use of the Cumulate Grading System wherein the average per subject at the end of the course will be computed up to the second decimal place.</p>
-                
-                <h3>1. Descriptive Interpretation</h3>
-                <div class="table-responsive">
-                    <table class="styled-table">
-                        <thead>
-                            <tr>
-                                <th>Numerical Grades</th>
-                                <th>Point Value</th>
-                                <th>Letter Grades</th>
-                                <th>Description</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>96-100</td><td>1.00</td><td>Competent</td><td>Excellent Academic Performance</td></tr>
-                            <tr><td>91-95</td><td>1.25</td><td>Competent</td><td>Very Good Academic Performance</td></tr>
-                            <tr><td>87-90</td><td>1.50</td><td>Competent</td><td>Good Academic Performance</td></tr>
-                            <tr><td>84-86</td><td>2.00</td><td>Competent</td><td>Very Satisfactory Academic Performance</td></tr>
-                            <tr><td>81-83</td><td>2.25</td><td>Competent</td><td>Satisfactory Academic Performance</td></tr>
-                            <tr><td>78-80</td><td>2.50</td><td>Competent</td><td>Fair Academic Performance</td></tr>
-                            <tr><td>75-77</td><td>3.00</td><td>Competent</td><td>Passing Academic Performance</td></tr>
-                            <tr><td>74 and below</td><td>5.00</td><td>Not yet Competent</td><td>Fail</td></tr>
-                            <tr><td>AF</td><td>NA</td><td>Not yet Competent</td><td>Failure Due to Excessive Absences</td></tr>
-                            <tr><td>WP</td><td>NA</td><td>Not yet Competent</td><td>Withdrawal with Permission</td></tr>
-                            <tr><td>INC</td><td>NA</td><td>Not yet Competent</td><td>Incomplete</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <h3>2. Computation of Grades</h3>
-                <p>Using Cumulative System, grades are compounded based on given percentage for each grading period. The Accumulated Grade (AG) is computed by adding the products of the Point Value and the Number of Units per subject. To determine the QPI, the AG is divided by the total number of units.</p>
-                
-                <h4>a. For Preliminary, Midterm and Final grading period</h4>
-                <ul class="flex-list">
-                    <li><span>Quizzes</span> <span>20%</span></li>
-                    <li><span>Examination</span> <span>35%</span></li>
-                    <li><span>Conduct</span> <span>15%</span></li>
-                    <li><span>Recitation</span> <span>15%</span></li>
-                    <li><span>Attendance</span> <span>15%</span></li>
-                    <li class="total-row"><span>Total</span> <span>100%</span></li>
-                </ul>
-
-                <h4>b. For Post Assessment</h4>
-                <ul class="flex-list">
-                    <li><span>Theory</span> <span>40%</span></li>
-                    <li><span>Application</span> <span>60%</span></li>
-                    <li class="total-row"><span>Total</span> <span>100%</span></li>
-                </ul>
-            </div>
-
-            <!-- Section C -->
-            <div class="policy-card">    
-                <h2 class="section-title">C. Entry Requirements for the Program</h2> 
-                <h3>Admission Procedure</h3>
-                <ol>
-                    <li>The applicant must first take and pass the Entrance Examination.</li>
-                    <li>If the applicant passes the examination, he/she then fills out two (2) copies of the Application for admission form and submit the same to the enrolling officer with the respective requirements.</li>
-                </ol>
-                <p><em>* Follow the procedures for enrollment prescribed by the Enrolling Officer.</em></p>
-
-                <h3>Requirements</h3>
-                
-                <h4>For Freshmen:</h4>
-                <ol type="a">
-                    <li>Original copy of form 138 (High School Report Card) with General Average of not Lower than 80%.</li>
-                    <li>Photocopy of High School Diploma</li>
-                    <li>Certificate of Good Moral Character</li>
-                    <li>Two (2) pieces 2x2 colored pictures with white background and name tag.</li>
-                    <li>One (1) piece 1x1 colored picture with white background</li>
-                    <li>Photocopy of Birth Certificate From NSO/PSA</li>
-                </ol>
-
-                <h4>For Transferees:</h4>
-                <ol type="a">
-                    <li>Official Transcript of Record</li>
-                    <li>Certificate of Good Moral Character</li>
-                    <li>Two (2) pieces 1x1 colored pictures with white background and name tag</li>
-                    <li>One (1) piece 1x1 colored picture with white background.</li>
-                    <li>Honorable Dismissal</li>
-                    <li>Photocopy of Birth certificate From (NSO/PSA)</li>
-                </ol>
-
-                <h4>For Re-Admission (Exempted from requirement No. 1):</h4>
-                <ol type="a">
-                    <li>Settle all outstanding back accounts to the Treasurer’s Office.</li>
-                    <li>Secure and submit a duly accomplished Clearance Form to the Registrar.</li>
-                </ol>
-            </div>
-
-            <!-- Section D -->
-            <div class="policy-card">        
-                <h2 class="section-title">D. Rules on Attendance</h2>  
-                
-                <h3>A. Policies</h3>
-                <ol>
-                    <li>A student/trainee is expected to come on or before the scheduled class hours.</li>
-                    <li>Attendance shall be checked before the start of the class. Arrival beyond 15 minutes after the start of the class is considered an absence. Three (3) times of tardiness is equivalent to one (1) absence.</li>
-                    <li>Allowable absences shall be as follows:
-                        <ul>
-                            <li>2 units – 4 hours</li>
-                            <li>3 units – 6 hours</li>
-                            <li>6 units – 12 hours</li>
-                        </ul>
-                    </li>
-                    <li>Absence by reason of sickness will not be considered an excuse unless the student presents a Medical Certificate with a date corresponding to the day or days of absence.</li>
-                    <li>Students/trainees who intend to be absent for any other reasons such as Religious functions and the like shall notify all teachers/instructors concerned at least three (3) days prior to the intended date of absence.</li>
-                    <li>It is the responsibility of every student/trainee to cope with the lecture-discussion he/she missed during his/her absence.</li>
-                    <li>It is up to the teacher/instructor whether or not to give a Special Quiz or Quizzes missed by the students due to tardiness or absences.</li>
-                </ol>
-
-                <h3>B. Penalties</h3>
-                <ol>
-                    <li>Any student/trainee who incurred absences beyond the Allowable Number of Absences will automatically be dropped from the subject and will receive a grade of <strong>Failed Due to Excessive Absences</strong> which is equivalent to 60%.</li>
-                    <li>In case the subject teacher or instructor decided not to give a special quiz, the absent student/trainee will receive a score of zero (0) equivalent to 60% for the missed quiz or quizzes.</li>
-                </ol>
-            </div>
-
+    <!-- Hero Header Banner -->
+    <section class="hero-banner">
+        <div class="hero-banner-content">
+            <span>// INSTITUTIONAL POLICIES</span>
+            <h1>Academic Rules & Regulations</h1>
+            <p>A comprehensive guide to EDTEC Academy's grading systems, admission procedures, attendance policies, and fee structures.</p>
         </div>
-    </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="policy-wrapper">
+            
+        <!-- Section A -->
+        <article class="policy-card animate-fade-in" style="animation-delay: 0.1s;">
+            <h2 class="section-title">A. Schedule and Breakdown of Tuition and Other Fees</h2>
+            
+            <h3>Tuition Fee Schedule</h3>
+            <ul class="flex-list">
+                <li><span>Prelim</span> <span>20%</span></li>
+                <li><span>Midterm</span> <span>20%</span></li>
+                <li><span>Final</span> <span>20%</span></li>
+                <li><span>Post Assessment</span> <span>40%</span></li>
+                <li class="total-row"><span>Total</span> <span>100%</span></li>
+            </ul>
+
+            <h3>Breakdown of Tuition Fees</h3>
+            <ul>
+                <li><strong>₱ 150</strong> / unit</li>
+                <li><strong>₱ 1,200</strong> miscellaneous fee</li>
+            </ul>
+        </article>
+
+        <!-- Section B -->
+        <article class="policy-card animate-fade-in" style="animation-delay: 0.2s;">
+            <h2 class="section-title">B. Documented Grading System</h2> 
+            <p>EDTEC Academy Inc. makes use of the Cumulate Grading System wherein the average per subject at the end of the course will be computed up to the second decimal place.</p>
+            
+            <h3>1. Descriptive Interpretation</h3>
+            <div class="table-responsive">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Numerical Grades</th>
+                            <th>Point Value</th>
+                            <th>Letter Grades</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>96-100</td><td>1.00</td><td>Competent</td><td>Excellent Academic Performance</td></tr>
+                        <tr><td>91-95</td><td>1.25</td><td>Competent</td><td>Very Good Academic Performance</td></tr>
+                        <tr><td>87-90</td><td>1.50</td><td>Competent</td><td>Good Academic Performance</td></tr>
+                        <tr><td>84-86</td><td>2.00</td><td>Competent</td><td>Very Satisfactory Academic Performance</td></tr>
+                        <tr><td>81-83</td><td>2.25</td><td>Competent</td><td>Satisfactory Academic Performance</td></tr>
+                        <tr><td>78-80</td><td>2.50</td><td>Competent</td><td>Fair Academic Performance</td></tr>
+                        <tr><td>75-77</td><td>3.00</td><td>Competent</td><td>Passing Academic Performance</td></tr>
+                        <tr><td>74 and below</td><td>5.00</td><td>Not yet Competent</td><td>Fail</td></tr>
+                        <tr><td>AF</td><td>NA</td><td>Not yet Competent</td><td>Failure Due to Excessive Absences</td></tr>
+                        <tr><td>WP</td><td>NA</td><td>Not yet Competent</td><td>Withdrawal with Permission</td></tr>
+                        <tr><td>INC</td><td>NA</td><td>Not yet Competent</td><td>Incomplete</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>2. Computation of Grades</h3>
+            <p>Using Cumulative System, grades are compounded based on given percentage for each grading period. The Accumulated Grade (AG) is computed by adding the products of the Point Value and the Number of Units per subject. To determine the QPI, the AG is divided by the total number of units.</p>
+            
+            <h4>a. For Preliminary, Midterm and Final grading period</h4>
+            <ul class="flex-list">
+                <li><span>Quizzes</span> <span>20%</span></li>
+                <li><span>Examination</span> <span>35%</span></li>
+                <li><span>Conduct</span> <span>15%</span></li>
+                <li><span>Recitation</span> <span>15%</span></li>
+                <li><span>Attendance</span> <span>15%</span></li>
+                <li class="total-row"><span>Total</span> <span>100%</span></li>
+            </ul>
+
+            <h4>b. For Post Assessment</h4>
+            <ul class="flex-list">
+                <li><span>Theory</span> <span>40%</span></li>
+                <li><span>Application</span> <span>60%</span></li>
+                <li class="total-row"><span>Total</span> <span>100%</span></li>
+            </ul>
+        </article>
+
+        <!-- Section C -->
+        <article class="policy-card animate-fade-in" style="animation-delay: 0.3s;">    
+            <h2 class="section-title">C. Entry Requirements for the Program</h2> 
+            
+            <h3>Admission Procedure</h3>
+            <ol>
+                <li>The applicant must first take and pass the Entrance Examination.</li>
+                <li>If the applicant passes the examination, he/she then fills out two (2) copies of the Application for admission form and submit the same to the enrolling officer with the respective requirements.</li>
+            </ol>
+            <p><em>* Follow the procedures for enrollment prescribed by the Enrolling Officer.</em></p>
+
+            <h3>Requirements</h3>
+            
+            <h4>For Freshmen:</h4>
+            <ol type="a">
+                <li>Original copy of form 138 (High School Report Card) with General Average of not Lower than 80%.</li>
+                <li>Photocopy of High School Diploma</li>
+                <li>Certificate of Good Moral Character</li>
+                <li>Two (2) pieces 2x2 colored pictures with white background and name tag.</li>
+                <li>One (1) piece 1x1 colored picture with white background</li>
+                <li>Photocopy of Birth Certificate From NSO/PSA</li>
+            </ol>
+
+            <h4>For Transferees:</h4>
+            <ol type="a">
+                <li>Official Transcript of Record</li>
+                <li>Certificate of Good Moral Character</li>
+                <li>Two (2) pieces 1x1 colored pictures with white background and name tag</li>
+                <li>One (1) piece 1x1 colored picture with white background.</li>
+                <li>Honorable Dismissal</li>
+                <li>Photocopy of Birth certificate From (NSO/PSA)</li>
+            </ol>
+
+            <h4>For Re-Admission (Exempted from requirement No. 1):</h4>
+            <ol type="a">
+                <li>Settle all outstanding back accounts to the Treasurer’s Office.</li>
+                <li>Secure and submit a duly accomplished Clearance Form to the Registrar.</li>
+            </ol>
+        </article>
+
+        <!-- Section D -->
+        <article class="policy-card animate-fade-in" style="animation-delay: 0.4s;">        
+            <h2 class="section-title">D. Rules on Attendance</h2>  
+            
+            <h3>A. Policies</h3>
+            <ol>
+                <li>A student/trainee is expected to come on or before the scheduled class hours.</li>
+                <li>Attendance shall be checked before the start of the class. Arrival beyond 15 minutes after the start of the class is considered an absence. Three (3) times of tardiness is equivalent to one (1) absence.</li>
+                <li>Allowable absences shall be as follows:
+                    <ul>
+                        <li>2 units – 4 hours</li>
+                        <li>3 units – 6 hours</li>
+                        <li>6 units – 12 hours</li>
+                    </ul>
+                </li>
+                <li>Absence by reason of sickness will not be considered an excuse unless the student presents a Medical Certificate with a date corresponding to the day or days of absence.</li>
+                <li>Students/trainees who intend to be absent for any other reasons such as Religious functions and the like shall notify all teachers/instructors concerned at least three (3) days prior to the intended date of absence.</li>
+                <li>It is the responsibility of every student/trainee to cope with the lecture-discussion he/she missed during his/her absence.</li>
+                <li>It is up to the teacher/instructor whether or not to give a Special Quiz or Quizzes missed by the students due to tardiness or absences.</li>
+            </ol>
+
+            <h3>B. Penalties</h3>
+            <ol>
+                <li>Any student/trainee who incurred absences beyond the Allowable Number of Absences will automatically be dropped from the subject and will receive a grade of <strong>Failed Due to Excessive Absences</strong> which is equivalent to 60%.</li>
+                <li>In case the subject teacher or instructor decided not to give a special quiz, the absent student/trainee will receive a score of zero (0) equivalent to 60% for the missed quiz or quizzes.</li>
+            </ol>
+        </article>
+
+    </main>
 
     <?php include("footer.php"); ?>
 
