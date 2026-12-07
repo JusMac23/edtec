@@ -37,7 +37,14 @@ $aboutData = [
     'tagline_p5'     => 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
 ];
 
-// Fetch content from the database table "cms_about_page"
+// Fetch content from the database table "cms_about_page" and optional overflow fields
+$extraAboutFields = ['hero_desc' => [], 'goals_p' => [], 'tagline_p' => []];
+$repeatingKeys = [
+    'hero_desc1', 'hero_desc2', 'hero_desc3', 'hero_desc4', 'hero_desc5',
+    'goals_p1', 'goals_p2', 'goals_p3', 'goals_p4', 'goals_p5', 'goals_p6', 'goals_p7', 'goals_p8',
+    'tagline_p1', 'tagline_p2', 'tagline_p3', 'tagline_p4', 'tagline_p5',
+];
+
 try {
     // Check if a PDO instance is available (fallback to $conn if that's your variable name)
     $db = $pdo ?? $conn ?? null;
@@ -48,17 +55,55 @@ try {
         $dbData = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($dbData) {
-            // Clean out null or empty values from DB so fallback hardcoded arrays remain intact
-            $filteredDbData = array_filter($dbData, function($value) {
-                return $value !== null && $value !== '';
-            });
-            $aboutData = array_merge($aboutData, $filteredDbData);
+            foreach ($dbData as $key => $value) {
+                if ($value === null) {
+                    continue;
+                }
+                if (in_array($key, $repeatingKeys, true)) {
+                    // Respect intentionally empty optional fields from DB instead of falling back to Lorem Ipsum
+                    $aboutData[$key] = $value;
+                } elseif ($value !== '') {
+                    $aboutData[$key] = $value;
+                }
+            }
+        }
+
+        try {
+            $extraStmt = $db->query("SELECT section_key, content FROM cms_about_extra_fields ORDER BY sort_order ASC, id ASC");
+            while ($extraRow = $extraStmt->fetch(PDO::FETCH_ASSOC)) {
+                $secKey = $extraRow['section_key'] ?? '';
+                if (isset($extraAboutFields[$secKey]) && trim((string)($extraRow['content'] ?? '')) !== '') {
+                    $extraAboutFields[$secKey][] = (string)$extraRow['content'];
+                }
+            }
+        } catch (PDOException $extraEx) {
+            // Companion table may not exist yet before first save with extra fields
         }
     }
 } catch (PDOException $e) {
     // Fail gracefully: log the error and let fallback text display
     error_log("Database error fetching about page content: " . $e->getMessage());
 }
+
+$collectSectionParagraphs = function(array $data, array $extraList, string $prefix, int $baseCount): array {
+    $items = [];
+    for ($i = 1; $i <= $baseCount; $i++) {
+        $val = (string)($data[$prefix . $i] ?? '');
+        if (trim($val) !== '') {
+            $items[] = $val;
+        }
+    }
+    foreach ($extraList as $extraVal) {
+        if (trim((string)$extraVal) !== '') {
+            $items[] = (string)$extraVal;
+        }
+    }
+    return $items;
+};
+
+$heroParagraphs = $collectSectionParagraphs($aboutData, $extraAboutFields['hero_desc'], 'hero_desc', 5);
+$goalsList      = $collectSectionParagraphs($aboutData, $extraAboutFields['goals_p'], 'goals_p', 8);
+$taglinesList   = $collectSectionParagraphs($aboutData, $extraAboutFields['tagline_p'], 'tagline_p', 5);
 
 // Global sanitization check for image file-paths to prevent Directory Traversal manipulations
 foreach (['mission_img', 'vision_img'] as $imgKey) {
@@ -81,39 +126,8 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
 
     <style>
         /* Theme Alignment System (Matches Header & Footer Palette) */
-        :root {
-            --page-bg: #f8fafc;
-            --card-bg: #ffffff;
-            --card-border: rgba(226, 232, 240, 0.8);
-            --text-main: #0f172a;
-            --text-subtle: #64748b;
-            --accent-primary: #4f46e5;
-            --accent-primary-hover: #4338ca;
-            --accent-amber: #f59e0b;
-            --badge-bg: rgba(79, 70, 229, 0.08);
-            --badge-border: rgba(79, 70, 229, 0.2);
-            --badge-text: #4f46e5;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
-        }
-
-        [data-theme="dark"], body.dark {
-            --page-bg: #020617;
-            --card-bg: #0f172a;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #f8fafc;
-            --text-subtle: #94a3b8;
-            --accent-primary: #6366f1;
-            --accent-primary-hover: #818cf8;
-            --accent-amber: #fbbf24;
-            --badge-bg: rgba(99, 102, 241, 0.15);
-            --badge-border: rgba(99, 102, 241, 0.3);
-            --badge-text: #a5b4fc;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
-        }
+        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.8); --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); }
+        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); }
 
         html, body { margin: 0; padding: 0; width: 100%; height: auto; overflow-x: hidden; overflow-y: auto; }
         body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }
@@ -187,11 +201,9 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
             <span class="section-tag">// WHO WE ARE</span>
             <h1><?= htmlspecialchars($aboutData['hero_title'] ?? 'About EDTEC Academy', ENT_QUOTES, 'UTF-8') ?></h1>
             <div class="about-hero-desc">
-                <?php if(!empty($aboutData['hero_desc1'])): ?><p><?= htmlspecialchars($aboutData['hero_desc1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['hero_desc2'])): ?><p><?= htmlspecialchars($aboutData['hero_desc2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['hero_desc3'])): ?><p><?= htmlspecialchars($aboutData['hero_desc3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['hero_desc4'])): ?><p><?= htmlspecialchars($aboutData['hero_desc4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['hero_desc5'])): ?><p><?= htmlspecialchars($aboutData['hero_desc5'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php foreach ($heroParagraphs as $paragraph): ?>
+                    <p><?= htmlspecialchars($paragraph, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endforeach; ?>
             </div>
         </div>
     </header>
@@ -249,14 +261,9 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
                 <h2><?= htmlspecialchars($aboutData['goals_title'] ?? 'Institutional Goals', ENT_QUOTES, 'UTF-8') ?></h2>
             </div>
             <div class="goals-body">
-                <?php if(!empty($aboutData['goals_p1'])): ?><p><?= htmlspecialchars($aboutData['goals_p1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['goals_p2'])): ?><p><?= htmlspecialchars($aboutData['goals_p2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['goals_p3'])): ?><p><?= htmlspecialchars($aboutData['goals_p3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['goals_p4'])): ?><p><?= htmlspecialchars($aboutData['goals_p4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['goals_p5'])): ?><p><?= htmlspecialchars($aboutData['goals_p5'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['goals_p6'])): ?><p><?= htmlspecialchars($aboutData['goals_p6'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['goals_p7'])): ?><p><?= htmlspecialchars($aboutData['goals_p7'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['goals_p8'])): ?><p><?= htmlspecialchars($aboutData['goals_p8'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php foreach ($goalsList as $goal): ?>
+                    <p><?= htmlspecialchars($goal, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endforeach; ?>
             </div>
         </article>
     </section>
@@ -266,11 +273,9 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
         <div class="tagline-content animate-fade-in">
             <h2><?= htmlspecialchars($aboutData['tagline_title'] ?? 'Our Commitment to Excellence', ENT_QUOTES, 'UTF-8') ?></h2>
             <div class="tagline-body">
-                <?php if(!empty($aboutData['tagline_p1'])): ?><p><?= htmlspecialchars($aboutData['tagline_p1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['tagline_p2'])): ?><p><?= htmlspecialchars($aboutData['tagline_p2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['tagline_p3'])): ?><p><?= htmlspecialchars($aboutData['tagline_p3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['tagline_p4'])): ?><p><?= htmlspecialchars($aboutData['tagline_p4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($aboutData['tagline_p5'])): ?><p><?= htmlspecialchars($aboutData['tagline_p5'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php foreach ($taglinesList as $tagline): ?>
+                    <p><?= htmlspecialchars($tagline, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>

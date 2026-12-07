@@ -17,61 +17,8 @@ require_once __DIR__ . '/functions.php';
 
     <style>
         /* Theme Variables & Design System */
-        :root { 
-            --page-bg: #f8fafc; 
-            --card-bg: #ffffff; 
-            --card-border: rgba(226, 232, 240, 0.9); 
-            --sidebar-bg: #ffffff; 
-            --sidebar-border: rgba(226, 232, 240, 0.8); 
-            --sidebar-hover: #f1f5f9; 
-            --sidebar-active-bg: rgba(79, 70, 229, 0.08); 
-            --sidebar-active-border: #4f46e5; 
-            --text-main: #0f172a; 
-            --text-subtle: #64748b; 
-            --accent-primary: #4f46e5; 
-            --accent-primary-hover: #4338ca; 
-            --accent-amber: #f59e0b; 
-            --badge-bg: rgba(79, 70, 229, 0.08); 
-            --badge-border: rgba(79, 70, 229, 0.2); 
-            --badge-text: #4f46e5; 
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); 
-            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); 
-            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); 
-            --danger-bg: #fef2f2; 
-            --danger-text: #991b1b; 
-            --danger-border: #fecaca; 
-            --success-bg: #f0fdf4; 
-            --success-text: #166534; 
-            --success-border: #bbf7d0; 
-        }
-
-        [data-theme="dark"], body.dark { 
-            --page-bg: #020617; 
-            --card-bg: #0f172a; 
-            --card-border: rgba(255, 255, 255, 0.08); 
-            --sidebar-bg: #0f172a; 
-            --sidebar-border: rgba(255, 255, 255, 0.08); 
-            --sidebar-hover: #1e293b; 
-            --sidebar-active-bg: rgba(99, 102, 241, 0.18); 
-            --sidebar-active-border: #6366f1; 
-            --text-main: #f8fafc; 
-            --text-subtle: #94a3b8; 
-            --accent-primary: #6366f1; 
-            --accent-primary-hover: #818cf8; 
-            --accent-amber: #fbbf24; 
-            --badge-bg: rgba(99, 102, 241, 0.15); 
-            --badge-border: rgba(99, 102, 241, 0.3); 
-            --badge-text: #a5b4fc; 
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); 
-            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); 
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); 
-            --danger-bg: rgba(127, 29, 29, 0.3); 
-            --danger-text: #fca5a5; 
-            --danger-border: rgba(239, 68, 68, 0.3); 
-            --success-bg: rgba(20, 83, 45, 0.3); 
-            --success-text: #86efac; 
-            --success-border: rgba(34, 197, 94, 0.3); 
-        }
+        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.9); --sidebar-bg: #ffffff; --sidebar-border: rgba(226, 232, 240, 0.8); --sidebar-hover: #f1f5f9; --sidebar-active-bg: rgba(79, 70, 229, 0.08); --sidebar-active-border: #4f46e5; --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); --danger-bg: #fef2f2; --danger-text: #991b1b; --danger-border: #fecaca; --success-bg: #f0fdf4; --success-text: #166534; --success-border: #bbf7d0; }
+        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --sidebar-bg: #0f172a; --sidebar-border: rgba(255, 255, 255, 0.08); --sidebar-hover: #1e293b; --sidebar-active-bg: rgba(99, 102, 241, 0.18); --sidebar-active-border: #6366f1; --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); --danger-bg: rgba(127, 29, 29, 0.3); --danger-text: #fca5a5; --danger-border: rgba(239, 68, 68, 0.3); --success-bg: rgba(20, 83, 45, 0.3); --success-text: #86efac; --success-border: rgba(34, 197, 94, 0.3); }
 
         *, *::before, *::after { box-sizing: border-box; }
 

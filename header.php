@@ -31,62 +31,9 @@
 ?>
 
 <style>
-    /* ========================================== THEME VARIABLES (Light & Dark Engine) ========================================== */
-    :root {
-        /* Core Colors */
-        --theme-accent: #0f172a; 
-        --theme-highlight: #f59e0b; 
-        --theme-highlight-glow: rgba(245, 158, 11, 0.25); 
-        --theme-highlight-subtle: rgba(245, 158, 11, 0.1);
-        --topbar-bg: #ea580c; 
-        --topbar-text: #ffffff; 
-        --topbar-text-hover: #ffedd5; 
-        --topbar-btn-bg-hover: rgba(255, 255, 255, 0.15);
-        --header-bg: rgba(15, 23, 42, 0.95); 
-        --header-text: #f8fafc; 
-        --header-overlay: rgba(255, 255, 255, 0.05);
-        --dropdown-bg: rgba(15, 23, 42, 0.98); 
-        --dropdown-text: #f1f5f9; 
-        --dropdown-text-muted: #94a3b8; 
-        --dropdown-divider: rgba(255, 255, 255, 0.08); 
-        --mobile-dropdown-bg: rgba(255, 255, 255, 0.03);
-        --shadow-primary: rgba(0, 0, 0, 0.1); 
-        --shadow-secondary: rgba(0, 0, 0, 0.05); 
-        --shadow-hover: rgba(0, 0, 0, 0.15); 
-        --glass-border: rgba(255, 255, 255, 0.1);
-        --danger-color: #ef4444; 
-        --danger-hover: #dc2626; 
-        --danger-bg: rgba(239, 68, 68, 0.1);
-        --radius-sm: 6px; 
-        --radius-md: 12px; 
-        --radius-lg: 20px;
-    }
-
-    [data-theme="dark"] {
-        --theme-accent: #020617; 
-        --theme-highlight: #fbbf24; 
-        --theme-highlight-glow: rgba(251, 191, 36, 0.2); 
-        --theme-highlight-subtle: rgba(251, 191, 36, 0.1);
-        --topbar-bg: #9a3412; 
-        --topbar-text: #e2e8f0; 
-        --topbar-text-hover: #ffffff; 
-        --topbar-btn-bg-hover: rgba(255, 255, 255, 0.1);
-        --header-bg: rgba(2, 6, 23, 0.95); 
-        --header-text: #f8fafc; 
-        --header-overlay: rgba(255, 255, 255, 0.05);
-        --dropdown-bg: rgba(2, 6, 23, 0.98); 
-        --dropdown-text: #f8fafc; 
-        --dropdown-text-muted: #64748b; 
-        --dropdown-divider: rgba(255, 255, 255, 0.05); 
-        --mobile-dropdown-bg: rgba(255, 255, 255, 0.02);
-        --shadow-primary: rgba(0, 0, 0, 0.4); 
-        --shadow-secondary: rgba(0, 0, 0, 0.3); 
-        --shadow-hover: rgba(0, 0, 0, 0.5);
-        --danger-color: #f87171; 
-        --danger-hover: #ef4444; 
-        --danger-bg: rgba(239, 68, 68, 0.15); 
-        --glass-border: rgba(255, 255, 255, 0.05);
-    }
+    /* Theme Variables (Light & Dark Engine) */
+    :root { --theme-accent: #0f172a; --theme-highlight: #f59e0b; --theme-highlight-glow: rgba(245, 158, 11, 0.25); --theme-highlight-subtle: rgba(245, 158, 11, 0.1); --topbar-bg: #ea580c; --topbar-text: #ffffff; --topbar-text-hover: #ffedd5; --topbar-btn-bg-hover: rgba(255, 255, 255, 0.15); --header-bg: rgba(15, 23, 42, 0.95); --header-text: #f8fafc; --header-overlay: rgba(255, 255, 255, 0.05); --dropdown-bg: rgba(15, 23, 42, 0.98); --dropdown-text: #f1f5f9; --dropdown-text-muted: #94a3b8; --dropdown-divider: rgba(255, 255, 255, 0.08); --mobile-dropdown-bg: rgba(255, 255, 255, 0.03); --shadow-primary: rgba(0, 0, 0, 0.1); --shadow-secondary: rgba(0, 0, 0, 0.05); --shadow-hover: rgba(0, 0, 0, 0.15); --glass-border: rgba(255, 255, 255, 0.1); --danger-color: #ef4444; --danger-hover: #dc2626; --danger-bg: rgba(239, 68, 68, 0.1); --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; }
+    [data-theme="dark"] { --theme-accent: #020617; --theme-highlight: #fbbf24; --theme-highlight-glow: rgba(251, 191, 36, 0.2); --theme-highlight-subtle: rgba(251, 191, 36, 0.1); --topbar-bg: #9a3412; --topbar-text: #e2e8f0; --topbar-text-hover: #ffffff; --topbar-btn-bg-hover: rgba(255, 255, 255, 0.1); --header-bg: rgba(2, 6, 23, 0.95); --header-text: #f8fafc; --header-overlay: rgba(255, 255, 255, 0.05); --dropdown-bg: rgba(2, 6, 23, 0.98); --dropdown-text: #f8fafc; --dropdown-text-muted: #64748b; --dropdown-divider: rgba(255, 255, 255, 0.05); --mobile-dropdown-bg: rgba(255, 255, 255, 0.02); --shadow-primary: rgba(0, 0, 0, 0.4); --shadow-secondary: rgba(0, 0, 0, 0.3); --shadow-hover: rgba(0, 0, 0, 0.5); --danger-color: #f87171; --danger-hover: #ef4444; --danger-bg: rgba(239, 68, 68, 0.15); --glass-border: rgba(255, 255, 255, 0.05); }
 
     /* Base Reset */
     * { box-sizing: border-box; }
@@ -121,22 +68,10 @@
     .navbar-top .icon-btn:hover { background-color: var(--topbar-btn-bg-hover); color: var(--topbar-text-hover); opacity: 1; transform: translateY(-1px); }
     .navbar-top .icon-btn svg { width: 16px; height: 16px; min-width: 16px; min-height: 16px; flex-shrink: 0; display: block; }
 
-    /* ========================================== THEME TOGGLE ICON VISIBILITY FIX ========================================== */
-    /* Hide both toggle icons by default with higher CSS specificity */
-    .navbar-top .theme-toggle-btn .sun-icon,
-    .navbar-top .theme-toggle-btn .moon-icon {
-        display: none !important;
-    }
-
-    /* Light Mode (default): Show Moon Icon */
-    html:not([data-theme="dark"]) .navbar-top .theme-toggle-btn .moon-icon {
-        display: block !important;
-    }
-
-    /* Dark Mode: Show Sun Icon */
-    html[data-theme="dark"] .navbar-top .theme-toggle-btn .sun-icon {
-        display: block !important;
-    }
+    /* Theme Toggle Icon Visibility */
+    .navbar-top .theme-toggle-btn .sun-icon, .navbar-top .theme-toggle-btn .moon-icon { display: none !important; }
+    html:not([data-theme="dark"]) .navbar-top .theme-toggle-btn .moon-icon { display: block !important; }
+    html[data-theme="dark"] .navbar-top .theme-toggle-btn .sun-icon { display: block !important; }
 
     /* Admin specific buttons for Top Bar */
     .admin-link-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255, 255, 255, 0.15); color: #ffffff; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; transition: all 0.25s ease; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(4px); flex-shrink: 0; }

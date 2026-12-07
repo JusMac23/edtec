@@ -1,26 +1,6 @@
 <style>
     /* CMS ARTICLES DASHBOARD & MODAL STYLES */
-    :root { 
-        --primary-color: #2563eb; 
-        --primary-hover: #1d4ed8; 
-        --primary-light: #eff6ff; 
-        --danger-color: #ef4444; 
-        --danger-hover: #dc2626; 
-        --danger-light: #fef2f2; 
-        --text-dark: #0f172a; 
-        --text-medium: #475569; 
-        --text-muted: #64748b; 
-        --border-color: #e2e8f0; 
-        --bg-card: #ffffff; 
-        --bg-subtle: #f8fafc; 
-        --radius-sm: 6px; 
-        --radius-md: 10px; 
-        --radius-lg: 16px; 
-        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
-        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
-        --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
-        --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
-    }
+    :root { --primary-color: #2563eb; --primary-hover: #1d4ed8; --primary-light: #eff6ff; --danger-color: #ef4444; --danger-hover: #dc2626; --danger-light: #fef2f2; --text-dark: #0f172a; --text-medium: #475569; --text-muted: #64748b; --border-color: #e2e8f0; --bg-card: #ffffff; --bg-subtle: #f8fafc; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Section Header */
@@ -70,8 +50,8 @@
     .page-num-btn:hover { border-color: var(--primary-color); color: var(--primary-color); background-color: var(--primary-light); }
     .page-num-btn.active { background-color: var(--primary-color); color: #ffffff; border-color: var(--primary-color); }
 
-    /* Modal Component */
-    .article-modal-overlay { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: var(--transition); padding: 1rem; }
+    /* Global Viewport Modal Component */
+    .article-modal-overlay { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 99999; opacity: 0; visibility: hidden; transition: var(--transition); padding: 1rem; }
     .article-modal-overlay.active { opacity: 1; visibility: visible; }
     .article-modal-card { background: var(--bg-card); width: 100%; max-width: 650px; max-height: 90vh; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; transform: scale(0.95); transition: var(--transition); }
     .article-modal-overlay.active .article-modal-card { transform: scale(1); }
@@ -303,6 +283,12 @@
     document.addEventListener('DOMContentLoaded', () => {
         // Elements
         const modalOverlay = document.getElementById('postModalOverlay');
+
+        // Detach modal from .dashboard-section (which uses CSS transform) so the overlay covers and blurs the full viewport
+        if (modalOverlay && modalOverlay.parentNode !== document.body) {
+            document.body.appendChild(modalOverlay);
+        }
+
         const modalOpenBtn = document.getElementById('modalOpenBtn');
         const modalCloseBtn = document.getElementById('modalCloseBtn');
         const modalCancelBtn = document.getElementById('modalCancelBtn');
@@ -318,6 +304,7 @@
             if (modalOverlay) {
                 modalOverlay.classList.add('active');
                 document.body.style.overflow = 'hidden'; // Lock background scroll
+                document.body.classList.add('modal-open');
             }
         };
 
@@ -325,6 +312,7 @@
             if (modalOverlay) {
                 modalOverlay.classList.remove('active');
                 document.body.style.overflow = '';
+                document.body.classList.remove('modal-open');
                 
                 // If closing resets edit mode from URL state, clean up query params cleanly
                 const url = new URL(window.location.href);
@@ -334,6 +322,11 @@
                 }
             }
         };
+
+        if (modalOverlay && modalOverlay.classList.contains('active')) {
+            document.body.style.overflow = 'hidden';
+            document.body.classList.add('modal-open');
+        }
 
         if (modalOpenBtn) modalOpenBtn.addEventListener('click', openModal);
         if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);

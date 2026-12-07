@@ -47,6 +47,8 @@ if (isset($db) && $db instanceof PDO) {
 }
 
 // Fetch data for all categories if the database connection is available
+$extraCourseFields = ['bundled' => [], 'nominal' => [], 'special' => []];
+
 if ($pdo_conn) {
     try {
         // 1. Fetch 2-Year Bundled (Get the first record and overwrite fallback data)
@@ -72,11 +74,43 @@ if ($pdo_conn) {
         if ($fetchedSpecial) {
             $coursespecialtrainingData = $fetchedSpecial;
         }
+
+        try {
+            $extraStmt = $pdo_conn->query("SELECT section_key, content FROM cms_course_extra_fields ORDER BY sort_order ASC, id ASC");
+            while ($extraRow = $extraStmt->fetch(PDO::FETCH_ASSOC)) {
+                $secKey = $extraRow['section_key'] ?? '';
+                if (isset($extraCourseFields[$secKey]) && trim((string)($extraRow['content'] ?? '')) !== '') {
+                    $extraCourseFields[$secKey][] = (string)$extraRow['content'];
+                }
+            }
+        } catch (PDOException $extraEx) {
+            // Companion table may not exist yet before first save with extra fields
+        }
     } catch (PDOException $e) {
         // Log the error silently if queries fail
         error_log("Database Fetch Error: " . $e->getMessage());
     }
 }
+
+$collectCourseDescriptions = function(array $data, array $extraList, int $baseCount): array {
+    $items = [];
+    for ($i = 1; $i <= $baseCount; $i++) {
+        $val = (string)($data['course_desc' . $i] ?? '');
+        if (trim($val) !== '') {
+            $items[] = $val;
+        }
+    }
+    foreach ($extraList as $extraVal) {
+        if (trim((string)$extraVal) !== '') {
+            $items[] = (string)$extraVal;
+        }
+    }
+    return $items;
+};
+
+$bundledDescriptions = $collectCourseDescriptions($course2yrbundledData, $extraCourseFields['bundled'], 5);
+$nominalDescriptions = $collectCourseDescriptions($coursenominaldurationData, $extraCourseFields['nominal'], 7);
+$specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $extraCourseFields['special'], 8);
 
 ?>
 
@@ -92,39 +126,8 @@ if ($pdo_conn) {
 
     <style>
         /* Theme System Aligned with Index */
-        :root { 
-            --page-bg: #f8fafc; 
-            --card-bg: #ffffff; 
-            --card-border: rgba(226, 232, 240, 0.8); 
-            --text-main: #0f172a; 
-            --text-subtle: #64748b; 
-            --accent-primary: #4f46e5; 
-            --accent-primary-hover: #4338ca; 
-            --accent-amber: #f59e0b; 
-            --badge-bg: rgba(79, 70, 229, 0.08); 
-            --badge-border: rgba(79, 70, 229, 0.2); 
-            -badge-text: #4f46e5; 
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); 
-            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); 
-            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); 
-        }
-
-        [data-theme="dark"], body.dark { 
-            --page-bg: #020617; 
-            --card-bg: #0f172a; 
-            --card-border: rgba(255, 255, 255, 0.08); 
-            --text-main: #f8fafc; 
-            --text-subtle: #94a3b8; 
-            --accent-primary: #6366f1; 
-            --accent-primary-hover: #818cf8; 
-            --accent-amber: #fbbf24; 
-            --badge-bg: rgba(99, 102, 241, 0.15); 
-            --badge-border: rgba(99, 102, 241, 0.3); 
-            --badge-text: #a5b4fc; 
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); 
-            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); 
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); 
-        }
+        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.8); --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); }
+        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); }
 
         body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }
 
@@ -192,11 +195,9 @@ if ($pdo_conn) {
             </div>
 
             <div class="course-paragraphs">
-                <?php if(!empty($course2yrbundledData['course_desc1'])): ?><p><?= htmlspecialchars($course2yrbundledData['course_desc1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($course2yrbundledData['course_desc2'])): ?><p><?= htmlspecialchars($course2yrbundledData['course_desc2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($course2yrbundledData['course_desc3'])): ?><p><?= htmlspecialchars($course2yrbundledData['course_desc3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($course2yrbundledData['course_desc4'])): ?><p><?= htmlspecialchars($course2yrbundledData['course_desc4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($course2yrbundledData['course_desc5'])): ?><p><?= htmlspecialchars($course2yrbundledData['course_desc5'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php foreach ($bundledDescriptions as $desc): ?>
+                    <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endforeach; ?>
             </div>
         </article>
 
@@ -214,13 +215,9 @@ if ($pdo_conn) {
             </div>
 
             <div class="course-paragraphs">
-                <?php if(!empty($coursenominaldurationData['course_desc1'])): ?><p><?= htmlspecialchars($coursenominaldurationData['course_desc1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursenominaldurationData['course_desc2'])): ?><p><?= htmlspecialchars($coursenominaldurationData['course_desc2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursenominaldurationData['course_desc3'])): ?><p><?= htmlspecialchars($coursenominaldurationData['course_desc3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursenominaldurationData['course_desc4'])): ?><p><?= htmlspecialchars($coursenominaldurationData['course_desc4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursenominaldurationData['course_desc5'])): ?><p><?= htmlspecialchars($coursenominaldurationData['course_desc5'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursenominaldurationData['course_desc6'])): ?><p><?= htmlspecialchars($coursenominaldurationData['course_desc6'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursenominaldurationData['course_desc7'])): ?><p><?= htmlspecialchars($coursenominaldurationData['course_desc7'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php foreach ($nominalDescriptions as $desc): ?>
+                    <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endforeach; ?>
             </div>
         </article>
 
@@ -238,14 +235,9 @@ if ($pdo_conn) {
             </div>
 
             <div class="course-paragraphs">
-                <?php if(!empty($coursespecialtrainingData['course_desc1'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursespecialtrainingData['course_desc2'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursespecialtrainingData['course_desc3'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursespecialtrainingData['course_desc4'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursespecialtrainingData['course_desc5'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc5'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursespecialtrainingData['course_desc6'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc6'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursespecialtrainingData['course_desc7'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc7'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($coursespecialtrainingData['course_desc8'])): ?><p><?= htmlspecialchars($coursespecialtrainingData['course_desc8'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php foreach ($specialDescriptions as $desc): ?>
+                    <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endforeach; ?>
             </div>
         </article>
 

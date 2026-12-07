@@ -1,26 +1,6 @@
 <style>
     /* CMS OFFICERS DASHBOARD & MODAL STYLES */
-    :root { 
-        --primary-color: #2563eb; 
-        --primary-hover: #1d4ed8; 
-        --primary-light: #eff6ff; 
-        --danger-color: #ef4444; 
-        --danger-hover: #dc2626; 
-        --danger-light: #fef2f2; 
-        --text-dark: #0f172a; 
-        --text-medium: #475569; 
-        --text-muted: #64748b; 
-        --border-color: #e2e8f0; 
-        --bg-card: #ffffff; 
-        --bg-subtle: #f8fafc; 
-        --radius-sm: 6px; 
-        --radius-md: 10px; 
-        --radius-lg: 16px; 
-        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
-        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
-        --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
-        --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
-    }
+    :root { --primary-color: #2563eb; --primary-hover: #1d4ed8; --primary-light: #eff6ff; --danger-color: #ef4444; --danger-hover: #dc2626; --danger-light: #fef2f2; --text-dark: #0f172a; --text-medium: #475569; --text-muted: #64748b; --border-color: #e2e8f0; --bg-card: #ffffff; --bg-subtle: #f8fafc; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
 
     /* Section Header */
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
@@ -90,13 +70,8 @@
     .form-row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
     .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--text-dark); }
-    .form-group input[type="text"], 
-    .form-group input[type="file"], 
-    .form-group select, 
-    .form-group textarea { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: #ffffff; box-sizing: border-box; transition: var(--transition); }
-    .form-group input[type="text"]:focus, 
-    .form-group select:focus, 
-    .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .form-group input[type="text"], .form-group input[type="file"], .form-group select, .form-group textarea { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: #ffffff; box-sizing: border-box; transition: var(--transition); }
+    .form-group input[type="text"]:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
     .form-group select:disabled { background-color: var(--bg-subtle); cursor: not-allowed; color: var(--text-muted); }
 
     /* Modal Footer */

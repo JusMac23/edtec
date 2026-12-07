@@ -66,39 +66,8 @@ if ($pdo_conn) {
 
     <style>
         /* Modern Design System Variables */
-        :root {
-            --page-bg: #f8fafc;
-            --card-bg: #ffffff;
-            --card-border: rgba(226, 232, 240, 0.8);
-            --text-main: #0f172a;
-            --text-subtle: #64748b;
-            --accent-primary: #4f46e5;
-            --accent-primary-hover: #4338ca;
-            --accent-amber: #f59e0b;
-            --badge-bg: rgba(79, 70, 229, 0.08);
-            --badge-border: rgba(79, 70, 229, 0.2);
-            --badge-text: #4f46e5;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
-        }
-
-        [data-theme="dark"], body.dark {
-            --page-bg: #020617;
-            --card-bg: #0f172a;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #f8fafc;
-            --text-subtle: #94a3b8;
-            --accent-primary: #6366f1;
-            --accent-primary-hover: #818cf8;
-            --accent-amber: #fbbf24;
-            --badge-bg: rgba(99, 102, 241, 0.15);
-            --badge-border: rgba(99, 102, 241, 0.3);
-            --badge-text: #a5b4fc;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
-        }
+        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.8); --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); }
+        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); }
 
         html, body { margin: 0; padding: 0; width: 100%; height: auto; overflow-x: hidden; overflow-y: auto; }
         body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }

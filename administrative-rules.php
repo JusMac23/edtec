@@ -12,7 +12,10 @@ $policyData = [
     'policy_desc4' => 'One more description for the policy section.',
 ];
 
-// Fetch content from the database table "cms_about_page"
+// Fetch content from the database table "cms_policy_page" and optional overflow fields
+$extraPolicyDescriptions = [];
+$policyRepeatingKeys = ['policy_desc1', 'policy_desc2', 'policy_desc3', 'policy_desc4'];
+
 try {
     // Check if a PDO instance is available (fallback to $conn if that's your variable name)
     $db = $pdo ?? $conn ?? null;
@@ -23,16 +26,44 @@ try {
         $dbData = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($dbData) {
-            // Clean out null or empty values from DB so fallback hardcoded arrays remain intact
-            $filteredDbData = array_filter($dbData, function($value) {
-                return $value !== null && $value !== '';
-            });
-            $policyData = array_merge($policyData, $filteredDbData);
+            foreach ($dbData as $key => $value) {
+                if ($value === null) {
+                    continue;
+                }
+                if (in_array($key, $policyRepeatingKeys, true)) {
+                    // Respect intentionally empty optional fields from DB instead of falling back to sample text
+                    $policyData[$key] = $value;
+                } elseif ($value !== '') {
+                    $policyData[$key] = $value;
+                }
+            }
+        }
+
+        try {
+            $extraStmt = $db->query("SELECT content FROM cms_policy_extra_fields WHERE section_key = 'policy_desc' ORDER BY sort_order ASC, id ASC");
+            while ($extraRow = $extraStmt->fetch(PDO::FETCH_ASSOC)) {
+                if (trim((string)($extraRow['content'] ?? '')) !== '') {
+                    $extraPolicyDescriptions[] = (string)$extraRow['content'];
+                }
+            }
+        } catch (PDOException $extraEx) {
+            // Companion table may not exist yet before first save with extra fields
         }
     }
 } catch (PDOException $e) {
     // Fail gracefully: log the error and let fallback text display
     error_log("Database error fetching policy page content: " . $e->getMessage());
+}
+
+$policyParagraphs = [];
+for ($i = 1; $i <= 4; $i++) {
+    $val = (string)($policyData['policy_desc' . $i] ?? '');
+    if (trim($val) !== '') {
+        $policyParagraphs[] = $val;
+    }
+}
+foreach ($extraPolicyDescriptions as $extraVal) {
+    $policyParagraphs[] = $extraVal;
 }
 
 ?>
@@ -120,10 +151,9 @@ try {
             <h2>Policy and Guidelines:</h2>
             
             <div class="policy-paragraphs">
-                <?php if(!empty($policyData['policy_desc1'])): ?><p><?= htmlspecialchars($policyData['policy_desc1'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($policyData['policy_desc2'])): ?><p><?= htmlspecialchars($policyData['policy_desc2'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($policyData['policy_desc3'])): ?><p><?= htmlspecialchars($policyData['policy_desc3'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <?php if(!empty($policyData['policy_desc4'])): ?><p><?= htmlspecialchars($policyData['policy_desc4'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+                <?php foreach ($policyParagraphs as $desc): ?>
+                    <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endforeach; ?>
             </div>
         </article>
 
