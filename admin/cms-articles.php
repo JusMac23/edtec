@@ -25,7 +25,7 @@
     .cms-table tbody tr:hover { background-color: var(--bg-subtle); }
 
     /* Status Pill */
-    .status-pill { display: inline-block; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; text-transform: capitalize; background-color: #e2e8f0; color: #334155; }
+    .status-pill { display: inline-block; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; text-transform: capitalize; background-color: var(--bg-subtle); color: var(--text-dark); border: 1px solid var(--border-color); }
 
     /* Table Action Buttons */
     .action-container { display: flex; align-items: center; gap: 0.5rem; }
@@ -68,13 +68,13 @@
     /* Form Controls */
     .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
     .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--text-dark); }
-    .form-group input[type="text"], .form-group textarea { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: #ffffff; box-sizing: border-box; transition: var(--transition); }
+    .form-group input[type="text"], .form-group textarea { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: var(--bg-card); box-sizing: border-box; transition: var(--transition); }
     .form-group input[type="text"]:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
 
     /* Dynamic Asset Upload Tabs */
     .upload-tabs { display: flex; background-color: var(--bg-subtle); padding: 4px; border-radius: var(--radius-sm); gap: 4px; margin-bottom: 0.5rem; }
     .tab-btn { flex: 1; padding: 0.5rem; border: none; background: transparent; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: calc(var(--radius-sm) - 2px); cursor: pointer; transition: var(--transition); }
-    .tab-btn.active { background-color: #ffffff; color: var(--primary-color); box-shadow: var(--shadow-sm); }
+    .tab-btn.active { background-color: var(--bg-card); color: var(--primary-color); box-shadow: var(--shadow-sm); }
     .upload-slot { display: none; }
     .upload-slot.active { display: block; }
 
@@ -90,7 +90,7 @@
 
     /* Modal Footer */
     .article-modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
-    .modal-cancel-btn { padding: 0.625rem 1rem; border: 1px solid var(--border-color); background: #ffffff; color: var(--text-medium); font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
+    .modal-cancel-btn { padding: 0.625rem 1rem; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-medium); font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
     .modal-cancel-btn:hover { background-color: var(--bg-subtle); }
     .modal-submit-btn { padding: 0.625rem 1.25rem; border: none; background-color: var(--primary-color); color: #ffffff; font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
     .modal-submit-btn:hover { background-color: var(--primary-hover); }
@@ -137,11 +137,11 @@
                         <?php foreach ($posts as $post): ?>
                             <tr>
                                 <td>
-                                    <strong style="color: #0f172a; font-weight: 600;"><?= htmlspecialchars($post['title'] ?? 'Untitled Link') ?></strong>
-                                    <div style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">Slug: <?= htmlspecialchars($post['slug'] ?? '') ?></div>
+                                    <strong style="color: var(--text-dark); font-weight: 600;"><?= htmlspecialchars($post['title'] ?? 'Untitled Link') ?></strong>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Slug: <?= htmlspecialchars($post['slug'] ?? '') ?></div>
                                 </td>
                                 <td><?= htmlspecialchars(trim(($post['first_name'] ?? '') . ' ' . ($post['last_name'] ?? ''))) ?: 'Unknown System Author' ?></td>
-                                <td style="color: #475569;"><?= !empty($post['published_at']) ? date('M d, Y | h:i A', strtotime($post['published_at'])) : 'Pending Timestamp' ?></td>
+                                <td style="color: var(--text-medium);"><?= !empty($post['published_at']) ? date('M d, Y | h:i A', strtotime($post['published_at'])) : 'Pending Timestamp' ?></td>
                                 <td><span class="status-pill"><?= htmlspecialchars($post['status'] ?? 'Draft') ?></span></td>
                                 <td>
                                     <div class="action-container" style="justify-content: center;">
@@ -195,10 +195,10 @@
 
         <?php else: ?>
             <div class="table-responsive-wrapper">
-                <div style="padding: 40px; text-align: center; color: #64748b;">
-                    <span class="material-symbols-outlined" style="font-size: 48px; color: #cbd5e1; margin-bottom: 8px;">auto_stories</span>
-                    <h3 style="margin: 0; font-size: 1rem; color: #475569;">No entries discovered inside core databases context.</h3>
-                    <p style="font-size: 0.85rem; margin: 4px 0 0 0; color: #94a3b8;">Click the button above to begin inserting data structures layout content lines.</p>
+                <div style="padding: 40px; text-align: center; color: var(--text-muted);">
+                    <span class="material-symbols-outlined" style="font-size: 48px; color: var(--text-muted); opacity: 0.55; margin-bottom: 8px;">auto_stories</span>
+                    <h3 style="margin: 0; font-size: 1rem; color: var(--text-medium);">No entries discovered inside core databases context.</h3>
+                    <p style="font-size: 0.85rem; margin: 4px 0 0 0; color: var(--text-muted);">Click the button above to begin inserting data structures layout content lines.</p>
                 </div>
             </div>
         <?php endif; ?>

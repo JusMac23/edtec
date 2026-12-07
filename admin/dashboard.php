@@ -14,6 +14,19 @@ require_once __DIR__ . '/functions.php';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <link rel="stylesheet" href="../css/effects.css">
+    <script src="../js/effects.js" defer></script>
 
     <style>
         /* Theme Variables & Design System */
@@ -59,10 +72,123 @@ require_once __DIR__ . '/functions.php';
 
         /* Dynamic Section Router */
         .dashboard-section { display: none; opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease; }
-        .dashboard-section.active { display: block; opacity: 1; transform: translateY(0); }
+        .dashboard-section.active { display: block; opacity: 1; transform: none; animation: dashSectionReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
         /* Keyframe Fade Animation */
-        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: none; } }
+        @keyframes dashSectionReveal { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: none; } }
+
+        /* Comprehensive CMS Dark Mode Overrides (wins over included cms-*.php :root blocks) */
+        html[data-theme="dark"] {
+            --primary-color: #6366f1;
+            --primary-hover: #818cf8;
+            --primary-light: rgba(99, 102, 241, 0.16);
+            --danger-color: #f87171;
+            --danger-hover: #ef4444;
+            --danger-light: rgba(239, 68, 68, 0.14);
+            --text-dark: #f8fafc;
+            --text-medium: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --bg-card: #0f172a;
+            --bg-subtle: #1e293b;
+        }
+
+        html[data-theme="dark"] .dashboard-content input[type="text"],
+        html[data-theme="dark"] .dashboard-content input[type="email"],
+        html[data-theme="dark"] .dashboard-content input[type="tel"],
+        html[data-theme="dark"] .dashboard-content input[type="password"],
+        html[data-theme="dark"] .dashboard-content select,
+        html[data-theme="dark"] .dashboard-content textarea,
+        html[data-theme="dark"] .article-modal-card input[type="text"],
+        html[data-theme="dark"] .article-modal-card input[type="file"],
+        html[data-theme="dark"] .article-modal-card select,
+        html[data-theme="dark"] .article-modal-card textarea,
+        html[data-theme="dark"] .user-modal-card input[type="text"],
+        html[data-theme="dark"] .user-modal-card input[type="email"],
+        html[data-theme="dark"] .user-modal-card input[type="tel"],
+        html[data-theme="dark"] .user-modal-card input[type="password"],
+        html[data-theme="dark"] .user-modal-card select {
+            background-color: #020617 !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
+        }
+
+        html[data-theme="dark"] .dashboard-content input::placeholder,
+        html[data-theme="dark"] .dashboard-content textarea::placeholder,
+        html[data-theme="dark"] .article-modal-card input::placeholder,
+        html[data-theme="dark"] .article-modal-card textarea::placeholder,
+        html[data-theme="dark"] .user-modal-card input::placeholder {
+            color: #64748b !important;
+        }
+
+        html[data-theme="dark"] .about-remove-field-btn,
+        html[data-theme="dark"] .courses-remove-field-btn,
+        html[data-theme="dark"] .policy-remove-field-btn,
+        html[data-theme="dark"] .modal-cancel-btn {
+            background-color: #1e293b !important;
+            color: #cbd5e1 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+
+        html[data-theme="dark"] .about-remove-field-btn:hover,
+        html[data-theme="dark"] .courses-remove-field-btn:hover,
+        html[data-theme="dark"] .policy-remove-field-btn:hover {
+            background-color: rgba(239, 68, 68, 0.16) !important;
+            color: #fca5a5 !important;
+            border-color: rgba(239, 68, 68, 0.35) !important;
+        }
+
+        html[data-theme="dark"] .modal-cancel-btn:hover {
+            background-color: #334155 !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] .about-cms-form h1,
+        html[data-theme="dark"] .courses-cms-form .form-grid h1,
+        html[data-theme="dark"] .policy-cms-form h1,
+        html[data-theme="dark"] .contact-cms-form h1,
+        html[data-theme="dark"] .footer-cms-form h1 {
+            color: #a5b4fc !important;
+        }
+
+        html[data-theme="dark"] .badge-administrator {
+            background-color: rgba(239, 68, 68, 0.16) !important;
+            color: #fca5a5 !important;
+            border-color: rgba(239, 68, 68, 0.35) !important;
+        }
+
+        html[data-theme="dark"] .badge-subscriber {
+            background-color: rgba(99, 102, 241, 0.18) !important;
+            color: #a5b4fc !important;
+            border-color: rgba(99, 102, 241, 0.35) !important;
+        }
+
+        html[data-theme="dark"] .edit-trigger-btn:hover,
+        html[data-theme="dark"] .edit-user-btn:hover {
+            color: #a5b4fc !important;
+        }
+
+        html[data-theme="dark"] .error-alert {
+            background-color: rgba(127, 29, 29, 0.32) !important;
+            color: #fca5a5 !important;
+            border-color: rgba(239, 68, 68, 0.35) !important;
+        }
+
+        html[data-theme="dark"] .success-alert {
+            background-color: rgba(20, 83, 45, 0.32) !important;
+            color: #86efac !important;
+            border-color: rgba(34, 197, 94, 0.35) !important;
+        }
+
+        html[data-theme="dark"] .article-modal-overlay,
+        html[data-theme="dark"] .user-modal-overlay {
+            background-color: rgba(2, 6, 23, 0.75) !important;
+        }
+
+        html[data-theme="dark"] .upload-tabs .tab-btn.active {
+            color: #a5b4fc !important;
+        }
 
         /* Responsive Breakpoints */
         @media screen and (max-width: 1024px) {

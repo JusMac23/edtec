@@ -2,29 +2,28 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/SmtpMailer.php';
+
 class BrevoMailer
 {
     private const API_BASE = 'https://api.brevo.com/v3';
 
     /**
-     * Send a password-reset OTP email via Brevo Transactional Email API.
+     * Send a password-reset OTP email via SMTP (when configured) or Brevo Transactional Email API.
      *
      * @return array{success: bool, messageId?: string, error?: string}
      */
     public static function sendOtpEmail(string $recipientEmail, string $recipientName, string $otpCode): array
     {
+        $driver      = strtolower(self::getConfig('MAIL_DRIVER', 'auto'));
+        $smtpHost    = self::getConfig('SMTP_HOST');
+        $smtpUser    = self::getConfig('SMTP_USER');
+        $smtpPass    = self::getConfig('SMTP_PASS');
+
         $apiKey      = self::getConfig('BREVO_API_KEY');
-        $senderEmail = self::getConfig('BREVO_SENDER_EMAIL');
-        $senderName  = self::getConfig('BREVO_SENDER_NAME', 'Admin Support');
+        $senderEmail = self::getConfig('SMTP_FROM_EMAIL') ?: self::getConfig('BREVO_SENDER_EMAIL') ?: $smtpUser;
+        $senderName  = self::getConfig('SMTP_FROM_NAME') ?: self::getConfig('BREVO_SENDER_NAME', 'Admin Support');
         $appName     = self::getConfig('APP_NAME', 'EDTEC');
-
-        if ($apiKey === '') {
-            return ['success' => false, 'error' => 'Brevo API Key is missing. Ensure your .env file defines BREVO_API_KEY.'];
-        }
-
-        if ($senderEmail === '' || !filter_var($senderEmail, FILTER_VALIDATE_EMAIL)) {
-            return ['success' => false, 'error' => 'Sender Email is missing or invalid. Ensure your .env file defines a valid BREVO_SENDER_EMAIL.'];
-        }
 
         $safeName = trim($recipientName) !== '' ? trim($recipientName) : $recipientEmail;
         $safeOtp  = htmlspecialchars($otpCode, ENT_QUOTES, 'UTF-8');
@@ -62,22 +61,63 @@ class BrevoMailer
             . "This code expires in 15 minutes.\n"
             . "If you did not request this, you can safely ignore this email.\n";
 
+        $subject = "Your {$appName} Password Reset OTP Code";
+
+        $useSmtp = ($driver === 'smtp') || ($driver === 'auto' && $smtpHost !== '' && $smtpUser !== '' && $smtpPass !== '');
+        if ($useSmtp) {
+            return SmtpMailer::send([
+                'host'       => $smtpHost,
+                'port'       => (int) self::getConfig('SMTP_PORT', '587'),
+                'encryption' => self::getConfig('SMTP_ENCRYPTION', 'tls'),
+                'username'   => $smtpUser,
+                'password'   => $smtpPass,
+                'fromEmail'  => $senderEmail,
+                'fromName'   => $senderName,
+                'toEmail'    => $recipientEmail,
+                'toName'     => $safeName,
+                'subject'    => $subject,
+                'htmlBody'   => $htmlContent,
+                'textBody'   => $textContent,
+            ]);
+        }
+
+        $brevoSenderEmail = self::getConfig('BREVO_SENDER_EMAIL');
+        $brevoSenderName  = self::getConfig('BREVO_SENDER_NAME', 'Admin Support');
+
+        if ($apiKey === '') {
+            return ['success' => false, 'error' => 'Brevo API Key is missing. Ensure your .env file defines BREVO_API_KEY.'];
+        }
+
+        if ($brevoSenderEmail === '' || !filter_var($brevoSenderEmail, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'error' => 'Sender Email is missing or invalid. Ensure your .env file defines a valid BREVO_SENDER_EMAIL.'];
+        }
+
+        $blockedInfo = self::getBlockedContactInfo($recipientEmail);
+        if ($blockedInfo !== null) {
+            return [
+                'success' => false,
+                'error'   => "Brevo cannot deliver to {$recipientEmail} because it is on Brevo's Blocked Contacts list ("
+                    . self::formatBlockedReason($blockedInfo)
+                    . '). Verify that the email address exists, then unblock it in Brevo (Transactional -> Settings -> Blocked contacts) or use another valid email.',
+            ];
+        }
+
+        $recipientEntry = ['email' => $recipientEmail];
+        if (trim($recipientName) !== '') {
+            $recipientEntry['name'] = trim($recipientName);
+        }
+
         $payload = [
             'sender' => [
-                'name'  => $senderName,
-                'email' => $senderEmail,
+                'name'  => $brevoSenderName,
+                'email' => $brevoSenderEmail,
             ],
             'replyTo' => [
-                'name'  => $senderName,
-                'email' => $senderEmail,
+                'name'  => $brevoSenderName,
+                'email' => $brevoSenderEmail,
             ],
-            'to' => [
-                [
-                    'email' => $recipientEmail,
-                    'name'  => $safeName,
-                ],
-            ],
-            'subject'     => "Your {$appName} Password Reset OTP Code",
+            'to'          => [$recipientEntry],
+            'subject'     => $subject,
             'htmlContent' => $htmlContent,
             'textContent' => $textContent,
             'tags'        => ['password-reset-otp'],
@@ -107,25 +147,210 @@ class BrevoMailer
             return null;
         }
 
-        $query = ['limit' => 5, 'sort' => 'desc'];
+        $queries = [];
         if ($messageId !== '') {
-            $query['messageId'] = $messageId;
+            $byId = ['limit' => 10, 'sort' => 'desc', 'messageId' => $messageId];
+            if ($recipientEmail !== '') {
+                $byId['email'] = $recipientEmail;
+            }
+            $queries[] = $byId;
         }
         if ($recipientEmail !== '') {
-            $query['email'] = $recipientEmail;
+            $queries[] = ['limit' => 10, 'sort' => 'desc', 'email' => $recipientEmail];
         }
 
-        $result = self::request('GET', '/smtp/statistics/events?' . http_build_query($query), $apiKey);
-        if (!$result['ok'] || empty($result['data']['events']) || !is_array($result['data']['events'])) {
+        foreach ($queries as $query) {
+            $result = self::request('GET', '/smtp/statistics/events?' . http_build_query($query), $apiKey);
+            if ($result['ok'] && !empty($result['data']['events']) && is_array($result['data']['events'])) {
+                $best = self::pickBestEvent($result['data']['events']);
+                if ($best !== null) {
+                    $eventName = (string) ($best['event'] ?? 'unknown');
+                    $reason    = (string) ($best['reason'] ?? '');
+                    if (strtolower($eventName) === 'blocked' && $reason === '' && $recipientEmail !== '') {
+                        $blockedInfo = self::getBlockedContactInfo($recipientEmail);
+                        if ($blockedInfo !== null) {
+                            $reason = self::formatBlockedReason($blockedInfo);
+                        }
+                    }
+                    return [
+                        'event'  => $eventName,
+                        'reason' => $reason,
+                        'date'   => (string) ($best['date'] ?? ''),
+                    ];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Look up whether a recipient address is on Brevo's Transactional Blocked Contacts list.
+     *
+     * @return array{code: string, message: string, blockedAt: string}|null
+     */
+    public static function getBlockedContactInfo(string $recipientEmail): ?array
+    {
+        $apiKey = self::getConfig('BREVO_API_KEY');
+        $target = strtolower(trim($recipientEmail));
+        if ($apiKey === '' || $target === '') {
             return null;
         }
 
-        $latest = $result['data']['events'][0];
-        return [
-            'event'  => (string) ($latest['event'] ?? 'unknown'),
-            'reason' => (string) ($latest['reason'] ?? ''),
-            'date'   => (string) ($latest['date'] ?? ''),
+        $limit = 50;
+        for ($page = 0; $page < 10; $page++) {
+            $offset = $page * $limit;
+            $result = self::request('GET', "/smtp/blockedContacts?limit={$limit}&offset={$offset}", $apiKey);
+            $contacts = $result['ok'] ? ($result['data']['contacts'] ?? null) : null;
+            if (!is_array($contacts) || count($contacts) === 0) {
+                return null;
+            }
+
+            foreach ($contacts as $entry) {
+                if (strtolower(trim((string) ($entry['email'] ?? ''))) === $target) {
+                    $rawReason = $entry['reason'] ?? '';
+                    $code      = is_array($rawReason) ? (string) ($rawReason['code'] ?? '') : '';
+                    $message   = is_array($rawReason) ? (string) ($rawReason['message'] ?? '') : (string) $rawReason;
+                    return [
+                        'code'      => $code,
+                        'message'   => $message,
+                        'blockedAt' => (string) ($entry['blockedAt'] ?? ''),
+                    ];
+                }
+            }
+
+            if (count($contacts) < $limit) {
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Check whether the configured BREVO_SENDER_EMAIL domain is authenticated (DKIM/DMARC) in Brevo.
+     */
+    public static function getSenderDomainWarning(): ?string
+    {
+        $apiKey      = self::getConfig('BREVO_API_KEY');
+        $senderEmail = self::getConfig('BREVO_SENDER_EMAIL');
+        if ($apiKey === '' || $senderEmail === '' || strpos($senderEmail, '@') === false) {
+            return null;
+        }
+
+        $domain = strtolower(substr(strrchr($senderEmail, '@') ?: '', 1));
+        if ($domain === '') {
+            return null;
+        }
+
+        $result = self::request('GET', '/senders/domains', $apiKey);
+        if (!$result['ok'] || !isset($result['data']['domains']) || !is_array($result['data']['domains'])) {
+            return null;
+        }
+
+        $matched = null;
+        foreach ($result['data']['domains'] as $entry) {
+            if (strtolower((string) ($entry['domain_name'] ?? '')) === $domain) {
+                $matched = $entry;
+                break;
+            }
+        }
+
+        if ($matched === null) {
+            return "Sender domain '{$domain}' is not added/authenticated in Brevo Domains, so external providers like gmail.com may bounce or block emails from {$senderEmail}.";
+        }
+
+        $authenticated = (bool) ($matched['authenticated'] ?? false);
+        $verified      = (bool) ($matched['verified'] ?? false);
+        if (!$authenticated || !$verified) {
+            return "Sender domain '{$domain}' is not fully authenticated (DKIM/DMARC) in Brevo.";
+        }
+
+        $detail = self::request('GET', '/senders/domains/' . rawurlencode($domain), $apiKey);
+        $records = $detail['ok'] ? ($detail['data']['dns_records'] ?? null) : null;
+        if (is_array($records)) {
+            $failing = [];
+            foreach (['dkim_record', 'dkim1Record', 'dkim2Record', 'dmarc_record'] as $key) {
+                $rec = $records[$key] ?? null;
+                if (is_array($rec) && array_key_exists('status', $rec) && $rec['status'] === false) {
+                    $host = (string) ($rec['host_name'] ?? $key);
+                    $failing[] = $host;
+                }
+            }
+            if ($failing !== []) {
+                $list = implode(', ', $failing);
+                return "Sender domain '{$domain}' has unverified DNS record(s) in Brevo ({$list}), which can reduce Inbox delivery on external providers like gmail.com.";
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Pick the most informative/final delivery event when Brevo logs multiple events at the same timestamp.
+     *
+     * @param array<int, array<string, mixed>> $events
+     * @return array<string, mixed>|null
+     */
+    private static function pickBestEvent(array $events): ?array
+    {
+        $priorityMap = [
+            'opened'        => 4,
+            'clicks'        => 4,
+            'click'         => 4,
+            'delivered'     => 3,
+            'hardbounces'   => 3,
+            'hard_bounce'   => 3,
+            'softbounces'   => 3,
+            'soft_bounce'   => 3,
+            'blocked'       => 3,
+            'invalid'       => 3,
+            'invalid_email' => 3,
+            'error'         => 3,
+            'spam'          => 3,
+            'unsubscribed'  => 3,
+            'deferred'      => 2,
+            'requests'      => 1,
         ];
+
+        $best     = null;
+        $bestTs   = -1;
+        $bestRank = -1;
+
+        foreach ($events as $ev) {
+            if (!is_array($ev)) {
+                continue;
+            }
+            $ts   = strtotime((string) ($ev['date'] ?? '')) ?: 0;
+            $name = strtolower((string) ($ev['event'] ?? ''));
+            $rank = $priorityMap[$name] ?? 0;
+
+            if ($best === null || $ts > $bestTs || ($ts === $bestTs && $rank > $bestRank)) {
+                $best     = $ev;
+                $bestTs   = $ts;
+                $bestRank = $rank;
+            }
+        }
+
+        return $best;
+    }
+
+    /**
+     * @param array{code: string, message: string, blockedAt: string} $info
+     */
+    private static function formatBlockedReason(array $info): string
+    {
+        $parts = [];
+        if ($info['code'] !== '') {
+            $parts[] = $info['code'];
+        }
+        if ($info['message'] !== '') {
+            $parts[] = $info['message'];
+        }
+        if ($info['blockedAt'] !== '') {
+            $parts[] = 'blocked since ' . $info['blockedAt'];
+        }
+        return $parts !== [] ? implode(' — ', $parts) : 'recipient previously bounced or was blocked';
     }
 
     private static function getConfig(string $key, string $default = ''): string

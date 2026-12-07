@@ -220,12 +220,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/auth-styles.css">
+    <link rel="stylesheet" href="./css/effects.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <script src="./js/effects.js" defer></script>
 </head>
 
 <body>
 
+    <div id="edtecPageTransition" class="edtec-page-transition" aria-hidden="true">
+        <div class="edtec-transition-layer edtec-transition-accent"></div>
+        <div class="edtec-transition-layer edtec-transition-primary">
+            <div class="edtec-transition-brand">
+                <div class="edtec-transition-mark"><span class="edtec-transition-dot"></span>EDTEC</div>
+                <div class="edtec-transition-label">ADMIN PORTAL</div>
+                <div class="edtec-transition-bar"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Ambient background orb (3rd light source) -->
     <div class="login-bg-orb" aria-hidden="true"></div>
+
+    <button type="button" class="auth-theme-toggle" id="authThemeToggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
 
     <div class="login-container">
 
@@ -334,13 +363,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <script>
-        // ═══ Theme Sync ═══
-        // Synchronize dark/light layout context matching theme configurations from dashboard
-        const currentTheme = localStorage.getItem('theme');
-        if (currentTheme === 'dark' || (!currentTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
-
         // ═══ Password Toggle ═══
         // Handle Reveal/Obfuscate transformations on password text fields
         const passwordToggle = document.getElementById('passwordToggle');

@@ -45,6 +45,19 @@ try {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <link rel="stylesheet" href="./css/effects.css">
+    <script src="./js/effects.js" defer></script>
 
     <style>
         /* Theme Alignment System (Matches Header & Footer Palette) */
@@ -101,28 +114,29 @@ try {
         .no-posts { grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--card-bg); border: 1px dashed var(--card-border); border-radius: 12px; color: var(--text-subtle); }
 
         /* ARTICLE MODAL SYSTEM STYLES */
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 1.5rem; backdrop-filter: blur(5px); }
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(2, 6, 23, 0.72); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 1.5rem; backdrop-filter: blur(6px); }
         .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content { background: var(--bg-primary, #ffffff); width: 100%; max-width: 850px; max-height: 90vh; border-radius: 24px; overflow-y: auto; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); transform: translateY(30px) scale(0.98); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .modal-content { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); width: 100%; max-width: 850px; max-height: 90vh; border-radius: 24px; overflow-y: auto; position: relative; box-shadow: var(--shadow-lg); transform: translateY(30px) scale(0.98); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
-        .modal-close { position: absolute; top: 20px; right: 20px; background: rgba(0, 0, 0, 0.5); color: #ffffff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background 0.2s ease, transform 0.2s ease; }
-        .modal-close:hover { background: rgba(0, 0, 0, 0.8); transform: scale(1.05); }
-        .modal-img-wrapper { width: 100%; height: 400px; overflow: hidden; background-color: var(--bg-secondary, #f3f4f6); }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: rgba(15, 23, 42, 0.65); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.18); width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; backdrop-filter: blur(6px); transition: background 0.2s ease, transform 0.2s ease; }
+        .modal-close:hover { background: var(--accent-primary); border-color: var(--accent-primary); transform: scale(1.06); }
+        .modal-img-wrapper { width: 100%; height: 400px; overflow: hidden; background-color: var(--page-bg); border-bottom: 1px solid var(--card-border); }
         .modal-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
         .modal-body { padding: 3rem; }
-        .modal-title { font-size: 2.25rem; font-weight: 800; margin: 0.5rem 0 1rem 0; color: var(--accent, #111827); line-height: 1.2; letter-spacing: -0.03em; }
-        .modal-meta { font-size: 0.95rem; color: var(--text-secondary, #6b7280); margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--card-border, #e5e7eb); }
-        .modal-text { font-size: 1.1rem; line-height: 1.8; color: var(--text-primary, #374151); }
+        .modal-title { font-size: 2.25rem; font-weight: 800; margin: 0.5rem 0 1rem 0; color: var(--text-main); line-height: 1.2; letter-spacing: -0.03em; }
+        .modal-meta { font-size: 0.95rem; color: var(--text-subtle); margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); }
+        .modal-text { font-size: 1.1rem; line-height: 1.8; color: var(--text-subtle); }
+        .modal-text strong, .modal-text h1, .modal-text h2, .modal-text h3 { color: var(--text-main); }
         .modal-text p { margin-bottom: 1.25rem; }
 
         /* Prevents body from scrolling when modal is open */
         body.modal-open { overflow: hidden; }
 
         /* Dark Mode Considerations for Modal */
-        body.dark .modal-content, [data-theme="dark"] .modal-content { background: var(--bg-primary, #1f2937); }
-        body.dark .modal-title, [data-theme="dark"] .modal-title { color: #ffffff; }
-        body.dark .modal-text, [data-theme="dark"] .modal-text { color: rgba(255, 255, 255, 0.85); }
-        body.dark .modal-meta, [data-theme="dark"] .modal-meta { border-color: rgba(255, 255, 255, 0.1); }
+        body.dark .modal-content, [data-theme="dark"] .modal-content { background: var(--card-bg); border-color: var(--card-border); }
+        body.dark .modal-title, [data-theme="dark"] .modal-title { color: var(--text-main); }
+        body.dark .modal-text, [data-theme="dark"] .modal-text { color: #cbd5e1; }
+        body.dark .modal-meta, [data-theme="dark"] .modal-meta { border-color: var(--card-border); color: var(--text-subtle); }
 
         /* Responsive Modal adjustments */
         @media screen and (max-width: 768px) {

@@ -14,6 +14,19 @@ require_once __DIR__ . '/auth/auth.php';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <link rel="stylesheet" href="./css/effects.css">
+    <script src="./js/effects.js" defer></script>
     
     <style>
         /* Theme System Aligned with Courses Design */
@@ -40,7 +53,7 @@ require_once __DIR__ . '/auth/auth.php';
 
         /* Typography Inside Cards */
         .section-title { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin: 0 0 1.5rem 0; line-height: 1.25; }
-        .policy-card h3 { color: var(--accent-primary); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+        .policy-card h3 { color: var(--badge-text); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; }
         .policy-card h4 { color: var(--text-main); font-size: 1.05rem; font-weight: 600; margin: 1.5rem 0 0.75rem; }
         .policy-card p { font-size: 1.025rem; line-height: 1.7; color: var(--text-subtle); margin: 0 0 1.25rem 0; text-align: justify; }
         .policy-card strong { color: var(--text-main); }
@@ -56,7 +69,7 @@ require_once __DIR__ . '/auth/auth.php';
         .flex-list li:last-child { border-bottom: none; }
         .flex-list li span:last-child { color: var(--text-main); font-weight: 700; }
         .flex-list li.total-row { background-color: var(--badge-bg); color: var(--text-main); font-weight: 800; }
-        .flex-list li.total-row span { color: var(--accent-primary); }
+        .flex-list li.total-row span { color: var(--badge-text); }
 
         /* Table Styling */
         .table-responsive { overflow-x: auto; margin-bottom: 1.5rem; border-radius: 8px; border: 1px solid var(--card-border); }
@@ -90,6 +103,24 @@ require_once __DIR__ . '/auth/auth.php';
             <span>// INSTITUTIONAL POLICIES</span>
             <h1>Academic Rules & Regulations</h1>
             <p>A comprehensive guide to EDTEC Academy's grading systems, admission procedures, attendance policies, and fee structures.</p>
+            <nav class="edtec-quick-pills" aria-label="Academic Rules Sections">
+                <a href="#fees-breakdown" class="edtec-quick-pill">
+                    <span class="material-symbols-outlined">payments</span>
+                    Tuition &amp; Fees
+                </a>
+                <a href="#grading-system" class="edtec-quick-pill">
+                    <span class="material-symbols-outlined">grading</span>
+                    Grading System
+                </a>
+                <a href="#entry-requirements" class="edtec-quick-pill">
+                    <span class="material-symbols-outlined">fact_check</span>
+                    Entry Requirements
+                </a>
+                <a href="#attendance-rules" class="edtec-quick-pill">
+                    <span class="material-symbols-outlined">event_available</span>
+                    Attendance Rules
+                </a>
+            </nav>
         </div>
     </section>
 
@@ -97,7 +128,8 @@ require_once __DIR__ . '/auth/auth.php';
     <main class="policy-wrapper">
             
         <!-- Section A -->
-        <article class="policy-card animate-fade-in" style="animation-delay: 0.1s;">
+        <article id="fees-breakdown" class="policy-card animate-fade-in" style="animation-delay: 0.1s;">
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">payments</span>
             <h2 class="section-title">A. Schedule and Breakdown of Tuition and Other Fees</h2>
             
             <h3>Tuition Fee Schedule</h3>
@@ -117,7 +149,8 @@ require_once __DIR__ . '/auth/auth.php';
         </article>
 
         <!-- Section B -->
-        <article class="policy-card animate-fade-in" style="animation-delay: 0.2s;">
+        <article id="grading-system" class="policy-card animate-fade-in" style="animation-delay: 0.2s;">
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">grading</span>
             <h2 class="section-title">B. Documented Grading System</h2> 
             <p>EDTEC Academy Inc. makes use of the Cumulate Grading System wherein the average per subject at the end of the course will be computed up to the second decimal place.</p>
             
@@ -170,7 +203,8 @@ require_once __DIR__ . '/auth/auth.php';
         </article>
 
         <!-- Section C -->
-        <article class="policy-card animate-fade-in" style="animation-delay: 0.3s;">    
+        <article id="entry-requirements" class="policy-card animate-fade-in" style="animation-delay: 0.3s;">    
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">fact_check</span>
             <h2 class="section-title">C. Entry Requirements for the Program</h2> 
             
             <h3>Admission Procedure</h3>
@@ -210,7 +244,8 @@ require_once __DIR__ . '/auth/auth.php';
         </article>
 
         <!-- Section D -->
-        <article class="policy-card animate-fade-in" style="animation-delay: 0.4s;">        
+        <article id="attendance-rules" class="policy-card animate-fade-in" style="animation-delay: 0.4s;">        
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">event_available</span>
             <h2 class="section-title">D. Rules on Attendance</h2>  
             
             <h3>A. Policies</h3>

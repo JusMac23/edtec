@@ -380,7 +380,7 @@
             if (e.target === overlay) closeModal();
         });
 
-        document.querySelectorAll('.edit-trigger-btn').forEach(btn => {
+        document.querySelectorAll('#officersTable .edit-trigger-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 modalTitle.innerText = "Modify Officer Profile";
                 modalSubmitBtn.innerText = "Save Adjustments";

@@ -110,19 +110,24 @@ openBtns.forEach(btn => {
 
 // Close Logic Variables
 const closeModal = () => {
+    if (!modal) return;
     modal.classList.remove('active');
     document.body.classList.remove('modal-open');
 };
 
 // Close on 'X' Button Click
-closeBtn.addEventListener('click', closeModal);
+if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+}
 
 // Close on Outside Overlay Click
-modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-});
+if (modal) {
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+}
 
 // Close on ESC Key
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
 });

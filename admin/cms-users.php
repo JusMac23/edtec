@@ -10,6 +10,10 @@
     .icon-btn.action-accent-btn { display: inline-flex; align-items: center; gap: 0.5rem; background-color: var(--primary-color); color: #ffffff; border: none; border-radius: var(--radius-sm); padding: 0.625rem 1.125rem; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-sm); }
     .icon-btn.action-accent-btn:hover { background-color: var(--primary-hover); box-shadow: var(--shadow-md); transform: translateY(-1px); }
     .action-icon { width: 18px; height: 18px; stroke: currentColor; }
+    .action-container { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .action-ui-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-medium); cursor: pointer; text-decoration: none; transition: var(--transition); }
+    .action-ui-btn .material-symbols-outlined { font-size: 18px; }
+    .edit-user-btn:hover { border-color: var(--primary-color); color: var(--primary-color); background-color: var(--primary-light); }
 
     /* CMS Table Container */
     .cms-table-card { font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
@@ -51,14 +55,14 @@
     .form-row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
     .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--text-dark); }
-    .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="tel"], .form-group input[type="password"], .form-group select { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: #ffffff; box-sizing: border-box; transition: var(--transition); }
+    .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="tel"], .form-group input[type="password"], .form-group select { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: var(--bg-card); box-sizing: border-box; transition: var(--transition); }
     .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
     
     .disabled-input-look { background-color: var(--bg-subtle) !important; cursor: not-allowed; color: var(--text-muted) !important; }
 
     /* Modal Footer */
     .user-modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
-    .modal-cancel-btn { padding: 0.625rem 1rem; border: 1px solid var(--border-color); background: #ffffff; color: var(--text-medium); font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
+    .modal-cancel-btn { padding: 0.625rem 1rem; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-medium); font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
     .modal-cancel-btn:hover { background-color: var(--bg-subtle); }
     .modal-submit-btn { padding: 0.625rem 1.25rem; border: none; background-color: var(--primary-color); color: #ffffff; font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
     .modal-submit-btn:hover { background-color: var(--primary-hover); }
@@ -99,20 +103,22 @@
                         <th>Role</th>
                         <th>Timestamp Logged-In</th>
                         <th>Timestamp Logged-Out</th>
+                        <th style="text-align: center;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($users_list) || !is_array($users_list)): ?>
                         <tr>
-                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px 20px;">
+                            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px 20px;">
                                 <span class="material-symbols-outlined" style="font-size: 48px; color: #cbd5e1; display: block; margin-bottom: 8px;">manage_accounts</span>
                                 No profile indexes populated matching framework standard variables.
                             </td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($users_list as $userProfileItem): ?>
+                            <?php $fullName = trim(($userProfileItem['first_name'] ?? '') . ' ' . ($userProfileItem['last_name'] ?? '')); ?>
                             <tr>
-                                <td style="font-weight: 600; color: var(--text-dark);"><?= htmlspecialchars(($userProfileItem['first_name'] ?? '') . ' ' . ($userProfileItem['last_name'] ?? '')) ?></td>
+                                <td style="font-weight: 600; color: var(--text-dark);"><?= htmlspecialchars($fullName) ?></td>
                                 <td style="color: var(--text-medium);"><?= htmlspecialchars($userProfileItem['email'] ?? '') ?></td>
                                 <td>
                                     <span class="badge badge-<?= (($userProfileItem['role'] ?? '') === 'administrator') ? 'administrator' : 'subscriber' ?>">
@@ -124,6 +130,20 @@
                                 </td>
                                 <td style="color: var(--text-muted); font-size: 0.85rem;">
                                     <?= htmlspecialchars($userProfileItem['last_logout_at'] ?? 'N/A') ?>
+                                </td>
+                                <td>
+                                    <div class="action-container">
+                                        <button type="button"
+                                                class="action-ui-btn edit-user-btn"
+                                                title="Edit User"
+                                                aria-label="Edit User <?= htmlspecialchars($fullName) ?>"
+                                                data-user-id="<?= (int) ($userProfileItem['id'] ?? 0) ?>"
+                                                data-user-fname="<?= htmlspecialchars($userProfileItem['first_name'] ?? '') ?>"
+                                                data-user-lname="<?= htmlspecialchars($userProfileItem['last_name'] ?? '') ?>"
+                                                data-user-email="<?= htmlspecialchars($userProfileItem['email'] ?? '') ?>">
+                                            <span class="material-symbols-outlined">edit</span>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -146,7 +166,7 @@
             </button>
         </div>
 
-        <form action="dashboard.php" method="POST" class="user-modal-form">
+        <form action="dashboard.php?tab=system-users" method="POST" class="user-modal-form">
             <input type="hidden" name="action" value="register_user_cms">
 
             <?php if (!empty($error)): ?>
@@ -235,40 +255,125 @@
     </div>
 </div>
 
+<div class="user-modal-overlay" id="editUserModalOverlay">
+    <div class="user-modal-card" style="max-width: 520px;">
+        <div class="user-modal-header">
+            <h3>Edit User Profile</h3>
+            <button type="button" class="user-modal-close-btn" id="modalCloseEditUserBtn" title="Close Modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <form action="dashboard.php?tab=system-users" method="POST" class="user-modal-form">
+            <input type="hidden" name="action" value="update_user_cms">
+            <input type="hidden" name="user_id" id="editUserId" value="<?= !empty($editUserError) ? htmlspecialchars((string) ($_POST['user_id'] ?? '')) : '' ?>">
+
+            <?php if (!empty($editUserError)): ?>
+                <div class="modal-alert-box error-alert">
+                    ⚠️ <?= htmlspecialchars($editUserError) ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="form-row-2col">
+                <div class="form-group">
+                    <label for="editFirstName">First Name</label>
+                    <input type="text" id="editFirstName" name="first_name" required
+                           value="<?= !empty($editUserError) ? htmlspecialchars($_POST['first_name'] ?? '') : '' ?>"
+                           placeholder="First Name" autocomplete="given-name">
+                </div>
+
+                <div class="form-group">
+                    <label for="editLastName">Last Name</label>
+                    <input type="text" id="editLastName" name="last_name" required
+                           value="<?= !empty($editUserError) ? htmlspecialchars($_POST['last_name'] ?? '') : '' ?>"
+                           placeholder="Last Name" autocomplete="family-name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="editNewEmail">Email Address</label>
+                <input type="email" id="editNewEmail" name="new_email" required
+                       value="<?= !empty($editUserError) ? htmlspecialchars($_POST['new_email'] ?? '') : '' ?>"
+                       placeholder="name@example.com" autocomplete="email">
+            </div>
+
+            <div class="user-modal-footer">
+                <button type="button" class="modal-cancel-btn" id="modalCancelEditUserBtn">Cancel</button>
+                <button type="submit" class="modal-submit-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const userOverlay = document.getElementById('userModalOverlay');
-        const openUserBtn = document.getElementById('modalOpenUserBtn');
-        const closeUserBtn = document.getElementById('modalCloseUserBtn');
-        const cancelUserBtn = document.getElementById('modalCancelUserBtn');
+        const bindUserModal = (overlayId, closeIds) => {
+            const overlay = document.getElementById(overlayId);
+            if (!overlay) return { overlay: null, open: () => {}, close: () => {} };
 
-        // STRUCTURAL FIX: Detach the modal from its original parent and append it directly to the <body>.
-        if (userOverlay) {
-            document.body.appendChild(userOverlay);
-        }
+            // Keep modal backdrop at the body root so blur covers the full viewport.
+            document.body.appendChild(overlay);
 
-        const openUserModal = () => {
-            if (userOverlay) userOverlay.classList.add('active');
-        };
+            const open = () => {
+                overlay.classList.add('active');
+                document.body.classList.add('modal-open');
+            };
 
-        const closeUserModal = () => {
-            if (userOverlay) userOverlay.classList.remove('active');
-        };
+            const close = () => {
+                overlay.classList.remove('active');
+                if (!document.querySelector('.user-modal-overlay.active')) {
+                    document.body.classList.remove('modal-open');
+                }
+            };
 
-        if (userOverlay) {
-            if (openUserBtn) openUserBtn.addEventListener('click', openUserModal);
-            if (closeUserBtn) closeUserBtn.addEventListener('click', closeUserModal);
-            if (cancelUserBtn) cancelUserBtn.addEventListener('click', closeUserModal);
-
-            // Close modal when background backdrop is clicked
-            userOverlay.addEventListener('click', (e) => {
-                if (e.target === userOverlay) closeUserModal();
+            closeIds.forEach((id) => {
+                const btn = document.getElementById(id);
+                if (btn) btn.addEventListener('click', close);
             });
-        }
 
-        // Auto-reopen modal if validation errors occur during user creation
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) close();
+            });
+
+            return { overlay, open, close };
+        };
+
+        const addUserModal = bindUserModal('userModalOverlay', ['modalCloseUserBtn', 'modalCancelUserBtn']);
+        const openUserBtn = document.getElementById('modalOpenUserBtn');
+        if (openUserBtn) openUserBtn.addEventListener('click', addUserModal.open);
+
+        const editUserModal = bindUserModal('editUserModalOverlay', ['modalCloseEditUserBtn', 'modalCancelEditUserBtn']);
+        const editUserId = document.getElementById('editUserId');
+        const editFirstName = document.getElementById('editFirstName');
+        const editLastName = document.getElementById('editLastName');
+        const editNewEmail = document.getElementById('editNewEmail');
+
+        document.querySelectorAll('#system-users .edit-user-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (editUserId) editUserId.value = btn.getAttribute('data-user-id') || '';
+                if (editFirstName) editFirstName.value = btn.getAttribute('data-user-fname') || '';
+                if (editLastName) editLastName.value = btn.getAttribute('data-user-lname') || '';
+                if (editNewEmail) editNewEmail.value = btn.getAttribute('data-user-email') || '';
+                editUserModal.open();
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (addUserModal.overlay && addUserModal.overlay.classList.contains('active')) addUserModal.close();
+                if (editUserModal.overlay && editUserModal.overlay.classList.contains('active')) editUserModal.close();
+            }
+        });
+
+        // Auto-reopen modal if validation errors occur during user creation or profile editing
         <?php if (!empty($error) && isset($_POST['action']) && $_POST['action'] === 'register_user_cms'): ?>
-            openUserModal();
+            addUserModal.open();
+        <?php endif; ?>
+        <?php if (!empty($editUserError)): ?>
+            editUserModal.open();
         <?php endif; ?>
     });
 </script>

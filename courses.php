@@ -123,6 +123,19 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <link rel="stylesheet" href="./css/effects.css">
+    <script src="./js/effects.js" defer></script>
 
     <style>
         /* Theme System Aligned with Index */
@@ -175,6 +188,20 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
             <span>// ACADEMIC OFFERINGS</span>
             <h1>Explore Our Programs</h1>
             <p>Empowering future tech leaders with comprehensive, industry-aligned training programs built for real-world excellence.</p>
+            <nav class="edtec-quick-pills" aria-label="Course Tracks">
+                <a href="#2-year-bundled" class="edtec-quick-pill">
+                    <span class="material-symbols-outlined">auto_awesome</span>
+                    2-Year Bundled
+                </a>
+                <a href="#nominal-duration" class="edtec-quick-pill">
+                    <span class="material-symbols-outlined">schedule</span>
+                    Nominal Duration
+                </a>
+                <a href="#special-training" class="edtec-quick-pill">
+                    <span class="material-symbols-outlined">workspace_premium</span>
+                    Special Training
+                </a>
+            </nav>
         </div>
     </section>
 
@@ -183,6 +210,7 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
 
         <!-- 2-Year Bundled Course Section -->
         <article id="2-year-bundled" class="course-card animate-fade-in">
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">auto_awesome</span>
             <div class="course-header-label">
                 <span class="material-symbols-outlined" style="font-size: 18px;">auto_awesome</span>
                 Bundled Academic Program
@@ -203,6 +231,7 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
 
         <!-- Nominal Duration Course Section -->
         <article id="nominal-duration" class="course-card animate-fade-in">
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">schedule</span>
             <div class="course-header-label">
                 <span class="material-symbols-outlined" style="font-size: 18px;">schedule</span>
                 Duration Certification
@@ -223,6 +252,7 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
 
         <!-- Special Training Section -->
         <article id="special-training" class="course-card animate-fade-in">
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">workspace_premium</span>
             <div class="course-header-label">
                 <span class="material-symbols-outlined" style="font-size: 18px;">workspace_premium</span>
                 Specialized Track

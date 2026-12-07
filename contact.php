@@ -47,6 +47,19 @@ extract($contactData);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <link rel="stylesheet" href="./css/effects.css">
+    <script src="./js/effects.js" defer></script>
     
     <style>
         /* Theme System Aligned with Administrative Rules & Courses Design */
@@ -92,6 +105,7 @@ extract($contactData);
         .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
         .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--text-main); }
         .form-group input, .form-group textarea { font-family: inherit; width: 100%; padding: 0.75rem 1rem; box-sizing: border-box; border: 1px solid var(--input-border); background-color: var(--input-bg); border-radius: 12px; font-size: 0.95rem; color: var(--text-main); transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-subtle); opacity: 0.75; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 4px var(--focus-ring); }
         .form-group textarea { min-height: 140px; resize: vertical; }
 

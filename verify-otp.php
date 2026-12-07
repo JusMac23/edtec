@@ -51,27 +51,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     } elseif ($formAction === 'check_status') {
-        $event = BrevoMailer::getDeliveryStatus(
-            (string) ($_SESSION['otp_message_id'] ?? ''),
-            (string) ($_SESSION['reset_email'] ?? '')
-        );
-
-        if ($event === null) {
-            $status_type = 'info';
-            $status_msg  = 'Brevo has queued the email, and no final delivery event is reported yet. Wait 10–30 seconds, check Spam/Junk, or verify your sender domain DNS in Brevo.';
+        $msgId = (string) ($_SESSION['otp_message_id'] ?? '');
+        if (strpos($msgId, 'smtp:') === 0) {
+            $status_type = 'success';
+            $status_msg  = 'This OTP email was sent directly via your configured SMTP server. Check your Inbox and Spam/Junk folder.';
         } else {
-            $evName   = strtolower($event['event']);
-            $evReason = $event['reason'] !== '' ? ' Reason: ' . $event['reason'] : '';
+            $event         = BrevoMailer::getDeliveryStatus($msgId, (string) ($_SESSION['reset_email'] ?? ''));
+            $domainWarning = BrevoMailer::getSenderDomainWarning();
 
-            if ($evName === 'delivered') {
-                $status_type = 'success';
-                $status_msg  = 'Brevo reports this OTP email as delivered to your mail server. Please check your Spam/Junk or Promotions folder.';
-            } elseif (in_array($evName, ['hard_bounce', 'soft_bounce', 'blocked', 'invalid_email', 'error'], true)) {
-                $status_type = 'warning';
-                $status_msg  = "Brevo delivery status: {$evName}.{$evReason} If your BREVO_SENDER_EMAIL domain is not SPF/DKIM/DMARC authenticated in Brevo, the recipient mail server may reject or block it.";
+            if ($event === null) {
+                $status_type = $domainWarning ? 'warning' : 'info';
+                $status_msg  = ($domainWarning ? $domainWarning . ' ' : '')
+                    . 'Brevo has queued the email, and no final delivery event is reported yet.';
             } else {
-                $status_type = 'info';
-                $status_msg  = "Brevo delivery status: {$evName}.{$evReason}";
+                $evName   = strtolower($event['event']);
+                $evReason = $event['reason'] !== '' ? ' Reason: ' . $event['reason'] : '';
+
+                if (in_array($evName, ['delivered', 'opened', 'clicks', 'click'], true)) {
+                    $status_type = 'success';
+                    $status_msg  = 'Brevo reports this OTP email as delivered to your mail server. Please check your Spam/Junk or Promotions folder.';
+                } elseif (in_array($evName, ['hardbounces', 'hard_bounce', 'softbounces', 'soft_bounce', 'blocked', 'invalid', 'invalid_email', 'error', 'spam'], true)) {
+                    $status_type = 'warning';
+                    $status_msg  = "Brevo delivery status: {$evName}.{$evReason}"
+                        . ($domainWarning ? " ({$domainWarning})" : '');
+                } else {
+                    $status_type = $domainWarning ? 'warning' : 'info';
+                    $status_msg  = "Brevo delivery status: {$evName}.{$evReason}"
+                        . ($domainWarning ? " ({$domainWarning})" : '');
+                }
             }
         }
     } else {
@@ -107,10 +114,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/auth-styles.css">
+    <link rel="stylesheet" href="./css/effects.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <script src="./js/effects.js" defer></script>
 </head>
 <body>
 
+    <div id="edtecPageTransition" class="edtec-page-transition" aria-hidden="true">
+        <div class="edtec-transition-layer edtec-transition-accent"></div>
+        <div class="edtec-transition-layer edtec-transition-primary">
+            <div class="edtec-transition-brand">
+                <div class="edtec-transition-mark"><span class="edtec-transition-dot"></span>EDTEC</div>
+                <div class="edtec-transition-label">VERIFY OTP</div>
+                <div class="edtec-transition-bar"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="login-bg-orb" aria-hidden="true"></div>
+
+    <button type="button" class="auth-theme-toggle" id="authThemeToggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
 
     <div class="login-container">
         <div class="login-header">
@@ -171,12 +207,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Change Email / Back
         </a>
     </div>
-
-    <script>
-        const currentTheme = localStorage.getItem('theme');
-        if (currentTheme === 'dark' || (!currentTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
-    </script>
 </body>
 </html>

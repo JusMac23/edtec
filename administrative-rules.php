@@ -77,6 +77,19 @@ foreach ($extraPolicyDescriptions as $extraVal) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <link rel="stylesheet" href="./css/effects.css">
+    <script src="./js/effects.js" defer></script>
     
     <style>
         /* Theme System Aligned with Courses & Academic Rules Design */
@@ -103,7 +116,7 @@ foreach ($extraPolicyDescriptions as $extraVal) {
 
         /* Typography Inside Cards */
         .section-title { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin: 0 0 1.5rem 0; line-height: 1.25; }
-        .policy-card h2 { color: var(--accent-primary); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .policy-card h2 { color: var(--badge-text); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
 
         /* Badges & Paragraphs */
         .policy-header-label { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent-amber); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
@@ -141,6 +154,7 @@ foreach ($extraPolicyDescriptions as $extraVal) {
     <main class="policy-wrapper">
         
         <article class="policy-card animate-fade-in">
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">gavel</span>
             <div class="policy-header-label">
                 <span class="material-symbols-outlined" style="font-size: 18px;">gavel</span>
                 Official Rules

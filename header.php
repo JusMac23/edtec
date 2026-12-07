@@ -28,12 +28,31 @@
         // Log query errors safely behind the scenes
         error_log("Contact Page DB Fetch Error: " . $e->getMessage());
     }
+
+    if (isset($userId) && $userId && empty($_SESSION['csrf_account_password'])) {
+        try {
+            $_SESSION['csrf_account_password'] = bin2hex(random_bytes(32));
+        } catch (\Throwable $e) {
+            $_SESSION['csrf_account_password'] = hash('sha256', uniqid((string) $userId, true));
+        }
+    }
 ?>
+
+<div id="edtecPageTransition" class="edtec-page-transition" aria-hidden="true">
+    <div class="edtec-transition-layer edtec-transition-accent"></div>
+    <div class="edtec-transition-layer edtec-transition-primary">
+        <div class="edtec-transition-brand">
+            <div class="edtec-transition-mark"><span class="edtec-transition-dot"></span>EDTEC</div>
+            <div class="edtec-transition-label">ACADEMY</div>
+            <div class="edtec-transition-bar"></div>
+        </div>
+    </div>
+</div>
 
 <style>
     /* Theme Variables (Light & Dark Engine) */
     :root { --theme-accent: #0f172a; --theme-highlight: #f59e0b; --theme-highlight-glow: rgba(245, 158, 11, 0.25); --theme-highlight-subtle: rgba(245, 158, 11, 0.1); --topbar-bg: #ea580c; --topbar-text: #ffffff; --topbar-text-hover: #ffedd5; --topbar-btn-bg-hover: rgba(255, 255, 255, 0.15); --header-bg: rgba(15, 23, 42, 0.95); --header-text: #f8fafc; --header-overlay: rgba(255, 255, 255, 0.05); --dropdown-bg: rgba(15, 23, 42, 0.98); --dropdown-text: #f1f5f9; --dropdown-text-muted: #94a3b8; --dropdown-divider: rgba(255, 255, 255, 0.08); --mobile-dropdown-bg: rgba(255, 255, 255, 0.03); --shadow-primary: rgba(0, 0, 0, 0.1); --shadow-secondary: rgba(0, 0, 0, 0.05); --shadow-hover: rgba(0, 0, 0, 0.15); --glass-border: rgba(255, 255, 255, 0.1); --danger-color: #ef4444; --danger-hover: #dc2626; --danger-bg: rgba(239, 68, 68, 0.1); --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; }
-    [data-theme="dark"] { --theme-accent: #020617; --theme-highlight: #fbbf24; --theme-highlight-glow: rgba(251, 191, 36, 0.2); --theme-highlight-subtle: rgba(251, 191, 36, 0.1); --topbar-bg: #9a3412; --topbar-text: #e2e8f0; --topbar-text-hover: #ffffff; --topbar-btn-bg-hover: rgba(255, 255, 255, 0.1); --header-bg: rgba(2, 6, 23, 0.95); --header-text: #f8fafc; --header-overlay: rgba(255, 255, 255, 0.05); --dropdown-bg: rgba(2, 6, 23, 0.98); --dropdown-text: #f8fafc; --dropdown-text-muted: #64748b; --dropdown-divider: rgba(255, 255, 255, 0.05); --mobile-dropdown-bg: rgba(255, 255, 255, 0.02); --shadow-primary: rgba(0, 0, 0, 0.4); --shadow-secondary: rgba(0, 0, 0, 0.3); --shadow-hover: rgba(0, 0, 0, 0.5); --danger-color: #f87171; --danger-hover: #ef4444; --danger-bg: rgba(239, 68, 68, 0.15); --glass-border: rgba(255, 255, 255, 0.05); }
+    [data-theme="dark"] { --theme-accent: #020617; --theme-highlight: #fbbf24; --theme-highlight-glow: rgba(251, 191, 36, 0.24); --theme-highlight-subtle: rgba(251, 191, 36, 0.12); --topbar-bg: #9a3412; --topbar-text: #f1f5f9; --topbar-text-hover: #ffffff; --topbar-btn-bg-hover: rgba(255, 255, 255, 0.12); --header-bg: rgba(2, 6, 23, 0.95); --header-text: #f8fafc; --header-overlay: rgba(255, 255, 255, 0.06); --dropdown-bg: rgba(2, 6, 23, 0.98); --dropdown-text: #f8fafc; --dropdown-text-muted: #94a3b8; --dropdown-divider: rgba(255, 255, 255, 0.08); --mobile-dropdown-bg: rgba(255, 255, 255, 0.03); --shadow-primary: rgba(0, 0, 0, 0.45); --shadow-secondary: rgba(0, 0, 0, 0.35); --shadow-hover: rgba(0, 0, 0, 0.55); --danger-color: #f87171; --danger-hover: #ef4444; --danger-bg: rgba(239, 68, 68, 0.15); --glass-border: rgba(255, 255, 255, 0.08); }
 
     /* Base Reset */
     * { box-sizing: border-box; }
@@ -93,12 +112,63 @@
     .user-email { font-size: 0.8rem; color: var(--dropdown-text-muted); word-break: break-all; margin-bottom: 0.75rem; margin-top: 0; opacity: 0.9; }
     .user-badge { display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; background: var(--theme-highlight-subtle); color: var(--theme-highlight); padding: 0.3rem 0.7rem; border-radius: 20px; }
     .dropdown-divider { border: 0; border-top: 1px solid var(--dropdown-divider); margin: 1rem 0; }
-    .dropdown-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); text-decoration: none; font-size: 0.9rem; color: var(--dropdown-text); font-weight: 500; transition: all 0.2s ease; }
+    .dropdown-item { width: 100%; background: transparent; border: none; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); text-decoration: none; font-size: 0.9rem; color: var(--dropdown-text); font-weight: 500; transition: all 0.2s ease; box-sizing: border-box; }
     .dropdown-item svg { width: 18px; height: 18px; min-width: 18px; min-height: 18px; opacity: 0.7; flex-shrink: 0; transition: opacity 0.2s ease; display: block; }
     .dropdown-item:hover { background-color: var(--header-overlay); color: var(--theme-highlight); }
     .dropdown-item:hover svg { opacity: 1; }
     .logout-link { color: var(--danger-color); }
     .logout-link:hover { background-color: var(--danger-bg); color: var(--danger-hover); }
+
+    /* Account Reset Password Modal */
+    .account-pwd-modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.68); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1.25rem; z-index: 100000; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; }
+    .account-pwd-modal-overlay.active { opacity: 1; visibility: visible; }
+    .account-pwd-modal-card { width: 100%; max-width: 460px; background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 18px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28); overflow: hidden; transform: translateY(18px) scale(0.97); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .account-pwd-modal-overlay.active .account-pwd-modal-card { transform: translateY(0) scale(1); }
+    html[data-theme="dark"] .account-pwd-modal-card { background: #0f172a; color: #f8fafc; border-color: rgba(255, 255, 255, 0.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65); }
+    .account-pwd-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+    html[data-theme="dark"] .account-pwd-modal-header { border-bottom-color: rgba(255, 255, 255, 0.08); }
+    .account-pwd-title-wrap { display: flex; align-items: center; gap: 0.75rem; }
+    .account-pwd-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(79, 70, 229, 0.1); color: #4f46e5; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    html[data-theme="dark"] .account-pwd-icon { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; }
+    .account-pwd-icon svg { width: 20px; height: 20px; }
+    .account-pwd-title-wrap h3 { margin: 0; font-size: 1.05rem; font-weight: 700; color: inherit; line-height: 1.25; }
+    .account-pwd-title-wrap p { margin: 0.2rem 0 0; font-size: 0.8rem; color: #64748b; word-break: break-all; }
+    html[data-theme="dark"] .account-pwd-title-wrap p { color: #94a3b8; }
+    .account-pwd-close-btn { background: transparent; border: none; color: #64748b; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; flex-shrink: 0; }
+    .account-pwd-close-btn:hover { background: rgba(148, 163, 184, 0.15); color: inherit; }
+    .account-pwd-form { padding: 1.35rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .account-pwd-alert { display: none; padding: 0.75rem 0.9rem; border-radius: 10px; font-size: 0.85rem; font-weight: 500; line-height: 1.45; }
+    .account-pwd-alert.is-visible { display: block; }
+    .account-pwd-alert.is-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    html[data-theme="dark"] .account-pwd-alert.is-error { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+    .account-pwd-alert.is-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    html[data-theme="dark"] .account-pwd-alert.is-success { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.3); }
+    .account-pwd-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .account-pwd-field label { font-size: 0.825rem; font-weight: 600; color: inherit; }
+    .account-pwd-input-wrap { position: relative; display: flex; align-items: center; }
+    .account-pwd-input-wrap input { width: 100%; padding: 0.65rem 2.65rem 0.65rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; color: #0f172a; font-family: inherit; font-size: 0.875rem; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; box-sizing: border-box; }
+    .account-pwd-input-wrap input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18); }
+    html[data-theme="dark"] .account-pwd-input-wrap input { background: #020617; color: #f8fafc; border-color: rgba(255, 255, 255, 0.14); }
+    html[data-theme="dark"] .account-pwd-input-wrap input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22); }
+    .account-pwd-eye { position: absolute; right: 0.55rem; background: transparent; border: none; color: #64748b; width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; padding: 0; }
+    .account-pwd-eye:hover { color: #4f46e5; background: rgba(79, 70, 229, 0.1); }
+    html[data-theme="dark"] .account-pwd-eye { color: #94a3b8; }
+    html[data-theme="dark"] .account-pwd-eye:hover { color: #a5b4fc; background: rgba(129, 140, 248, 0.16); }
+    .account-pwd-eye svg { width: 17px; height: 17px; }
+    .account-pwd-eye .eye-hide { display: none; }
+    .account-pwd-eye.revealed .eye-show { display: none; }
+    .account-pwd-eye.revealed .eye-hide { display: block; }
+    .account-pwd-hint { font-size: 0.75rem; color: #64748b; margin-top: 0.1rem; }
+    html[data-theme="dark"] .account-pwd-hint { color: #94a3b8; }
+    .account-pwd-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.35rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+    html[data-theme="dark"] .account-pwd-footer { border-top-color: rgba(255, 255, 255, 0.08); }
+    .account-pwd-cancel { padding: 0.6rem 1rem; border: 1px solid #cbd5e1; background: transparent; color: #475569; border-radius: 10px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .account-pwd-cancel:hover { background: #f1f5f9; color: #0f172a; }
+    html[data-theme="dark"] .account-pwd-cancel { border-color: rgba(255, 255, 255, 0.14); color: #cbd5e1; }
+    html[data-theme="dark"] .account-pwd-cancel:hover { background: #1e293b; color: #f8fafc; }
+    .account-pwd-submit { padding: 0.6rem 1.2rem; border: none; background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff; border-radius: 10px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
+    .account-pwd-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38); }
+    .account-pwd-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* ========================================== MAIN NAVBAR BELOW ========================================== */
     .navbar-below { height: 76px; width: 100%; padding: 0 1.5rem; }
@@ -208,7 +278,7 @@
                     </a>
                 </div>
 
-                <button class="icon-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme">
+                <button class="icon-btn theme-toggle-btn" id="themeToggle" data-theme-toggle aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
                     <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
                     <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                 </button>
@@ -243,6 +313,10 @@
                                 <span class="user-badge"><?= ucfirst(htmlspecialchars($currentUser['role'] ?? 'Administrator')) ?></span>
                             </div>
                             <hr class="dropdown-divider">
+                            <button type="button" class="dropdown-item" id="accountResetPasswordBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span>Reset Password</span>
+                            </button>
                             <a href="<?= $pathPrefix ?? '' ?>logout.php" class="dropdown-item logout-link">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                                 <span>Sign-Out</span>
@@ -277,18 +351,18 @@
                     </a>
                 <?php else: ?>
                     <a href="index.php" class="nav-item">Home</a>
-                    <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'course.php') echo ' active'; ?>">
+                    <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'courses.php' || basename($_SERVER['PHP_SELF']) === 'course.php') echo ' active'; ?>">
                         <span>Courses</span>
-                        <ul<?php if (basename($_SERVER['PHP_SELF']) === 'course.php') echo ' class="active"'; ?>>
+                        <ul<?php if (basename($_SERVER['PHP_SELF']) === 'courses.php' || basename($_SERVER['PHP_SELF']) === 'course.php') echo ' class="active"'; ?>>
                             <li><a href="courses.php#2-year-bundled"><span class="slash">//</span> 2-year Bundled Courses</a></li>
                             <li><a href="courses.php#nominal-duration"><span class="slash">//</span> Nominal Duration Courses</a></li>
                             <li><a href="courses.php#special-training"><span class="slash">//</span> Special Training Courses </a></li>
                         </ul>
                     </div>
 
-                    <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'about.php') echo ' active'; ?>">
+                    <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'about.php' || basename($_SERVER['PHP_SELF']) === 'officers.php') echo ' active'; ?>">
                         <span>About Us</span>
-                        <ul<?php if (basename($_SERVER['PHP_SELF']) === 'about.php') echo ' class="active"'; ?>>
+                        <ul<?php if (basename($_SERVER['PHP_SELF']) === 'about.php' || basename($_SERVER['PHP_SELF']) === 'officers.php') echo ' class="active"'; ?>>
                             <li><a href="about.php#about"><span class="slash">//</span> Facts and History</a></li>
                             <li><a href="about.php#mission-vision"><span class="slash">//</span> Mission and Vision</a></li>
                             <li><a href="about.php#goals"><span class="slash">//</span> Goals</a></li>
@@ -310,6 +384,78 @@
         </div>
     </nav>
 </header>
+
+<?php if (isset($userId) && $userId && isset($currentUser)): ?>
+<div class="account-pwd-modal-overlay" id="accountResetPasswordModal" aria-modal="true" role="dialog" aria-labelledby="accountPwdModalTitle">
+    <div class="account-pwd-modal-card">
+        <div class="account-pwd-modal-header">
+            <div class="account-pwd-title-wrap">
+                <div class="account-pwd-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 id="accountPwdModalTitle">Reset Account Password</h3>
+                    <p><?= htmlspecialchars($currentUser['email'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                </div>
+            </div>
+            <button type="button" class="account-pwd-close-btn" id="accountPwdCloseBtn" aria-label="Close Reset Password Modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <form id="accountResetPasswordForm" class="account-pwd-form" action="<?= $pathPrefix ?? '' ?>auth/change-password.php" method="POST">
+            <input type="hidden" name="csrf_token" id="accountPwdCsrfToken" value="<?= htmlspecialchars((string) ($_SESSION['csrf_account_password'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+
+            <div id="accountResetPwdAlert" class="account-pwd-alert" role="alert" aria-live="polite"></div>
+
+            <div class="account-pwd-field">
+                <label for="accountCurrentPassword">Current Password</label>
+                <div class="account-pwd-input-wrap">
+                    <input type="password" id="accountCurrentPassword" name="current_password" required autocomplete="current-password" placeholder="Enter current password" maxlength="72">
+                    <button type="button" class="account-pwd-eye" data-pwd-target="accountCurrentPassword" aria-label="Toggle current password visibility">
+                        <svg class="eye-show" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg class="eye-hide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="account-pwd-field">
+                <label for="accountNewPassword">New Password</label>
+                <div class="account-pwd-input-wrap">
+                    <input type="password" id="accountNewPassword" name="new_password" required autocomplete="new-password" placeholder="Minimum 8 characters" minlength="8" maxlength="72">
+                    <button type="button" class="account-pwd-eye" data-pwd-target="accountNewPassword" aria-label="Toggle new password visibility">
+                        <svg class="eye-show" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg class="eye-hide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
+                    </button>
+                </div>
+                <span class="account-pwd-hint">Must be 8–72 characters and different from your current password.</span>
+            </div>
+
+            <div class="account-pwd-field">
+                <label for="accountConfirmPassword">Confirm New Password</label>
+                <div class="account-pwd-input-wrap">
+                    <input type="password" id="accountConfirmPassword" name="confirm_password" required autocomplete="new-password" placeholder="Repeat new password" minlength="8" maxlength="72">
+                    <button type="button" class="account-pwd-eye" data-pwd-target="accountConfirmPassword" aria-label="Toggle confirm password visibility">
+                        <svg class="eye-show" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg class="eye-hide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="account-pwd-footer">
+                <button type="button" class="account-pwd-cancel" id="accountPwdCancelBtn">Cancel</button>
+                <button type="submit" class="account-pwd-submit" id="accountPwdSubmitBtn">Update Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+<?php endif; ?>
 
 <script>
     // --- Mobile Menu Navigation Toggle Logic ---
@@ -351,24 +497,51 @@
 
     // --- Theme Engine Toggle & Initialization ---
     const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('theme');
+    const applyThemeState = (theme, animate = false) => {
+        if (animate) {
+            document.documentElement.classList.add('edtec-theme-switching');
+            setTimeout(() => document.documentElement.classList.remove('edtec-theme-switching'), 450);
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        if (themeToggle) {
+            const nextLabel = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+            themeToggle.setAttribute('aria-label', nextLabel);
+            themeToggle.setAttribute('title', nextLabel);
+            if (animate) {
+                themeToggle.classList.remove('is-animating');
+                void themeToggle.offsetWidth;
+                themeToggle.classList.add('is-animating');
+                setTimeout(() => themeToggle.classList.remove('is-animating'), 480);
+            }
+        }
+    };
 
-    if (savedTheme) {
-        document.documentElement.setAttribute('data-theme', savedTheme);
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyThemeState(savedTheme, false);
     } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        applyThemeState('dark', false);
     } else {
-        document.documentElement.setAttribute('data-theme', 'light');
+        applyThemeState('light', false);
     }
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
             const currentTheme = document.documentElement.getAttribute('data-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
+            applyThemeState(newTheme, true);
         });
+    }
+
+    if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onOsThemeChange = (e) => {
+            if (!localStorage.getItem('theme')) {
+                applyThemeState(e.matches ? 'dark' : 'light', true);
+            }
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onOsThemeChange);
     }
 
     // --- Account Dropdown Navigation Logic ---
@@ -380,6 +553,139 @@
             accountDropdown.classList.toggle('active');
             if (navMenu) navMenu.classList.remove('active');
         });
+    }
+
+    // --- Account Profile Reset Password Modal Logic ---
+    const accountResetBtn = document.getElementById('accountResetPasswordBtn');
+    const accountPwdModal = document.getElementById('accountResetPasswordModal');
+    const accountPwdCloseBtn = document.getElementById('accountPwdCloseBtn');
+    const accountPwdCancelBtn = document.getElementById('accountPwdCancelBtn');
+    const accountPwdForm = document.getElementById('accountResetPasswordForm');
+    const accountPwdAlert = document.getElementById('accountResetPwdAlert');
+    const accountPwdSubmitBtn = document.getElementById('accountPwdSubmitBtn');
+    const accountPwdCsrfInput = document.getElementById('accountPwdCsrfToken');
+
+    if (accountPwdModal) {
+        document.addEventListener('DOMContentLoaded', () => {
+            if (accountPwdModal.parentNode !== document.body) {
+                document.body.appendChild(accountPwdModal);
+            }
+        });
+
+        const showPwdAlert = (type, message) => {
+            if (!accountPwdAlert) return;
+            accountPwdAlert.textContent = message;
+            accountPwdAlert.className = `account-pwd-alert is-visible ${type === 'success' ? 'is-success' : 'is-error'}`;
+        };
+
+        const clearPwdAlert = () => {
+            if (!accountPwdAlert) return;
+            accountPwdAlert.textContent = '';
+            accountPwdAlert.className = 'account-pwd-alert';
+        };
+
+        const openPwdModal = () => {
+            if (accountDropdown) accountDropdown.classList.remove('active');
+            if (accountPwdForm) accountPwdForm.reset();
+            accountPwdModal.querySelectorAll('.account-pwd-eye').forEach((btn) => {
+                btn.classList.remove('revealed');
+                const target = document.getElementById(btn.getAttribute('data-pwd-target') || '');
+                if (target) target.setAttribute('type', 'password');
+            });
+            clearPwdAlert();
+            accountPwdModal.classList.add('active');
+            document.body.classList.add('modal-open');
+            const firstInput = document.getElementById('accountCurrentPassword');
+            if (firstInput) setTimeout(() => firstInput.focus(), 120);
+        };
+
+        const closePwdModal = () => {
+            accountPwdModal.classList.remove('active');
+            if (!document.querySelector('.user-modal-overlay.active, .article-modal-overlay.active, .modal-overlay.active')) {
+                document.body.classList.remove('modal-open');
+            }
+        };
+
+        if (accountResetBtn) accountResetBtn.addEventListener('click', openPwdModal);
+        if (accountPwdCloseBtn) accountPwdCloseBtn.addEventListener('click', closePwdModal);
+        if (accountPwdCancelBtn) accountPwdCancelBtn.addEventListener('click', closePwdModal);
+
+        accountPwdModal.addEventListener('click', (e) => {
+            if (e.target === accountPwdModal) closePwdModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && accountPwdModal.classList.contains('active')) {
+                closePwdModal();
+            }
+        });
+
+        accountPwdModal.querySelectorAll('.account-pwd-eye').forEach((eyeBtn) => {
+            eyeBtn.addEventListener('click', () => {
+                const targetId = eyeBtn.getAttribute('data-pwd-target');
+                const input = targetId ? document.getElementById(targetId) : null;
+                if (!input) return;
+                const isPassword = input.getAttribute('type') === 'password';
+                input.setAttribute('type', isPassword ? 'text' : 'password');
+                eyeBtn.classList.toggle('revealed');
+            });
+        });
+
+        if (accountPwdForm) {
+            accountPwdForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                clearPwdAlert();
+
+                const currentPwd = document.getElementById('accountCurrentPassword')?.value || '';
+                const newPwd = document.getElementById('accountNewPassword')?.value || '';
+                const confirmPwd = document.getElementById('accountConfirmPassword')?.value || '';
+
+                if (newPwd.length < 8) {
+                    showPwdAlert('error', 'New password must be at least 8 characters long.');
+                    return;
+                }
+                if (newPwd !== confirmPwd) {
+                    showPwdAlert('error', 'New passwords do not match.');
+                    return;
+                }
+                if (currentPwd === newPwd) {
+                    showPwdAlert('error', 'New password must be different from your current password.');
+                    return;
+                }
+
+                if (accountPwdSubmitBtn) {
+                    accountPwdSubmitBtn.disabled = true;
+                    accountPwdSubmitBtn.textContent = 'Updating...';
+                }
+
+                try {
+                    const response = await fetch(accountPwdForm.getAttribute('action'), {
+                        method: 'POST',
+                        body: new FormData(accountPwdForm),
+                        credentials: 'same-origin'
+                    });
+                    const data = await response.json();
+
+                    if (data && data.csrf_token && accountPwdCsrfInput) {
+                        accountPwdCsrfInput.value = data.csrf_token;
+                    }
+
+                    if (response.ok && data && data.success) {
+                        showPwdAlert('success', data.message || 'Your password has been updated successfully.');
+                        accountPwdForm.reset();
+                    } else {
+                        showPwdAlert('error', (data && data.message) ? data.message : 'Could not update password. Please try again.');
+                    }
+                } catch (err) {
+                    showPwdAlert('error', 'Network error while updating password. Please try again.');
+                } finally {
+                    if (accountPwdSubmitBtn) {
+                        accountPwdSubmitBtn.disabled = false;
+                        accountPwdSubmitBtn.textContent = 'Update Password';
+                    }
+                }
+            });
+        }
     }
 
     // Global document interaction cleaner

@@ -123,6 +123,19 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else if (t === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+            document.documentElement.classList.add('edtec-js', 'edtec-entering');
+        })();
+    </script>
+    <link rel="stylesheet" href="./css/effects.css">
+    <script src="./js/effects.js" defer></script>
 
     <style>
         /* Theme Alignment System (Matches Header & Footer Palette) */
@@ -149,7 +162,7 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
         .story-badge { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--badge-text); background-color: var(--badge-bg); border: 1px solid var(--badge-border); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; width: fit-content; margin-bottom: 1rem; }
         .story-content h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.25; letter-spacing: -0.02em; }
         .story-content p { font-size: 1rem; line-height: 1.75; color: var(--text-subtle); margin: 0; }
-        .story-image-placeholder { background-color: var(--page-bg); border: 1px solid var(--card-border); border-radius: 16px; height: 340px; display: flex; align-items: center; justify-content: center; color: var(--text-subtle); font-weight: 600; overflow: hidden; position: relative; }
+        .story-image-placeholder { background: linear-gradient(135deg, var(--page-bg) 0%, var(--card-bg) 100%); border: 1px solid var(--card-border); border-radius: 16px; height: 340px; display: flex; align-items: center; justify-content: center; color: var(--text-subtle); font-weight: 600; overflow: hidden; position: relative; }
         .story-image-placeholder img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
         .story-section:hover .story-image-placeholder img { transform: scale(1.04); }
 
@@ -256,6 +269,7 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
     <!-- Institutional Goals Section -->
     <section id="goals" class="goals-wrapper">
         <article class="goals-card animate-fade-in">
+            <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">flag</span>
             <div class="goals-header">
                 <span class="section-tag" style="color: var(--accent-amber); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;">// STRATEGIC OBJECTIVES</span>
                 <h2><?= htmlspecialchars($aboutData['goals_title'] ?? 'Institutional Goals', ENT_QUOTES, 'UTF-8') ?></h2>
