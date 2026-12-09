@@ -18,6 +18,8 @@
         'academic-rules.php': 'ACADEMIC RULES',
         'administrative-rules.php': 'ADMINISTRATIVE RULES',
         'contact.php': 'CONTACT US',
+        'enroll.php': 'ENROLL NOW',
+        'enroll-status.php': 'ENROLLMENT STATUS',
         'admin-login.php': 'ADMIN PORTAL',
         'forgot-password.php': 'ACCOUNT RECOVERY',
         'verify-otp.php': 'VERIFY OTP',

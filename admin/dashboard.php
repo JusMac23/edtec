@@ -108,7 +108,11 @@ require_once __DIR__ . '/functions.php';
         html[data-theme="dark"] .user-modal-card input[type="email"],
         html[data-theme="dark"] .user-modal-card input[type="tel"],
         html[data-theme="dark"] .user-modal-card input[type="password"],
-        html[data-theme="dark"] .user-modal-card select {
+        html[data-theme="dark"] .user-modal-card select,
+        html[data-theme="dark"] .enr-modal-card input[type="text"],
+        html[data-theme="dark"] .enr-modal-card input[type="number"],
+        html[data-theme="dark"] .enr-modal-card textarea,
+        html[data-theme="dark"] .enr-modal-card select {
             background-color: #020617 !important;
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.14) !important;
@@ -118,7 +122,8 @@ require_once __DIR__ . '/functions.php';
         html[data-theme="dark"] .dashboard-content textarea::placeholder,
         html[data-theme="dark"] .article-modal-card input::placeholder,
         html[data-theme="dark"] .article-modal-card textarea::placeholder,
-        html[data-theme="dark"] .user-modal-card input::placeholder {
+        html[data-theme="dark"] .user-modal-card input::placeholder,
+        html[data-theme="dark"] .enr-modal-card textarea::placeholder {
             color: #64748b !important;
         }
 
@@ -283,6 +288,12 @@ require_once __DIR__ . '/functions.php';
                     <li data-target="system-users">
                         <span class="material-symbols-outlined">group</span>System User
                     </li>
+                    <li data-target="manage-enrollments">
+                        <span class="material-symbols-outlined">how_to_reg</span>Enrollees
+                        <?php if (!empty($enrollmentCounts['pending'])): ?>
+                            <span style="background:var(--accent-primary);color:#fff;font-size:0.7rem;padding:0.12rem 0.45rem;border-radius:9999px;font-weight:700;"><?= (int) $enrollmentCounts['pending'] ?></span>
+                        <?php endif; ?>
+                    </li>
                 </ul>
             </nav>
 
@@ -319,6 +330,8 @@ require_once __DIR__ . '/functions.php';
                 <section id="manage-footer" class="dashboard-section">
                     <?php include dirname(__DIR__) . '/admin/cms-footer.php'; ?>
                 </section>
+
+                <?php include dirname(__DIR__) . '/admin/cms-enrollments.php'; ?>
 
             </main>
         </div>

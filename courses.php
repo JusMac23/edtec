@@ -164,6 +164,9 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
         .course-paragraphs { display: flex; flex-direction: column; gap: 1.25rem; }
         .course-paragraphs p { font-size: 1.025rem; line-height: 1.7; color: var(--text-subtle); margin: 0; text-align: justify; }
         .course-paragraphs p::first-line { color: var(--text-main); }
+        .course-card-footer { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.85rem; }
+        .course-enroll-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1.35rem; border-radius: 9999px; background: linear-gradient(135deg, #ea580c, #f59e0b); color: #ffffff; text-decoration: none; font-size: 0.9rem; font-weight: 700; box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.4); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .course-enroll-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -4px rgba(234, 88, 12, 0.55); }
 
         /* Animations */
         @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
@@ -227,6 +230,13 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
                     <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
             </div>
+            <div class="course-card-footer">
+                <span style="font-size:0.86rem;color:var(--text-subtle);">Interested in a 2-year bundled program?</span>
+                <a href="enroll.php?program=bundled" class="course-enroll-btn">
+                    <span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+                    Enroll Now
+                </a>
+            </div>
         </article>
 
         <!-- Nominal Duration Course Section -->
@@ -248,6 +258,13 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
                     <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
             </div>
+            <div class="course-card-footer">
+                <span style="font-size:0.86rem;color:var(--text-subtle);">Apply for National Certification / Nominal Duration courses</span>
+                <a href="enroll.php?program=nominal" class="course-enroll-btn">
+                    <span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+                    Enroll Now
+                </a>
+            </div>
         </article>
 
         <!-- Special Training Section -->
@@ -268,6 +285,13 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
                 <?php foreach ($specialDescriptions as $desc): ?>
                     <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
+            </div>
+            <div class="course-card-footer">
+                <span style="font-size:0.86rem;color:var(--text-subtle);">Enroll in our specialized &amp; cooperative training tracks</span>
+                <a href="enroll.php?program=special" class="course-enroll-btn">
+                    <span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+                    Enroll Now
+                </a>
             </div>
         </article>
 

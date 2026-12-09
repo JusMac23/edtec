@@ -8,25 +8,43 @@
     $pathPrefix = $isDashboard ? '../' : '';
     $adminPrefix = $isDashboard ? '' : 'admin/';
 
-    $org_email = "contact@example.com";
+    $org_email = "edtec2025@gmail.com";
 
     try {
-        // Re-engineered to safely query for admin profiles without insecure short-circuits (OR 1=1 removed)
+        // Query contact profile email safely
         $stmt = $pdo->query("SELECT org_email FROM cms_contact_page ORDER BY org_id ASC LIMIT 1");
-        $profile = $stmt->fetch();
+        $profile = $stmt ? $stmt->fetch() : false;
 
-        // Secondary fallback validation layer if an admin profile does not exist yet
-        if (!$profile) {
-            $stmt = $pdo->query("SELECT org_email FROM cms_contact_page ORDER BY org_id ASC LIMIT 1");
-            $profile = $stmt->fetch();
-        }
-
-        if ($profile) {
-            $org_email = !empty($profile['org_email']) ? $profile['org_email'] : $org_email;
+        if ($profile && !empty($profile['org_email'])) {
+            $org_email = $profile['org_email'];
         }
     } catch (\PDOException $e) {
         // Log query errors safely behind the scenes
         error_log("Contact Page DB Fetch Error: " . $e->getMessage());
+    }
+
+    $headerSocialLinks = [
+        'facebook'  => 'https://facebook.com/',
+        'youtube'   => 'https://youtube.com/',
+        'instagram' => 'https://instagram.com/',
+        'twitter'   => 'https://twitter.com/',
+    ];
+    $headerFooterJsonPath = __DIR__ . '/uploads/footer_content.json';
+    if (is_file($headerFooterJsonPath)) {
+        $headerFooterJson = json_decode((string) file_get_contents($headerFooterJsonPath), true);
+        if (is_array($headerFooterJson) && !empty($headerFooterJson['socials']) && is_array($headerFooterJson['socials'])) {
+            foreach ($headerSocialLinks as $platform => $defaultSocialUrl) {
+                $candidateUrl = trim((string) ($headerFooterJson['socials'][$platform] ?? ''));
+                if ($candidateUrl !== '' && $candidateUrl !== '#') {
+                    if (!preg_match('#^https?://#i', $candidateUrl)) {
+                        $candidateUrl = 'https://' . ltrim($candidateUrl, '/');
+                    }
+                    if (filter_var($candidateUrl, FILTER_VALIDATE_URL)) {
+                        $headerSocialLinks[$platform] = $candidateUrl;
+                    }
+                }
+            }
+        }
     }
 
     if (isset($userId) && $userId && empty($_SESSION['csrf_account_password'])) {
@@ -92,10 +110,10 @@
     html:not([data-theme="dark"]) .navbar-top .theme-toggle-btn .moon-icon { display: block !important; }
     html[data-theme="dark"] .navbar-top .theme-toggle-btn .sun-icon { display: block !important; }
 
-    /* Admin specific buttons for Top Bar */
-    .admin-link-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255, 255, 255, 0.15); color: #ffffff; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; transition: all 0.25s ease; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(4px); flex-shrink: 0; }
-    .admin-link-btn:hover { background-color: #ffffff; color: var(--topbar-bg); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-    .admin-link-btn svg { width: 14px; height: 14px; min-width: 14px; min-height: 14px; flex-shrink: 0; display: block; }
+    /* Admin & Status utility buttons for Top Bar */
+    .admin-link-btn, .status-link-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255, 255, 255, 0.16); color: #ffffff; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; transition: all 0.25s ease; border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(4px); flex-shrink: 0; white-space: nowrap; }
+    .admin-link-btn:hover, .status-link-btn:hover, .status-link-btn.active { background-color: #ffffff; color: var(--topbar-bg); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .admin-link-btn svg, .status-link-btn svg { width: 14px; height: 14px; min-width: 14px; min-height: 14px; flex-shrink: 0; display: block; }
 
     /* Account Management Layout */
     .account-menu { position: relative; display: flex; align-items: center; height: 100%; margin-left: 0.5rem; flex-shrink: 0; }
@@ -171,24 +189,31 @@
     .account-pwd-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* ========================================== MAIN NAVBAR BELOW ========================================== */
-    .navbar-below { height: 76px; width: 100%; padding: 0 1.5rem; }
+    .navbar-below { min-height: 78px; height: auto; width: 100%; padding: 0.6rem 1.5rem; }
+    .navbar-below .container { gap: 1rem; }
     .menu-toggle { display: none !important; width: 40px; height: 40px; color: var(--header-text); background: transparent; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s ease; align-items: center; justify-content: center; flex-shrink: 0; }
     .menu-toggle:hover { background-color: var(--header-overlay); color: var(--theme-highlight); }
     .menu-toggle svg { width: 24px; height: 24px; min-width: 24px; min-height: 24px; flex-shrink: 0; display: block; }
-    .logo { font-size: 1.6rem; font-weight: 800; color: var(--header-text); text-decoration: none; letter-spacing: -0.03em; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; }
-    .logo:hover { color: var(--theme-highlight); text-shadow: 0 0 20px var(--theme-highlight-glow); }
-    .nav-menu { display: flex; align-items: center; height: 100%; gap: 0.5rem; }
-    .nav-item { color: var(--header-text); text-decoration: none; font-size: 0.95rem; font-weight: 500; position: relative; padding: 0.6rem 1.1rem; border-radius: var(--radius-md); display: flex; align-items: center; transition: all 0.3s ease; }
+    .logo { color: var(--header-text); text-decoration: none; display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1 1 auto; max-width: 520px; transition: all 0.3s ease; }
+    .logo:hover .logo-company-name { color: var(--theme-highlight); text-shadow: 0 0 20px var(--theme-highlight-glow); }
+    .logo-img { width: 48px; height: 48px; object-fit: contain; background: #ffffff; border-radius: 10px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); flex-shrink: 0; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .logo:hover .logo-img { transform: scale(1.04); box-shadow: 0 6px 16px var(--theme-highlight-glow); }
+    .logo-brand-text { display: flex; flex-direction: column; justify-content: center; gap: 0.18rem; min-width: 0; }
+    .logo-company-name { font-size: 0.92rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; color: var(--header-text); transition: color 0.25s ease, text-shadow 0.25s ease; }
+    .logo-sec-reg { display: inline-flex; align-items: center; gap: 0.32rem; font-size: 0.72rem; font-weight: 600; color: var(--theme-highlight); letter-spacing: 0.01em; line-height: 1.2; opacity: 0.95; }
+    .logo-sec-reg svg { width: 13px; height: 13px; min-width: 13px; flex-shrink: 0; }
+    .nav-menu { display: flex; align-items: center; height: 100%; gap: 0.25rem; flex-shrink: 0; }
+    .nav-item { color: var(--header-text); text-decoration: none; font-size: 0.9rem; font-weight: 500; position: relative; padding: 0.55rem 0.85rem; border-radius: var(--radius-md); display: flex; align-items: center; white-space: nowrap; transition: all 0.3s ease; }
     .nav-item:hover, .nav-item.active { color: var(--theme-highlight); background-color: var(--header-overlay); }
-    .nav-item::before { content: ''; position: absolute; bottom: 8px; left: 50%; width: 0; height: 3px; background: var(--theme-highlight); border-radius: 4px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform: translateX(-50%); opacity: 0; }
-    .nav-item.active::before, .nav-item:hover::before { width: calc(100% - 2.2rem); opacity: 1; }
+    .nav-item::before { content: ''; position: absolute; bottom: 6px; left: 50%; width: 0; height: 3px; background: var(--theme-highlight); border-radius: 4px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform: translateX(-50%); opacity: 0; }
+    .nav-item.active::before, .nav-item:hover::before { width: calc(100% - 1.7rem); opacity: 1; }
 
     /* ========================================== COURSES DROPDOWN ENGINE ========================================== */
     .nav-item.dropdown { padding: 0; cursor: pointer; }
-    .nav-item.dropdown > span { display: flex; align-items: center; gap: 6px; padding: 0.6rem 1.1rem; height: 100%; width: 100%; border-radius: var(--radius-md); transition: background-color 0.3s ease; }
-    .nav-item.dropdown:hover > span { background-color: var(--header-overlay); color: var(--theme-highlight); }
-    .nav-item.dropdown > span::after { content: ''; display: inline-block; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -3px; margin-left: 4px; transition: transform 0.3s ease; }
-    .nav-item.dropdown:hover > span::after { transform: rotate(-135deg); margin-top: 3px; }
+    .nav-item.dropdown > span, .nav-item.dropdown > a.nav-dropdown-trigger { display: flex; align-items: center; gap: 6px; padding: 0.55rem 0.85rem; height: 100%; width: 100%; border-radius: var(--radius-md); transition: background-color 0.3s ease; color: inherit; text-decoration: none; white-space: nowrap; }
+    .nav-item.dropdown:hover > span, .nav-item.dropdown:hover > a.nav-dropdown-trigger { background-color: var(--header-overlay); color: var(--theme-highlight); }
+    .nav-item.dropdown > span::after, .nav-item.dropdown > a.nav-dropdown-trigger::after { content: ''; display: inline-block; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -3px; margin-left: 4px; transition: transform 0.3s ease; }
+    .nav-item.dropdown:hover > span::after, .nav-item.dropdown:hover > a.nav-dropdown-trigger::after { transform: rotate(-135deg); margin-top: 3px; }
     .nav-item.dropdown ul { position: absolute; top: calc(100% + 12px); left: 0; background-color: var(--dropdown-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); min-width: 260px; list-style: none; padding: 0.75rem; margin: 0; box-shadow: 0 20px 40px -10px var(--shadow-primary); opacity: 0; visibility: hidden; transform: translateY(10px) scale(0.98); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 200; display: flex; flex-direction: column; gap: 6px; backdrop-filter: blur(16px); }
     .nav-item.dropdown:hover ul { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
     .nav-item.dropdown ul li { width: 100%; }
@@ -196,44 +221,62 @@
     .nav-item.dropdown ul li a:hover { background-color: var(--header-overlay); color: var(--theme-highlight); transform: translateX(4px); }
     .slash { display: inline-block; color: var(--theme-highlight); margin-right: 8px; font-weight: 700; opacity: 0.6; transition: all 0.2s ease; }
     .nav-item.dropdown ul li a:hover .slash { opacity: 1; transform: scale(1.1); }
-    .register-index-btn, .back-index-btn { display: inline-flex; align-items: center; margin-left: 1rem; background: var(--topbar-bg); color: #ffffff; text-decoration: none; padding: 0.6rem 1.4rem; border-radius: 30px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 4px 14px var(--theme-highlight-glow); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); flex-shrink: 0; }
+    .register-index-btn, .back-index-btn { display: inline-flex; align-items: center; margin-left: 0.5rem; background: var(--topbar-bg); color: #ffffff; text-decoration: none; padding: 0.55rem 1.2rem; border-radius: 30px; font-size: 0.875rem; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 14px var(--theme-highlight-glow); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); flex-shrink: 0; }
     .register-index-btn:hover, .back-index-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--theme-highlight-glow); background: #ffffff; color: var(--topbar-bg); }
     .back-index-btn svg { margin-right: 0.5rem; flex-shrink: 0; width: 18px; height: 18px; min-width: 18px; min-height: 18px; display: block; }
 
     /* ========================================== RESPONSIVE MEDIA QUERIES ========================================== */
-    @media screen and (max-width: 992px) {
-        .navbar-below { padding: 0 1.25rem; height: 70px; }
+    @media screen and (max-width: 1080px) {
+        .navbar-below { padding: 0.55rem 1.25rem; min-height: 70px; }
+        .navbar-below .container { justify-content: flex-start; gap: 0.75rem; }
         .menu-toggle { display: flex !important; }
-        .logo { margin: 0 auto; padding-right: 40px; }
+        .logo { margin: 0; padding-right: 0; max-width: none; gap: 0.65rem; }
+        .logo-img { width: 42px; height: 42px; }
+        .logo-company-name { font-size: clamp(0.78rem, 2.2vw, 0.92rem); }
+        .logo-sec-reg { font-size: clamp(0.66rem, 1.7vw, 0.72rem); }
         .nav-menu { position: absolute; top: 100%; left: 0; width: 100%; height: auto; background-color: var(--dropdown-bg); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); flex-direction: column; align-items: stretch; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 90; padding: 1rem; box-shadow: 0 20px 40px -10px var(--shadow-primary); gap: 0.5rem; backdrop-filter: blur(16px); }
         .nav-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
         .nav-item { height: 48px; padding: 0 1.25rem; width: 100%; border-radius: var(--radius-sm); font-size: 1rem; justify-content: flex-start; }
         .nav-item:hover, .nav-item.active { background-color: var(--header-overlay); padding-left: 1.5rem; }
         .nav-item::before { display: none; }
         .nav-item.dropdown { height: auto !important; padding: 0 !important; flex-direction: column; align-items: stretch; }
-        .nav-item.dropdown > span { height: 48px; padding: 0 1.25rem; justify-content: space-between; width: 100%; }
-        .nav-item.dropdown:hover > span, .nav-item.dropdown.open > span { padding-left: 1.5rem; background-color: var(--header-overlay); }
+        .nav-item.dropdown > span, .nav-item.dropdown > a.nav-dropdown-trigger { height: 48px; padding: 0 1.25rem; justify-content: space-between; width: 100%; }
+        .nav-item.dropdown:hover > span, .nav-item.dropdown.open > span, .nav-item.dropdown:hover > a.nav-dropdown-trigger, .nav-item.dropdown.open > a.nav-dropdown-trigger { padding-left: 1.5rem; background-color: var(--header-overlay); }
         .nav-item.dropdown ul { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; width: 100%; padding: 0.5rem 0.5rem 0.5rem 1.5rem; background-color: var(--mobile-dropdown-bg); display: none; border-radius: var(--radius-sm); margin-top: 0.25rem; }
         .nav-item.dropdown.open ul { display: flex; }
         .nav-item.dropdown ul li a { padding: 0.6rem 1rem; color: var(--dropdown-text); }
         .nav-item.dropdown ul li a:hover { background-color: transparent; color: var(--theme-highlight); transform: translateX(4px); }
         .slash { color: var(--dropdown-text-muted); opacity: 0.5; }
         .nav-item.dropdown ul li a:hover .slash { color: var(--theme-highlight); opacity: 1; }
-        .register-index-btn, .back-index-btn { margin: 1rem 0 0 0; justify-content: center; }
+        .register-index-btn, .back-index-btn { margin: 0.75rem 0 0 0; justify-content: center; }
     }
 
     @media screen and (max-width: 768px) {
-        .navbar-top { padding: 0 1rem; height: 40px; }
-        .social-icons { margin-right: 8px; }
+        .navbar-top { padding: 0 0.85rem; height: 40px; }
+        .social-icons { margin-right: 6px; }
         .social-icons::after { display: none; }
         .email-text, .btn-text { display: none; }
+        .status-link-btn { padding: 0.28rem 0.65rem; font-size: 0.7rem; }
+        .status-link-text-full { display: none; }
+        .status-link-text-short { display: inline; }
         .admin-link-btn { padding: 0; border-radius: 50%; width: 30px; height: 30px; justify-content: center; background: transparent; border-color: transparent; flex-shrink: 0; }
         .admin-link-btn:hover { border-color: var(--glass-border); }
         .admin-link-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     }
 
+    @media screen and (min-width: 769px) {
+        .status-link-text-short { display: none; }
+    }
+
     @media screen and (max-width: 480px) {
         .navbar-top { padding: 0 0.5rem; }
+        .navbar-top .icon-btn { width: 26px; height: 26px; }
+        .social-icons { gap: 2px; margin-right: 4px; }
+        .status-link-btn { padding: 0.24rem 0.55rem; font-size: 0.68rem; gap: 0.25rem; }
+        .navbar-below { padding: 0.5rem 0.85rem; }
+        .logo-img { width: 38px; height: 38px; border-radius: 8px; }
+        .logo-company-name { font-size: 0.74rem; line-height: 1.2; }
+        .logo-sec-reg { font-size: 0.62rem; }
         .account-dropdown { width: calc(100vw - 2rem); right: -0.5rem; }
     }
 </style>
@@ -242,41 +285,54 @@
     <div class="navbar-top">
         <div class="container">
             <div class="nav-left">
-                <a href="mailto:contact@yourdomain.com" class="email-link">
+                <a href="mailto:<?= htmlspecialchars($org_email, ENT_QUOTES, 'UTF-8'); ?>" class="email-link">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="email-icon">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                         <polyline points="22,6 12,13 2,6"></polyline>
                     </svg>
-                    <span class="email-text"><?= htmlspecialchars($org_email ?? 'contact@yourdomain.com', ENT_QUOTES, 'UTF-8'); ?></span>
+                    <span class="email-text"><?= htmlspecialchars($org_email, ENT_QUOTES, 'UTF-8'); ?></span>
                 </a>
             </div>
 
             <div class="nav-links">
                 <div class="social-icons">
-                    <a href="https://facebook.com/" class="icon-btn" target="_blank" aria-label="Facebook" title="Facebook">
+                    <a href="https://www.facebook.com/ExpertDev2025" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                         </svg>
                     </a>
-                    <a href="https://youtube.com/" class="icon-btn" target="_blank" aria-label="YouTube" title="YouTube">
+                    <a href="<?= htmlspecialchars($headerSocialLinks['youtube'], ENT_QUOTES, 'UTF-8'); ?>" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
                             <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
                         </svg>
                     </a>
-                    <a href="https://instagram.com/" class="icon-btn" target="_blank" aria-label="Instagram" title="Instagram">
+                    <a href="<?= htmlspecialchars($headerSocialLinks['instagram'], ENT_QUOTES, 'UTF-8'); ?>" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                         </svg>
                     </a>
-                    <a href="https://twitter.com/" class="icon-btn" target="_blank" aria-label="Twitter" title="Twitter">
+                    <a href="<?= htmlspecialchars($headerSocialLinks['twitter'], ENT_QUOTES, 'UTF-8'); ?>" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
                         </svg>
                     </a>
                 </div>
+
+                <?php if (!isset($isDashboard) || !$isDashboard): ?>
+                    <a href="<?= htmlspecialchars($pathPrefix ?? '', ENT_QUOTES, 'UTF-8') ?>enroll-status.php" class="status-link-btn<?php if (basename($_SERVER['PHP_SELF'] ?? '') === 'enroll-status.php') echo ' active'; ?>" title="Check Enrollment Status & Official Receipt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+                            <path d="M8 7h8"></path>
+                            <path d="M8 11h8"></path>
+                            <path d="M8 15h5"></path>
+                        </svg>
+                        <span class="status-link-text-full">Check Status &amp; Receipt</span>
+                        <span class="status-link-text-short">Status &amp; Receipt</span>
+                    </a>
+                <?php endif; ?>
 
                 <button class="icon-btn theme-toggle-btn" id="themeToggle" data-theme-toggle aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
                     <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -338,7 +394,19 @@
                 </svg>
             </button>
 
-            <a href="<?= $pathPrefix ?? '' ?>index.php" class="logo">EDTEC</a>
+            <a href="<?= $pathPrefix ?? '' ?>index.php" class="logo">
+                <img src="<?= htmlspecialchars($pathPrefix ?? '', ENT_QUOTES, 'UTF-8') ?>public/assets/edtec-logo.jpg" alt="EDTEC Academy Logo" class="logo-img">
+                <span class="logo-brand-text">
+                    <span class="logo-company-name">ExpertDev and TechEd Channels (EDTEC) Academy Inc.</span>
+                    <span class="logo-sec-reg">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                        SEC Registration No. : 2025040199006-61
+                    </span>
+                </span>
+            </a>
             
             <div class="nav-menu" id="navMenu">
                 <?php if (isset($isDashboard) && $isDashboard): ?>
@@ -352,7 +420,7 @@
                 <?php else: ?>
                     <a href="index.php" class="nav-item">Home</a>
                     <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'courses.php' || basename($_SERVER['PHP_SELF']) === 'course.php') echo ' active'; ?>">
-                        <span>Courses</span>
+                        <a href="courses.php" class="nav-dropdown-trigger">Courses</a>
                         <ul<?php if (basename($_SERVER['PHP_SELF']) === 'courses.php' || basename($_SERVER['PHP_SELF']) === 'course.php') echo ' class="active"'; ?>>
                             <li><a href="courses.php#2-year-bundled"><span class="slash">//</span> 2-year Bundled Courses</a></li>
                             <li><a href="courses.php#nominal-duration"><span class="slash">//</span> Nominal Duration Courses</a></li>
@@ -361,7 +429,7 @@
                     </div>
 
                     <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'about.php' || basename($_SERVER['PHP_SELF']) === 'officers.php') echo ' active'; ?>">
-                        <span>About Us</span>
+                        <a href="about.php" class="nav-dropdown-trigger">About Us</a>
                         <ul<?php if (basename($_SERVER['PHP_SELF']) === 'about.php' || basename($_SERVER['PHP_SELF']) === 'officers.php') echo ' class="active"'; ?>>
                             <li><a href="about.php#about"><span class="slash">//</span> Facts and History</a></li>
                             <li><a href="about.php#mission-vision"><span class="slash">//</span> Mission and Vision</a></li>
@@ -373,12 +441,13 @@
 
                     <div class="nav-item dropdown<?php if (basename($_SERVER['PHP_SELF']) === 'administrative-rules.php' || basename($_SERVER['PHP_SELF']) === 'academic-rules.php') echo ' active'; ?>">
                         <span>Policy Guidelines</span>
-                        <ul<?php if (basename($_SERVER['PHP_SELF']) === 'administrative-rules.php') echo ' class="active"'; ?>>
+                        <ul<?php if (basename($_SERVER['PHP_SELF']) === 'administrative-rules.php' || basename($_SERVER['PHP_SELF']) === 'academic-rules.php') echo ' class="active"'; ?>>
                             <li><a href="academic-rules.php"><span class="slash">//</span> Academic Rules</a></li>
                             <li><a href="administrative-rules.php"><span class="slash">//</span> Administrative Rules</a></li>  
                         </ul>
                     </div>
                     <a href="contact.php" class="nav-item">Contact Us</a>
+                    <a href="enroll.php" class="register-index-btn">Enroll Now</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -472,9 +541,9 @@
     }
 
     // --- Mobile Sub-menu Toggle Logic ---
-    document.querySelectorAll('.nav-item.dropdown > span').forEach(dropdownTitle => {
+    document.querySelectorAll('.nav-item.dropdown > span, .nav-item.dropdown > a.nav-dropdown-trigger').forEach(dropdownTitle => {
         dropdownTitle.addEventListener('click', (e) => {
-            if (window.innerWidth <= 992) {
+            if (window.innerWidth <= 1080) {
                 e.preventDefault();
                 const parent = dropdownTitle.parentElement;
                 document.querySelectorAll('.nav-item.dropdown.open').forEach(opened => {

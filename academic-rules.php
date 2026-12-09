@@ -241,6 +241,23 @@ require_once __DIR__ . '/auth/auth.php';
                 <li>Settle all outstanding back accounts to the Treasurer’s Office.</li>
                 <li>Secure and submit a duly accomplished Clearance Form to the Registrar.</li>
             </ol>
+
+            <div style="margin-top:1.75rem;padding:1.15rem 1.35rem;border-radius:12px;background:var(--badge-bg);border:1px solid var(--badge-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+                <div>
+                    <strong style="display:block;font-size:1rem;color:var(--text-main);">Ready to submit your application?</strong>
+                    <span style="font-size:0.88rem;color:var(--text-subtle);">Fill out the online enrollment form and track your Registrar receipt or requirements status.</span>
+                </div>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.65rem;">
+                    <a href="enroll-status.php" style="display:inline-flex;align-items:center;gap:0.45rem;padding:0.62rem 1.2rem;border-radius:9999px;background:var(--card-bg);color:var(--text-main);border:1px solid var(--card-border);text-decoration:none;font-size:0.88rem;font-weight:600;">
+                        <span class="material-symbols-outlined" style="font-size:18px;">receipt_long</span>
+                        Check Status &amp; Receipt
+                    </a>
+                    <a href="enroll.php" style="display:inline-flex;align-items:center;gap:0.45rem;padding:0.65rem 1.35rem;border-radius:9999px;background:linear-gradient(135deg,#ea580c,#f59e0b);color:#ffffff;text-decoration:none;font-size:0.9rem;font-weight:700;box-shadow:0 6px 16px -4px rgba(234,88,12,0.4);">
+                        <span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+                        Enroll Now
+                    </a>
+                </div>
+            </div>
         </article>
 
         <!-- Section D -->

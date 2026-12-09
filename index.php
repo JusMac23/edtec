@@ -68,10 +68,8 @@ try {
         main { flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 2rem 1.5rem 4rem; box-sizing: border-box; }
 
         /* Hero Section Styling */
-        .hero-container { width: 100%; padding: 3rem 1.5rem; box-sizing: border-box; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; }
+        .hero-container { width: 100%; padding: 2.25rem 1.5rem 2.75rem; box-sizing: border-box; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; }
         .hero { max-width: 1200px; margin: 0 auto; }
-        .hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.25; }
-        .sec-badge { display: inline-flex; align-items: center; gap: 0.5rem; background-color: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-border); padding: 0.4rem 1.25rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em; margin-bottom: 2rem; backdrop-filter: blur(8px); }
 
         /* Carousel Enhancements */
         .carousel-wrapper { position: relative; max-width: 1150px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--card-border); background-color: var(--card-bg); }
@@ -167,12 +165,6 @@ try {
 
     <section class="hero-container">
         <div class="hero">
-            <h1>ExpertDev and TechEd Channels (EDTEC) Academy Inc.</h1>
-            <div class="sec-badge">
-                <span class="material-symbols-outlined" style="font-size: 18px;">verified</span>
-                SEC Registration No. : 2025040199006-61
-            </div>
-        
             <div class="carousel-wrapper">
                 <?php if (!empty($posts) && is_array($posts) && count(array_slice($posts, 0, 3)) > 1): ?>
                     <button class="carousel-arrow prev-btn" id="prevBtn" aria-label="Previous Slide">

@@ -81,6 +81,8 @@ require_once __DIR__ . '/controllers/courses.php';
 require_once __DIR__ . '/controllers/officers.php';
 require_once __DIR__ . '/controllers/administrative-rules.php';
 require_once __DIR__ . '/controllers/contact.php';
+require_once __DIR__ . '/controllers/footer.php';
 require_once __DIR__ . '/controllers/users.php';
+require_once __DIR__ . '/controllers/enrollments.php';
 
 ?>

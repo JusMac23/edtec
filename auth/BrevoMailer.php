@@ -15,16 +15,7 @@ class BrevoMailer
      */
     public static function sendOtpEmail(string $recipientEmail, string $recipientName, string $otpCode): array
     {
-        $driver      = strtolower(self::getConfig('MAIL_DRIVER', 'auto'));
-        $smtpHost    = self::getConfig('SMTP_HOST');
-        $smtpUser    = self::getConfig('SMTP_USER');
-        $smtpPass    = self::getConfig('SMTP_PASS');
-
-        $apiKey      = self::getConfig('BREVO_API_KEY');
-        $senderEmail = self::getConfig('SMTP_FROM_EMAIL') ?: self::getConfig('BREVO_SENDER_EMAIL') ?: $smtpUser;
-        $senderName  = self::getConfig('SMTP_FROM_NAME') ?: self::getConfig('BREVO_SENDER_NAME', 'Admin Support');
-        $appName     = self::getConfig('APP_NAME', 'EDTEC');
-
+        $appName  = self::getConfig('APP_NAME', 'EDTEC');
         $safeName = trim($recipientName) !== '' ? trim($recipientName) : $recipientEmail;
         $safeOtp  = htmlspecialchars($otpCode, ENT_QUOTES, 'UTF-8');
         $safeApp  = htmlspecialchars($appName, ENT_QUOTES, 'UTF-8');
@@ -62,6 +53,40 @@ class BrevoMailer
             . "If you did not request this, you can safely ignore this email.\n";
 
         $subject = "Your {$appName} Password Reset OTP Code";
+
+        return self::sendTransactionalEmail(
+            $recipientEmail,
+            $recipientName,
+            $subject,
+            $htmlContent,
+            $textContent,
+            ['password-reset-otp']
+        );
+    }
+
+    /**
+     * Send a transactional HTML/text email using the active SMTP or Brevo configuration.
+     *
+     * @param string[] $tags
+     * @return array{success: bool, messageId?: string, error?: string}
+     */
+    public static function sendTransactionalEmail(
+        string $recipientEmail,
+        string $recipientName,
+        string $subject,
+        string $htmlContent,
+        string $textContent,
+        array $tags = []
+    ): array {
+        $driver      = strtolower(self::getConfig('MAIL_DRIVER', 'auto'));
+        $smtpHost    = self::getConfig('SMTP_HOST');
+        $smtpUser    = self::getConfig('SMTP_USER');
+        $smtpPass    = self::getConfig('SMTP_PASS');
+
+        $apiKey      = self::getConfig('BREVO_API_KEY');
+        $senderEmail = self::getConfig('SMTP_FROM_EMAIL') ?: self::getConfig('BREVO_SENDER_EMAIL') ?: $smtpUser;
+        $senderName  = self::getConfig('SMTP_FROM_NAME') ?: self::getConfig('BREVO_SENDER_NAME', 'Admin Support');
+        $safeName    = trim($recipientName) !== '' ? trim($recipientName) : $recipientEmail;
 
         $useSmtp = ($driver === 'smtp') || ($driver === 'auto' && $smtpHost !== '' && $smtpUser !== '' && $smtpPass !== '');
         if ($useSmtp) {
@@ -120,8 +145,10 @@ class BrevoMailer
             'subject'     => $subject,
             'htmlContent' => $htmlContent,
             'textContent' => $textContent,
-            'tags'        => ['password-reset-otp'],
         ];
+        if (!empty($tags)) {
+            $payload['tags'] = array_values($tags);
+        }
 
         $result = self::request('POST', '/smtp/email', $apiKey, $payload);
 
