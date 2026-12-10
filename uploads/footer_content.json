@@ -1,4 +1,10 @@
 {
-    "blog_name": "EDTEC",
-    "footer_text": "All right reserved."
+    "blog_name": "ExpertDev and TechEd Channels (EDTEC) Academy Inc.",
+    "footer_text": "All right reserved.",
+    "socials": {
+        "facebook": "https://www.facebook.com/ExpertDev2025",
+        "youtube": "",
+        "instagram": "",
+        "twitter": ""
+    }
 }

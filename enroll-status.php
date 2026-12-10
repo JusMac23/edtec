@@ -213,6 +213,9 @@ try {
         /* Official Registrar Receipt */
         .receipt-card { background: var(--card-bg); border: 2px solid var(--accent-primary); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); }
         .receipt-top { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: #ffffff; padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+        .receipt-brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+        .receipt-logo { width: 72px; height: 72px; padding: 4px; border-radius: 12px; box-sizing: border-box; background: #ffffff; object-fit: contain; flex: 0 0 auto; }
+        .receipt-brand-copy { min-width: 0; }
         .receipt-top h2 { margin: 0; font-size: 1.35rem; font-weight: 800; }
         .receipt-top p { margin: 0.25rem 0 0; font-size: 0.85rem; color: #cbd5e1; max-width: 520px; }
         .receipt-num-box { text-align: right; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); padding: 0.75rem 1rem; border-radius: 12px; }
@@ -243,13 +246,39 @@ try {
             .receipt-body, .status-card { padding: 1.35rem; }
         }
 
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+
         @media print {
             header, footer, .hero-banner, .no-print, #edtecPageTransition, #edtecScrollProgress, #edtecBackToTop {
                 display: none !important;
             }
-            body { background: #ffffff !important; color: #0f172a !important; }
-            main.status-wrapper { padding: 0 !important; max-width: 100% !important; }
-            .receipt-card { border: 2px solid #0f172a !important; box-shadow: none !important; background: #ffffff !important; color: #0f172a !important; }
+            html, body { width: 100% !important; height: auto !important; background: #ffffff !important; color: #0f172a !important; }
+            main.status-wrapper { display: block !important; width: 194mm !important; max-width: 194mm !important; margin: 0 !important; padding: 0 !important; }
+            .receipt-card { width: 194mm !important; box-sizing: border-box !important; border: 1px solid #0f172a !important; border-radius: 0 !important; box-shadow: none !important; background: #ffffff !important; color: #0f172a !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+            .receipt-top { padding: 3.5mm 4mm !important; gap: 3mm !important; flex-wrap: nowrap !important; align-items: center !important; background: #ffffff !important; color: #0f172a !important; border-bottom: 1px solid #cbd5e1 !important; }
+            .receipt-brand { gap: 3mm !important; }
+            .receipt-logo { width: 16mm !important; height: 16mm !important; padding: 1mm !important; border-radius: 2mm !important; }
+            .receipt-top h2 { font-size: 12pt !important; }
+            .receipt-top p { margin-top: 1mm !important; font-size: 7.5pt !important; line-height: 1.25 !important; color: #334155 !important; }
+            .receipt-num-box { padding: 2mm 3mm !important; border: 1px solid #cbd5e1 !important; border-radius: 2mm !important; background: #f8fafc !important; }
+            .receipt-num-box small { font-size: 6.5pt !important; color: #475569 !important; }
+            .receipt-num-box strong, .receipt-num-box div { color: #0f172a !important; }
+            .receipt-num-box strong { font-size: 9pt !important; }
+            .receipt-body { padding: 4mm !important; gap: 3mm !important; }
+            .details-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2mm !important; }
+            .detail-box { padding: 2mm !important; border-radius: 2mm !important; }
+            .detail-box span { margin-bottom: 0.75mm !important; font-size: 6.2pt !important; letter-spacing: 0.03em !important; }
+            .detail-box strong { font-size: 7.4pt !important; line-height: 1.25 !important; }
+            .receipt-body h3 { margin: 0 0 2mm 0 !important; font-size: 8.5pt !important; }
+            .receipt-table th, .receipt-table td { padding: 1.8mm 2.5mm !important; font-size: 7.4pt !important; }
+            .receipt-table thead th { font-size: 6.4pt !important; }
+            .receipt-table tr.total-line td { font-size: 8pt !important; }
+            .otc-box { padding: 2.5mm 3mm !important; border-radius: 2mm !important; }
+            .otc-box h3 { margin-bottom: 1mm !important; font-size: 8pt !important; }
+            .otc-box p { margin: 0.75mm 0 !important; font-size: 7.2pt !important; line-height: 1.3 !important; }
             .detail-box, .receipt-table thead th, .receipt-table tr.total-line td { background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
             .detail-box span, .detail-box strong, .receipt-table td, .otc-box p { color: #0f172a !important; }
         }
@@ -337,9 +366,12 @@ try {
 
                 <article class="receipt-card" id="officialReceiptCard">
                     <div class="receipt-top">
-                        <div>
-                            <h2><?= htmlspecialchars($registrarContact['org_name'], ENT_QUOTES, 'UTF-8') ?></h2>
-                            <p>OFFICIAL ENROLLMENT ASSESSMENT &amp; PAYMENT RECEIPT<br>SEC Registration No.: 2025040199006-61</p>
+                        <div class="receipt-brand">
+                            <img class="receipt-logo" src="public/assets/edtec-logo.jpg" alt="EDTEC Academy logo">
+                            <div class="receipt-brand-copy">
+                                <h2><?= htmlspecialchars($registrarContact['org_name'], ENT_QUOTES, 'UTF-8') ?></h2>
+                                <p>OFFICIAL ENROLLMENT ASSESSMENT &amp; PAYMENT RECEIPT<br>SEC Registration No.: 2025040199006-61</p>
+                            </div>
                         </div>
                         <div class="receipt-num-box">
                             <small>Official Receipt / Slip No.</small>

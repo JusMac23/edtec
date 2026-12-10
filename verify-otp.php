@@ -15,17 +15,29 @@ if (!isset($_SESSION['reset_email']) || !isset($_SESSION['reset_otp'])) {
 require_once __DIR__ . '/database/db.php';
 require_once __DIR__ . '/auth/BrevoMailer.php';
 
-// Ensure .env is loaded for BrevoMailer when checking delivery or resending
+// Ensure .env is loaded for BrevoMailer when resending an OTP.
 Database::getInstance();
 
+if (empty($_SESSION['csrf_verify_otp'])) {
+    try {
+        $_SESSION['csrf_verify_otp'] = bin2hex(random_bytes(32));
+    } catch (\Throwable $e) {
+        $_SESSION['csrf_verify_otp'] = hash('sha256', uniqid('verify_otp_', true));
+    }
+}
+
+$otpCsrfToken = (string) $_SESSION['csrf_verify_otp'];
 $error_msg   = '';
 $status_msg  = '';
 $status_type = 'info';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $formAction = $_POST['otp_action'] ?? 'verify';
+    $formAction      = (string) ($_POST['otp_action'] ?? '');
+    $postedCsrfToken = (string) ($_POST['csrf_token'] ?? '');
 
-    if ($formAction === 'resend') {
+    if ($postedCsrfToken === '' || !hash_equals($otpCsrfToken, $postedCsrfToken)) {
+        $error_msg = 'Your session has expired. Please refresh the page and try again.';
+    } elseif ($formAction === 'resend') {
         $elapsed = time() - (int) ($_SESSION['otp_last_sent'] ?? 0);
         if ($elapsed < 60) {
             $waitSeconds = 60 - $elapsed;
@@ -50,38 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error_msg = 'Failed to resend OTP: ' . ($sendResult['error'] ?? 'Unknown error');
             }
         }
-    } elseif ($formAction === 'check_status') {
-        $msgId = (string) ($_SESSION['otp_message_id'] ?? '');
-        if (strpos($msgId, 'smtp:') === 0) {
-            $status_type = 'success';
-            $status_msg  = 'This OTP email was sent directly via your configured SMTP server. Check your Inbox and Spam/Junk folder.';
-        } else {
-            $event         = BrevoMailer::getDeliveryStatus($msgId, (string) ($_SESSION['reset_email'] ?? ''));
-            $domainWarning = BrevoMailer::getSenderDomainWarning();
-
-            if ($event === null) {
-                $status_type = $domainWarning ? 'warning' : 'info';
-                $status_msg  = ($domainWarning ? $domainWarning . ' ' : '')
-                    . 'Brevo has queued the email, and no final delivery event is reported yet.';
-            } else {
-                $evName   = strtolower($event['event']);
-                $evReason = $event['reason'] !== '' ? ' Reason: ' . $event['reason'] : '';
-
-                if (in_array($evName, ['delivered', 'opened', 'clicks', 'click'], true)) {
-                    $status_type = 'success';
-                    $status_msg  = 'Brevo reports this OTP email as delivered to your mail server. Please check your Spam/Junk or Promotions folder.';
-                } elseif (in_array($evName, ['hardbounces', 'hard_bounce', 'softbounces', 'soft_bounce', 'blocked', 'invalid', 'invalid_email', 'error', 'spam'], true)) {
-                    $status_type = 'warning';
-                    $status_msg  = "Brevo delivery status: {$evName}.{$evReason}"
-                        . ($domainWarning ? " ({$domainWarning})" : '');
-                } else {
-                    $status_type = $domainWarning ? 'warning' : 'info';
-                    $status_msg  = "Brevo delivery status: {$evName}.{$evReason}"
-                        . ($domainWarning ? " ({$domainWarning})" : '');
-                }
-            }
-        }
-    } else {
+    } elseif ($formAction === 'verify') {
         $entered_otp = trim($_POST['otp'] ?? '');
         $attempts    = (int) ($_SESSION['otp_attempts'] ?? 0);
 
@@ -100,8 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['otp_attempts'] = $attempts + 1;
             $error_msg = 'Invalid OTP code. Please check your email and try again.';
         }
+    } else {
+        $error_msg = 'Invalid request. Please refresh the page and try again.';
     }
 }
+
+$resendCooldown = max(0, 60 - (time() - (int) ($_SESSION['otp_last_sent'] ?? 0)));
 ?>
 
 <!DOCTYPE html>
@@ -176,6 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST" action="verify-otp.php">
             <input type="hidden" name="otp_action" value="verify">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($otpCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <div class="form-group">
                 <label for="otp">One-Time Password</label>
                 <input type="text" id="otp" name="otp" class="form-control otp-input" placeholder="000000" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required autocomplete="one-time-code">
@@ -185,17 +171,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <div class="otp-actions-row">
-            <form method="POST" action="verify-otp.php">
+            <form method="POST" action="verify-otp.php" class="otp-resend-form" data-cooldown="<?= $resendCooldown ?>">
                 <input type="hidden" name="otp_action" value="resend">
-                <button type="submit" class="secondary-btn">Resend OTP</button>
-            </form>
-            <form method="POST" action="verify-otp.php">
-                <input type="hidden" name="otp_action" value="check_status">
-                <button type="submit" class="secondary-btn">Check Delivery</button>
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($otpCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                <button type="submit" class="secondary-btn otp-resend-btn" id="resendOtpButton" aria-describedby="resendOtpHelp resendOtpCountdown"<?= $resendCooldown > 0 ? ' disabled' : '' ?>>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 0 1 15.55-6.16L21 8"></path>
+                        <path d="M21 3v5h-5"></path>
+                        <path d="M21 12a9 9 0 0 1-15.55 6.16L3 16"></path>
+                        <path d="M3 21v-5h5"></path>
+                    </svg>
+                    <span class="otp-resend-label">Resend code</span>
+                </button>
             </form>
         </div>
 
-        <p class="otp-delivery-hint">Didn't receive the email? Check your Spam/Junk folder or click <strong>Check Delivery</strong> to view the Brevo status.</p>
+        <p class="otp-resend-feedback" id="resendOtpCountdown" role="status" aria-live="polite">
+            <?php if ($resendCooldown > 0): ?>
+                You can request another code in <strong><?= $resendCooldown ?> second<?= $resendCooldown === 1 ? '' : 's' ?></strong>.
+            <?php else: ?>
+                Need a new code? You can request one now.
+            <?php endif; ?>
+        </p>
+        <p class="otp-delivery-hint" id="resendOtpHelp">Didn't receive the email? Check your Spam/Junk folder before requesting another code.</p>
 
         <div class="login-divider" aria-hidden="true"><span>or</span></div>
 
@@ -207,5 +205,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Change Email / Back
         </a>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const resendForm = document.querySelector('.otp-resend-form');
+            const resendButton = document.getElementById('resendOtpButton');
+            const resendLabel = resendButton ? resendButton.querySelector('.otp-resend-label') : null;
+            const resendCountdown = document.getElementById('resendOtpCountdown');
+
+            if (!resendForm || !resendButton || !resendLabel || !resendCountdown) return;
+
+            let remaining = Math.max(0, Number(resendForm.dataset.cooldown || 0));
+            let timerId = null;
+
+            const updateResendState = function () {
+                if (remaining > 0) {
+                    resendButton.disabled = true;
+                    resendButton.classList.remove('is-loading');
+                    resendButton.removeAttribute('aria-busy');
+                    resendLabel.textContent = 'Resend available in ' + remaining + 's';
+                    resendCountdown.innerHTML = 'You can request another code in <strong>' + remaining + ' second' + (remaining === 1 ? '' : 's') + '</strong>.';
+                    return;
+                }
+
+                resendButton.disabled = false;
+                resendLabel.textContent = 'Resend code';
+                resendCountdown.textContent = 'Need a new code? You can request one now.';
+                if (timerId) window.clearInterval(timerId);
+            };
+
+            updateResendState();
+            if (remaining > 0) {
+                timerId = window.setInterval(function () {
+                    remaining -= 1;
+                    updateResendState();
+                }, 1000);
+            }
+
+            resendForm.addEventListener('submit', function () {
+                if (resendButton.disabled) return;
+                resendButton.disabled = true;
+                resendButton.classList.add('is-loading');
+                resendButton.setAttribute('aria-busy', 'true');
+                resendLabel.textContent = 'Sending a new code…';
+                resendCountdown.textContent = 'Sending a new code to your email address…';
+            });
+        });
+    </script>
 </body>
 </html>

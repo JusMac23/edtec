@@ -508,13 +508,13 @@ foreach (['Globe' => $footerContact['org_contact_number_globe'], 'Smart' => $foo
                     <img src="<?= htmlspecialchars($footerBase, ENT_QUOTES, 'UTF-8') ?>public/assets/edtec-logo.jpg" alt="EDTEC Academy Logo">
                 </span>
                 <span class="footer-brand-words">
-                    <span class="footer-brand-title"><?= htmlspecialchars($footerData['blog_name'] ?? 'EDTEC', ENT_QUOTES, 'UTF-8') ?> ACADEMY</span>
+                    <span class="footer-brand-title"><?= htmlspecialchars($footerData['blog_name'] ?? 'EDTEC', ENT_QUOTES, 'UTF-8') ?></span>
                     <span class="footer-brand-subtitle">SEC Reg. No. 2025040199006-61</span>
                 </span>
             </a>
 
             <p class="footer-info">
-                Copyright &copy; <?= date('Y') ?> <?= htmlspecialchars($footerContact['org_name'], ENT_QUOTES, 'UTF-8') ?>. <?= htmlspecialchars($footerData['footer_text'] ?? 'All rights reserved.', ENT_QUOTES, 'UTF-8') ?>
+                Copyright &copy; <?= date('Y') ?> EDTEC Academy Inc. <?= htmlspecialchars($footerData['footer_text'] ?? 'All rights reserved.', ENT_QUOTES, 'UTF-8') ?>
             </p>
         </div>
     </div>

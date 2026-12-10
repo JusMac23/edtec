@@ -87,8 +87,9 @@
 
     /* ========================================== TOP UTILITY NAVBAR ========================================== */
     .navbar-top { height: 42px; width: 100%; padding: 0 1.5rem; background-color: var(--topbar-bg); border-bottom: 1px solid rgba(0,0,0,0.1); transition: background-color 0.3s ease; }
+    .navbar-top .container { min-width: 0; }
 
-    .nav-left { flex-shrink: 0; display: flex; align-items: center; }
+    .nav-left { min-width: 0; flex-shrink: 0; display: flex; align-items: center; }
 
     /* Left Nav / Email Styling */
     .email-link { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--topbar-text); font-size: 0.8125rem; font-weight: 500; opacity: 0.9; transition: all 0.25s ease; flex-shrink: 0; }
@@ -96,7 +97,7 @@
     .email-icon { width: 16px; height: 16px; min-width: 16px; min-height: 16px; flex-shrink: 0; display: block; }
 
     /* Right Nav Links Structure */
-    .nav-links { display: flex; align-items: center; gap: 0.5rem; height: 100%; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 0.5rem; height: 100%; min-width: 0; flex-shrink: 0; }
     .social-icons { display: flex; gap: 4px; margin-right: 12px; align-items: center; position: relative; flex-shrink: 0; }
     .social-icons::after { content: ''; position: absolute; right: -8px; top: 20%; height: 60%; width: 1px; background: rgba(255,255,255,0.2); }
 
@@ -114,6 +115,7 @@
     .admin-link-btn, .status-link-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255, 255, 255, 0.16); color: #ffffff; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; transition: all 0.25s ease; border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(4px); flex-shrink: 0; white-space: nowrap; }
     .admin-link-btn:hover, .status-link-btn:hover, .status-link-btn.active { background-color: #ffffff; color: var(--topbar-bg); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
     .admin-link-btn svg, .status-link-btn svg { width: 14px; height: 14px; min-width: 14px; min-height: 14px; flex-shrink: 0; display: block; }
+    .status-link-text-short, .status-link-text-compact { display: none; }
 
     /* Account Management Layout */
     .account-menu { position: relative; display: flex; align-items: center; height: 100%; margin-left: 0.5rem; flex-shrink: 0; }
@@ -189,19 +191,22 @@
     .account-pwd-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* ========================================== MAIN NAVBAR BELOW ========================================== */
-    .navbar-below { min-height: 78px; height: auto; width: 100%; padding: 0.6rem 1.5rem; }
-    .navbar-below .container { gap: 1rem; }
+    .navbar-below { min-height: 92px; height: auto; width: 100%; padding: 0.75rem 1.5rem; }
+    .navbar-below .container { gap: 1.25rem; }
     .menu-toggle { display: none !important; width: 40px; height: 40px; color: var(--header-text); background: transparent; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s ease; align-items: center; justify-content: center; flex-shrink: 0; }
     .menu-toggle:hover { background-color: var(--header-overlay); color: var(--theme-highlight); }
     .menu-toggle svg { width: 24px; height: 24px; min-width: 24px; min-height: 24px; flex-shrink: 0; display: block; }
-    .logo { color: var(--header-text); text-decoration: none; display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1 1 auto; max-width: 520px; transition: all 0.3s ease; }
+
+    /* Locked Left-Logo / Right-Details Horizontal Layout with Vertically Centered Left-Aligned Details */
+    .logo { color: var(--header-text); text-decoration: none; display: inline-flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.9rem; min-width: 0; flex: 1 1 auto; max-width: 580px; transition: all 0.3s ease; }
     .logo:hover .logo-company-name { color: var(--theme-highlight); text-shadow: 0 0 20px var(--theme-highlight-glow); }
-    .logo-img { width: 48px; height: 48px; object-fit: contain; background: #ffffff; border-radius: 10px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); flex-shrink: 0; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .logo:hover .logo-img { transform: scale(1.04); box-shadow: 0 6px 16px var(--theme-highlight-glow); }
-    .logo-brand-text { display: flex; flex-direction: column; justify-content: center; gap: 0.18rem; min-width: 0; }
-    .logo-company-name { font-size: 0.92rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; color: var(--header-text); transition: color 0.25s ease, text-shadow 0.25s ease; }
-    .logo-sec-reg { display: inline-flex; align-items: center; gap: 0.32rem; font-size: 0.72rem; font-weight: 600; color: var(--theme-highlight); letter-spacing: 0.01em; line-height: 1.2; opacity: 0.95; }
-    .logo-sec-reg svg { width: 13px; height: 13px; min-width: 13px; flex-shrink: 0; }
+    .logo-img { order: 1; width: 68px; height: 68px; object-fit: contain; background: #ffffff; border-radius: 12px; padding: 4px; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24); flex-shrink: 0; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .logo:hover .logo-img { transform: scale(1.04); box-shadow: 0 6px 18px var(--theme-highlight-glow); }
+    .logo-brand-text { order: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; gap: 0.28rem; min-width: 0; flex: 1 1 auto; }
+    .logo-company-name { width: 100%; text-align: left; font-size: 1.12rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; color: var(--header-text); transition: color 0.25s ease, text-shadow 0.25s ease; }
+    .logo-sec-reg { width: 100%; display: inline-flex; align-items: center; justify-content: flex-start; text-align: left; gap: 0.38rem; font-size: 0.85rem; font-weight: 600; color: var(--theme-highlight); letter-spacing: 0.01em; line-height: 1.25; opacity: 0.95; }
+    .logo-sec-reg svg { width: 16px; height: 16px; min-width: 16px; flex-shrink: 0; }
+
     .nav-menu { display: flex; align-items: center; height: 100%; gap: 0.25rem; flex-shrink: 0; }
     .nav-item { color: var(--header-text); text-decoration: none; font-size: 0.9rem; font-weight: 500; position: relative; padding: 0.55rem 0.85rem; border-radius: var(--radius-md); display: flex; align-items: center; white-space: nowrap; transition: all 0.3s ease; }
     .nav-item:hover, .nav-item.active { color: var(--theme-highlight); background-color: var(--header-overlay); }
@@ -227,13 +232,15 @@
 
     /* ========================================== RESPONSIVE MEDIA QUERIES ========================================== */
     @media screen and (max-width: 1080px) {
-        .navbar-below { padding: 0.55rem 1.25rem; min-height: 70px; }
-        .navbar-below .container { justify-content: flex-start; gap: 0.75rem; }
+        .navbar-below { padding: 0.65rem 1.25rem; min-height: 82px; }
+        .navbar-below .container { justify-content: flex-start; gap: 0.8rem; }
         .menu-toggle { display: flex !important; }
-        .logo { margin: 0; padding-right: 0; max-width: none; gap: 0.65rem; }
-        .logo-img { width: 42px; height: 42px; }
-        .logo-company-name { font-size: clamp(0.78rem, 2.2vw, 0.92rem); }
-        .logo-sec-reg { font-size: clamp(0.66rem, 1.7vw, 0.72rem); }
+        .logo { flex-direction: row; align-items: center; justify-content: flex-start; margin: 0; padding-right: 0; max-width: none; gap: 0.75rem; }
+        .logo-img { order: 1; width: 58px; height: 58px; border-radius: 11px; }
+        .logo-brand-text { order: 2; align-items: flex-start; justify-content: center; text-align: left; gap: 0.22rem; }
+        .logo-company-name { font-size: clamp(0.92rem, 2.4vw, 1.06rem); }
+        .logo-sec-reg { font-size: clamp(0.74rem, 1.8vw, 0.82rem); }
+        .logo-sec-reg svg { width: 15px; height: 15px; min-width: 15px; }
         .nav-menu { position: absolute; top: 100%; left: 0; width: 100%; height: auto; background-color: var(--dropdown-bg); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); flex-direction: column; align-items: stretch; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 90; padding: 1rem; box-shadow: 0 20px 40px -10px var(--shadow-primary); gap: 0.5rem; backdrop-filter: blur(16px); }
         .nav-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
         .nav-item { height: 48px; padding: 0 1.25rem; width: 100%; border-radius: var(--radius-sm); font-size: 1rem; justify-content: flex-start; }
@@ -252,32 +259,55 @@
     }
 
     @media screen and (max-width: 768px) {
-        .navbar-top { padding: 0 0.85rem; height: 40px; }
-        .social-icons { margin-right: 6px; }
+        .navbar-top { height: 48px; padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right)); }
+        .navbar-top .container { gap: 0.4rem; flex-wrap: nowrap; }
+        .nav-left { min-width: 38px; }
+        .email-link { width: 38px; height: 38px; justify-content: center; gap: 0; border-radius: 9px; }
+        .email-icon { width: 18px; height: 18px; min-width: 18px; min-height: 18px; }
+        .nav-links { gap: 0.2rem; margin-left: auto; }
+        .navbar-top .icon-btn { width: 36px; height: 36px; }
+        .navbar-top .icon-btn svg { width: 18px; height: 18px; min-width: 18px; min-height: 18px; }
+        .social-icons { gap: 0; margin-right: 2px; }
         .social-icons::after { display: none; }
         .email-text, .btn-text { display: none; }
-        .status-link-btn { padding: 0.28rem 0.65rem; font-size: 0.7rem; }
+        .status-link-btn { min-height: 36px; padding: 0.3rem 0.6rem; font-size: 0.72rem; gap: 0.32rem; }
         .status-link-text-full { display: none; }
         .status-link-text-short { display: inline; }
-        .admin-link-btn { padding: 0; border-radius: 50%; width: 30px; height: 30px; justify-content: center; background: transparent; border-color: transparent; flex-shrink: 0; }
+        .admin-link-btn { padding: 0; border-radius: 50%; width: 36px; height: 36px; justify-content: center; background: transparent; border-color: transparent; flex-shrink: 0; }
         .admin-link-btn:hover { border-color: var(--glass-border); }
-        .admin-link-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .admin-link-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .account-menu { margin-left: 0.1rem; }
+        .avatar-btn { width: 36px; height: 36px; }
+        .email-link:focus-visible, .navbar-top .icon-btn:focus-visible, .status-link-btn:focus-visible, .admin-link-btn:focus-visible, .avatar-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
     }
 
     @media screen and (min-width: 769px) {
+        .status-link-text-short, .status-link-text-compact { display: none; }
+    }
+
+    @media screen and (max-width: 620px) {
+        .social-icons { display: none; }
         .status-link-text-short { display: none; }
+        .status-link-text-compact { display: inline; }
     }
 
     @media screen and (max-width: 480px) {
-        .navbar-top { padding: 0 0.5rem; }
-        .navbar-top .icon-btn { width: 26px; height: 26px; }
-        .social-icons { gap: 2px; margin-right: 4px; }
-        .status-link-btn { padding: 0.24rem 0.55rem; font-size: 0.68rem; gap: 0.25rem; }
-        .navbar-below { padding: 0.5rem 0.85rem; }
-        .logo-img { width: 38px; height: 38px; border-radius: 8px; }
-        .logo-company-name { font-size: 0.74rem; line-height: 1.2; }
-        .logo-sec-reg { font-size: 0.62rem; }
+        .navbar-top { padding-left: max(0.5rem, env(safe-area-inset-left)); padding-right: max(0.5rem, env(safe-area-inset-right)); }
+        .navbar-top .container { gap: 0.25rem; }
+        .status-link-btn { padding: 0.3rem 0.5rem; font-size: 0.7rem; }
+        .navbar-below { padding: 0.6rem 0.85rem; }
+        .logo { flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.6rem; }
+        .logo-img { order: 1; width: 50px; height: 50px; border-radius: 9px; }
+        .logo-brand-text { order: 2; align-items: flex-start; justify-content: center; text-align: left; gap: 0.2rem; }
+        .logo-company-name { font-size: 0.86rem; line-height: 1.22; }
+        .logo-sec-reg { font-size: 0.7rem; }
+        .logo-sec-reg svg { width: 13px; height: 13px; min-width: 13px; }
         .account-dropdown { width: calc(100vw - 2rem); right: -0.5rem; }
+    }
+
+    @media screen and (max-width: 420px) {
+        .status-link-btn { width: 36px; padding: 0; justify-content: center; }
+        .status-link-text-full, .status-link-text-short, .status-link-text-compact { display: none; }
     }
 </style>
 
@@ -285,7 +315,7 @@
     <div class="navbar-top">
         <div class="container">
             <div class="nav-left">
-                <a href="mailto:<?= htmlspecialchars($org_email, ENT_QUOTES, 'UTF-8'); ?>" class="email-link">
+                <a href="mailto:<?= htmlspecialchars($org_email, ENT_QUOTES, 'UTF-8'); ?>" class="email-link" aria-label="Email EDTEC Academy">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="email-icon">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                         <polyline points="22,6 12,13 2,6"></polyline>
@@ -321,23 +351,24 @@
                     </a>
                 </div>
 
+                <button class="icon-btn theme-toggle-btn" id="themeToggle" data-theme-toggle aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                </button>
+
                 <?php if (!isset($isDashboard) || !$isDashboard): ?>
-                    <a href="<?= htmlspecialchars($pathPrefix ?? '', ENT_QUOTES, 'UTF-8') ?>enroll-status.php" class="status-link-btn<?php if (basename($_SERVER['PHP_SELF'] ?? '') === 'enroll-status.php') echo ' active'; ?>" title="Check Enrollment Status & Official Receipt">
+                    <a href="<?= htmlspecialchars($pathPrefix ?? '', ENT_QUOTES, 'UTF-8') ?>enroll-status.php" class="status-link-btn<?php if (basename($_SERVER['PHP_SELF'] ?? '') === 'enroll-status.php') echo ' active'; ?>" title="Check Enrollment Status & Official Receipt" aria-label="Check enrollment status and official receipt">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
                             <path d="M8 7h8"></path>
                             <path d="M8 11h8"></path>
                             <path d="M8 15h5"></path>
                         </svg>
-                        <span class="status-link-text-full">Check Status &amp; Receipt</span>
-                        <span class="status-link-text-short">Status &amp; Receipt</span>
+                        <span class="status-link-text-full">Verify Application Status</span>
+                        <span class="status-link-text-short">Application Status</span>
+                        <span class="status-link-text-compact">Status</span>
                     </a>
                 <?php endif; ?>
-
-                <button class="icon-btn theme-toggle-btn" id="themeToggle" data-theme-toggle aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-                </button>
                 
                 <?php if (isset($userId) && $userId && isset($currentUser)): ?>
                     <a href="<?= $adminPrefix ?? '' ?>dashboard.php" class="admin-link-btn" title="Manage CMS">
@@ -397,7 +428,7 @@
             <a href="<?= $pathPrefix ?? '' ?>index.php" class="logo">
                 <img src="<?= htmlspecialchars($pathPrefix ?? '', ENT_QUOTES, 'UTF-8') ?>public/assets/edtec-logo.jpg" alt="EDTEC Academy Logo" class="logo-img">
                 <span class="logo-brand-text">
-                    <span class="logo-company-name">ExpertDev and TechEd Channels (EDTEC) Academy Inc.</span>
+                    <span class="logo-company-name">ExpertDev and TechEd Channels (EDTEC) <br> Academy Inc.</span>
                     <span class="logo-sec-reg">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
