@@ -1,0 +1,22 @@
+/*
+ * EDTEC authentication Tailwind entry point.
+ * Kept separate from the site bundle because auth-styles.css intentionally
+ * owns the page-level body layout and form controls.
+ */
+@import "tailwindcss";
+@import "./auth-styles.css";
+@import "./effects.css";
+
+@source "../admin-login.php";
+@source "../forgot-password.php";
+@source "../reset-password.php";
+@source "../verify-otp.php";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-edtec-orange-600: #ea580c;
+  --color-edtec-amber-400: #fbbf24;
+  --color-edtec-slate-950: #020617;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

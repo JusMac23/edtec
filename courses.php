@@ -134,63 +134,19 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
             document.documentElement.classList.add('edtec-js', 'edtec-entering');
         })();
     </script>
-    <link rel="stylesheet" href="./css/effects.css">
+    <link rel="stylesheet" href="./public/assets/css/tailwind-site.css">
     <script src="./js/effects.js" defer></script>
-
-    <style>
-        /* Theme System Aligned with Index */
-        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.8); --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); }
-        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); }
-
-        body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }
-
-        /* Hero Container */
-        .hero-banner { width: 100%; padding: 3.5rem 1.5rem 2.5rem; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; box-sizing: border-box; }
-        .hero-banner-content { max-width: 900px; margin: 0 auto; }
-        .hero-banner span { color: var(--accent-amber); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
-        .hero-banner h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.2; }
-        .hero-banner p { font-size: 1.1rem; color: var(--text-subtle); margin: 0; line-height: 1.6; }
-
-        /* Main Content Container */
-        main.courses-wrapper { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem 5rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 2.5rem; }
-
-        /* Course Card Section Styling */
-        .course-card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2.5rem; box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; position: relative; overflow: hidden; }
-        .course-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-amber) 100%); }
-        .course-card:hover { box-shadow: var(--shadow-md); border-color: rgba(99, 102, 241, 0.3); }
-        .course-header-label { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent-amber); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
-        .course-card h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin: 0 0 1.25rem 0; line-height: 1.25; }
-        .course-desc-badge { display: inline-flex; align-items: center; gap: 0.5rem; background-color: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-border); padding: 0.35rem 1rem; border-radius: 9999px; font-size: 0.825rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 1.5rem; }
-        .course-paragraphs { display: flex; flex-direction: column; gap: 1.25rem; }
-        .course-paragraphs p { font-size: 1.025rem; line-height: 1.7; color: var(--text-subtle); margin: 0; text-align: justify; }
-        .course-paragraphs p::first-line { color: var(--text-main); }
-        .course-card-footer { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.85rem; }
-        .course-enroll-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1.35rem; border-radius: 9999px; background: linear-gradient(135deg, #ea580c, #f59e0b); color: #ffffff; text-decoration: none; font-size: 0.9rem; font-weight: 700; box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.4); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-        .course-enroll-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -4px rgba(234, 88, 12, 0.55); }
-
-        /* Animations */
-        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
-        .animate-fade-in { animation: containerFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-        /* Responsive Queries */
-        @media screen and (max-width: 768px) {
-            .hero-banner { padding: 2.5rem 1rem 1.5rem; }
-            main.courses-wrapper { padding: 2rem 1rem 3rem; gap: 1.75rem; }
-            .course-card { padding: 1.5rem; }
-            .course-paragraphs p { text-align: left; font-size: 0.95rem; }
-        }
-    </style>
 </head>
-<body>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans m-0 min-h-screen flex flex-col transition-colors duration-300 ease-in-out">
 
     <?php include("header.php"); ?>
 
     <!-- Hero Header Banner -->
-    <section class="hero-banner">
-        <div class="hero-banner-content">
-            <span>// ACADEMIC OFFERINGS</span>
-            <h1>Explore Our Programs</h1>
-            <p>Empowering future tech leaders with comprehensive, industry-aligned training programs built for real-world excellence.</p>
+    <section class="hero-banner w-full pt-14 px-6 pb-10 bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200/80 dark:border-white/8 text-center box-border max-[768px]:pt-10 max-[768px]:px-4 max-[768px]:pb-6">
+        <div class="hero-banner-content max-w-[900px] mx-auto">
+            <span class="text-amber-500 dark:text-amber-400 text-[0.85rem] font-extrabold tracking-[0.12em] uppercase block mb-2">// ACADEMIC OFFERINGS</span>
+            <h1 class="text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-slate-50 mt-0 mb-4 leading-[1.2]">Explore Our Programs</h1>
+            <p class="text-[1.1rem] text-slate-500 dark:text-slate-400 m-0 leading-[1.6]">Empowering future tech leaders with comprehensive, industry-aligned training programs built for real-world excellence.</p>
             <nav class="edtec-quick-pills" aria-label="Course Tracks">
                 <a href="#2-year-bundled" class="edtec-quick-pill">
                     <span class="material-symbols-outlined">auto_awesome</span>
@@ -208,88 +164,98 @@ $specialDescriptions = $collectCourseDescriptions($coursespecialtrainingData, $e
         </div>
     </section>
 
+    <?php
+        $courseCardClasses = "course-card animate-fade-in bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/8 rounded-2xl p-10 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_2px_4px_-2px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.3)] transition-[transform,box-shadow,border-color] duration-300 ease-in-out relative overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:w-1 before:h-full before:bg-linear-to-b before:from-indigo-600 before:to-amber-500 dark:before:from-indigo-500 dark:before:to-amber-400 hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)] dark:hover:shadow-[0_10px_25px_-5px_rgba(0,0,0,0.4)] hover:border-indigo-500/30 max-[768px]:p-6";
+        $courseLabelClasses = "inline-flex items-center gap-[0.4rem] text-amber-500 dark:text-amber-400 text-[0.8rem] font-extrabold tracking-[0.1em] uppercase mb-2";
+        $courseTitleClasses = "text-[clamp(1.5rem,3vw,2.25rem)] font-extrabold text-slate-900 dark:text-slate-50 tracking-[-0.02em] mt-0 mb-5 leading-[1.25]";
+        $courseBadgeClasses = "inline-flex items-center gap-2 bg-indigo-600/8 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-600/20 dark:border-indigo-500/30 py-[0.35rem] px-4 rounded-full text-[0.825rem] font-bold tracking-[0.03em] uppercase mb-6";
+        $courseParagraphsClasses = "course-paragraphs flex flex-col gap-5 [&>p]:text-[1.025rem] [&>p]:leading-[1.7] [&>p]:text-slate-500 dark:[&>p]:text-slate-400 [&>p]:m-0 [&>p]:text-justify [&>p]:first-line:text-slate-900 dark:[&>p]:first-line:text-slate-50 max-[768px]:[&>p]:text-left max-[768px]:[&>p]:text-[0.95rem]";
+        $courseFooterClasses = "mt-7 pt-5 border-t border-slate-200/80 dark:border-white/8 flex items-center justify-between flex-wrap gap-[0.85rem]";
+        $courseEnrollBtnClasses = "inline-flex items-center gap-[0.45rem] py-[0.65rem] px-[1.35rem] rounded-full bg-linear-135 from-orange-600 to-amber-500 text-white no-underline text-[0.9rem] font-bold shadow-[0_6px_16px_-4px_rgba(234,88,12,0.4)] transition-[transform,box-shadow] duration-250 ease-in-out hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-4px_rgba(234,88,12,0.55)]";
+    ?>
+
     <!-- Main Course Content -->
-    <main class="courses-wrapper">
+    <main class="flex-1 max-w-[1200px] w-full mx-auto pt-12 px-6 pb-20 box-border flex flex-col gap-10 max-[768px]:pt-8 max-[768px]:px-4 max-[768px]:pb-12 max-[768px]:gap-7">
 
         <!-- 2-Year Bundled Course Section -->
-        <article id="2-year-bundled" class="course-card animate-fade-in">
+        <article id="2-year-bundled" class="<?= $courseCardClasses ?>">
             <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">auto_awesome</span>
-            <div class="course-header-label">
-                <span class="material-symbols-outlined" style="font-size: 18px;">auto_awesome</span>
+            <div class="<?= $courseLabelClasses ?>">
+                <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
                 Bundled Academic Program
             </div>
-            <h1><?= htmlspecialchars($course2yrbundledData['course_title'] ?? '2-Year Bundled Course', ENT_QUOTES, 'UTF-8') ?></h1>
+            <h1 class="<?= $courseTitleClasses ?>"><?= htmlspecialchars($course2yrbundledData['course_title'] ?? '2-Year Bundled Course', ENT_QUOTES, 'UTF-8') ?></h1>
             
-            <div class="course-desc-badge">
-                <span class="material-symbols-outlined" style="font-size: 16px;">description</span>
+            <div class="<?= $courseBadgeClasses ?>">
+                <span class="material-symbols-outlined text-[16px]">description</span>
                 Course Overview
             </div>
 
-            <div class="course-paragraphs">
+            <div class="<?= $courseParagraphsClasses ?>">
                 <?php foreach ($bundledDescriptions as $desc): ?>
                     <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
             </div>
-            <div class="course-card-footer">
-                <span style="font-size:0.86rem;color:var(--text-subtle);">Interested in a 2-year bundled program?</span>
-                <a href="enroll.php?program=bundled" class="course-enroll-btn">
-                    <span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+            <div class="<?= $courseFooterClasses ?>">
+                <span class="text-[0.86rem] text-slate-500 dark:text-slate-400">Interested in a 2-year bundled program?</span>
+                <a href="enroll.php?program=bundled" class="<?= $courseEnrollBtnClasses ?>">
+                    <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
                     Enroll Now
                 </a>
             </div>
         </article>
 
         <!-- Nominal Duration Course Section -->
-        <article id="nominal-duration" class="course-card animate-fade-in">
+        <article id="nominal-duration" class="<?= $courseCardClasses ?>">
             <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">schedule</span>
-            <div class="course-header-label">
-                <span class="material-symbols-outlined" style="font-size: 18px;">schedule</span>
+            <div class="<?= $courseLabelClasses ?>">
+                <span class="material-symbols-outlined text-[18px]">schedule</span>
                 Duration Certification
             </div>
-            <h1><?= htmlspecialchars($coursenominaldurationData['course_title'] ?? 'Nominal Duration Courses', ENT_QUOTES, 'UTF-8') ?></h1>
+            <h1 class="<?= $courseTitleClasses ?>"><?= htmlspecialchars($coursenominaldurationData['course_title'] ?? 'Nominal Duration Courses', ENT_QUOTES, 'UTF-8') ?></h1>
             
-            <div class="course-desc-badge">
-                <span class="material-symbols-outlined" style="font-size: 16px;">description</span>
+            <div class="<?= $courseBadgeClasses ?>">
+                <span class="material-symbols-outlined text-[16px]">description</span>
                 Course Overview
             </div>
 
-            <div class="course-paragraphs">
+            <div class="<?= $courseParagraphsClasses ?>">
                 <?php foreach ($nominalDescriptions as $desc): ?>
                     <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
             </div>
-            <div class="course-card-footer">
-                <span style="font-size:0.86rem;color:var(--text-subtle);">Apply for National Certification / Nominal Duration courses</span>
-                <a href="enroll.php?program=nominal" class="course-enroll-btn">
-                    <span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+            <div class="<?= $courseFooterClasses ?>">
+                <span class="text-[0.86rem] text-slate-500 dark:text-slate-400">Apply for National Certification / Nominal Duration courses</span>
+                <a href="enroll.php?program=nominal" class="<?= $courseEnrollBtnClasses ?>">
+                    <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
                     Enroll Now
                 </a>
             </div>
         </article>
 
         <!-- Special Training Section -->
-        <article id="special-training" class="course-card animate-fade-in">
+        <article id="special-training" class="<?= $courseCardClasses ?>">
             <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">workspace_premium</span>
-            <div class="course-header-label">
-                <span class="material-symbols-outlined" style="font-size: 18px;">workspace_premium</span>
+            <div class="<?= $courseLabelClasses ?>">
+                <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
                 Specialized Track
             </div>
-            <h1><?= htmlspecialchars($coursespecialtrainingData['course_title'] ?? 'Special Training Programs', ENT_QUOTES, 'UTF-8') ?></h1>
+            <h1 class="<?= $courseTitleClasses ?>"><?= htmlspecialchars($coursespecialtrainingData['course_title'] ?? 'Special Training Programs', ENT_QUOTES, 'UTF-8') ?></h1>
             
-            <div class="course-desc-badge">
-                <span class="material-symbols-outlined" style="font-size: 16px;">description</span>
+            <div class="<?= $courseBadgeClasses ?>">
+                <span class="material-symbols-outlined text-[16px]">description</span>
                 Course Overview
             </div>
 
-            <div class="course-paragraphs">
+            <div class="<?= $courseParagraphsClasses ?>">
                 <?php foreach ($specialDescriptions as $desc): ?>
                     <p><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
             </div>
-            <div class="course-card-footer">
-                <span style="font-size:0.86rem;color:var(--text-subtle);">Enroll in our specialized &amp; cooperative training tracks</span>
-                <a href="enroll.php?program=special" class="course-enroll-btn">
-                    <span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+            <div class="<?= $courseFooterClasses ?>">
+                <span class="text-[0.86rem] text-slate-500 dark:text-slate-400">Enroll in our specialized &amp; cooperative training tracks</span>
+                <a href="enroll.php?program=special" class="<?= $courseEnrollBtnClasses ?>">
+                    <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
                     Enroll Now
                 </a>
             </div>

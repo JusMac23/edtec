@@ -134,86 +134,19 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
             document.documentElement.classList.add('edtec-js', 'edtec-entering');
         })();
     </script>
-    <link rel="stylesheet" href="./css/effects.css">
+    <link rel="stylesheet" href="./public/assets/css/tailwind-site.css">
     <script src="./js/effects.js" defer></script>
-
-    <style>
-        /* Theme Alignment System (Matches Header & Footer Palette) */
-        :root { --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.8); --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5; --accent-primary-hover: #4338ca; --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08); --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12); }
-        [data-theme="dark"], body.dark { --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.08); --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1; --accent-primary-hover: #818cf8; --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.15); --badge-border: rgba(99, 102, 241, 0.3); --badge-text: #a5b4fc; --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4); --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6); }
-
-        html, body { margin: 0; padding: 0; width: 100%; height: auto; overflow-x: hidden; overflow-y: auto; }
-        body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.3s ease, color 0.3s ease; }
-
-        /* Hero / Header Banner */
-        .about-hero { position: relative; z-index: 1; width: 100%; padding: 4rem 1.5rem 3rem; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; box-sizing: border-box; display: block; }
-        .about-hero-content { max-width: 950px; margin: 0 auto; }
-        .about-hero span.section-tag { color: var(--accent-amber); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
-        .about-hero h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 800; letter-spacing: -0.03em; color: var(--text-main); margin: 0 0 1.5rem 0; line-height: 1.2; }
-        .about-hero-desc { display: flex; flex-direction: column; gap: 1.25rem; }
-        .about-hero-desc p { font-size: 1.05rem; line-height: 1.7; color: var(--text-subtle); margin: 0; text-align: justify; }
-
-        /* Mission & Vision Section */
-        .mission-vision-wrapper { position: relative; z-index: 2; width: 100%; padding: 4rem 1.5rem; box-sizing: border-box; }
-        .mission-vision-grid { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 3.5rem; }
-        .story-section { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 2.5rem; box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
-        .story-section:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(99, 102, 241, 0.3); }
-        .story-content { display: flex; flex-direction: column; }
-        .story-badge { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--badge-text); background-color: var(--badge-bg); border: 1px solid var(--badge-border); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; width: fit-content; margin-bottom: 1rem; }
-        .story-content h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.25; letter-spacing: -0.02em; }
-        .story-content p { font-size: 1rem; line-height: 1.75; color: var(--text-subtle); margin: 0; }
-        .story-image-placeholder { background: linear-gradient(135deg, var(--page-bg) 0%, var(--card-bg) 100%); border: 1px solid var(--card-border); border-radius: 16px; height: 340px; display: flex; align-items: center; justify-content: center; color: var(--text-subtle); font-weight: 600; overflow: hidden; position: relative; }
-        .story-image-placeholder img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-        .story-section:hover .story-image-placeholder img { transform: scale(1.04); }
-
-        /* Institutional Goals Section */
-        .goals-wrapper { position: relative; z-index: 2; width: 100%; padding: 1rem 1.5rem 4rem; box-sizing: border-box; }
-        .goals-card { max-width: 1200px; margin: 0 auto; background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 3rem; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
-        .goals-card:hover { box-shadow: var(--shadow-md); }
-        .goals-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-amber) 100%); }
-        .goals-header { text-align: center; margin-bottom: 2rem; }
-        .goals-header h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; color: var(--text-main); margin: 0.5rem 0 0 0; letter-spacing: -0.02em; }
-        .goals-body { display: flex; flex-direction: column; gap: 1.25rem; }
-        .goals-body p { font-size: 1.025rem; line-height: 1.7; color: var(--text-subtle); margin: 0; text-align: justify; }
-
-        /* Tagline Banner */
-        .tagline-banner { position: relative; z-index: 2; width: 100%; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311b92 100%); border-top: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; padding: 5rem 1.5rem; box-sizing: border-box; text-align: center; }
-        .tagline-content { max-width: 950px; margin: 0 auto; }
-        .tagline-content h2 { font-size: clamp(1.85rem, 4vw, 2.75rem); font-weight: 800; color: #ffffff; margin: 0 0 1.5rem 0; letter-spacing: -0.02em; line-height: 1.25; }
-        .tagline-body { display: flex; flex-direction: column; gap: 1rem; }
-        .tagline-body p { font-size: 1.1rem; line-height: 1.7; color: rgba(248, 250, 252, 0.9); margin: 0; }
-
-        /* Keyframe Animation */
-        @keyframes containerFadeIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
-        .animate-fade-in { animation: containerFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-        /* Responsive Breakpoints */
-        @media screen and (max-width: 992px) {
-            .story-section { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
-            .story-section:nth-child(even) .story-image-placeholder { order: 2; }
-            .story-section:nth-child(even) .story-content { order: 1; }
-            .story-image-placeholder { height: 260px; }
-        }
-
-        @media screen and (max-width: 768px) {
-            .about-hero { padding: 3rem 1rem 2rem; }
-            .mission-vision-wrapper, .goals-wrapper { padding: 2.5rem 1rem; }
-            .goals-card { padding: 1.75rem; }
-            .tagline-banner { padding: 3.5rem 1rem; }
-            .about-hero-desc p, .goals-body p { text-align: left; font-size: 0.95rem; }
-        }
-    </style>
 </head>
-<body>
+<body class="m-0 p-0 w-full h-auto overflow-x-hidden overflow-y-auto bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans min-h-screen flex flex-col transition-colors duration-300 ease-in-out">
 
     <?php include("header.php"); ?>
 
     <!-- Hero Section -->
-    <header id="about" class="about-hero animate-fade-in">
-        <div class="about-hero-content">
-            <span class="section-tag">// WHO WE ARE</span>
-            <h1><?= htmlspecialchars($aboutData['hero_title'] ?? 'About EDTEC Academy', ENT_QUOTES, 'UTF-8') ?></h1>
-            <div class="about-hero-desc">
+    <header id="about" class="about-hero animate-fade-in relative z-[1] w-full pt-16 px-6 pb-12 bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200/80 dark:border-white/8 text-center box-border block max-[768px]:pt-12 max-[768px]:px-4 max-[768px]:pb-8">
+        <div class="about-hero-content max-w-[950px] mx-auto">
+            <span class="section-tag text-amber-500 dark:text-amber-400 text-[0.85rem] font-extrabold tracking-[0.12em] uppercase block mb-2">// WHO WE ARE</span>
+            <h1 class="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold tracking-[-0.03em] text-slate-900 dark:text-slate-50 mt-0 mb-6 leading-[1.2]"><?= htmlspecialchars($aboutData['hero_title'] ?? 'About EDTEC Academy', ENT_QUOTES, 'UTF-8') ?></h1>
+            <div class="about-hero-desc flex flex-col gap-5 [&>p]:text-[1.05rem] [&>p]:leading-[1.7] [&>p]:text-slate-500 dark:[&>p]:text-slate-400 [&>p]:m-0 [&>p]:text-justify max-[768px]:[&>p]:text-left max-[768px]:[&>p]:text-[0.95rem]">
                 <?php foreach ($heroParagraphs as $paragraph): ?>
                     <p><?= htmlspecialchars($paragraph, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
@@ -222,20 +155,26 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
     </header>
 
     <!-- Mission & Vision Container -->
-    <main id="mission-vision" class="mission-vision-wrapper">
-        <div class="mission-vision-grid">
+    <main id="mission-vision" class="relative z-[2] w-full py-16 px-6 box-border max-[768px]:py-10 max-[768px]:px-4">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-14">
+
+            <?php
+                $storySectionClasses = "story-section group/story animate-fade-in grid grid-cols-2 gap-14 items-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/8 rounded-[20px] p-10 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_2px_4px_-2px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.3)] transition-[transform,box-shadow,border-color] duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)] dark:hover:shadow-[0_10px_25px_-5px_rgba(0,0,0,0.4)] hover:border-indigo-500/30 max-[992px]:grid-cols-1 max-[992px]:gap-8 max-[992px]:p-8";
+                $storyBadgeClasses = "story-badge inline-flex items-center gap-[0.4rem] text-indigo-600 dark:text-indigo-300 bg-indigo-600/8 dark:bg-indigo-500/15 border border-indigo-600/20 dark:border-indigo-500/30 py-[0.35rem] px-[0.85rem] rounded-full text-[0.8rem] font-bold tracking-[0.05em] uppercase w-fit mb-4";
+                $storyImgClasses = "story-image-placeholder bg-linear-to-br from-slate-50 to-white dark:from-slate-950 dark:to-slate-900 border border-slate-200/80 dark:border-white/8 rounded-2xl h-[340px] flex items-center justify-center text-slate-500 dark:text-slate-400 font-semibold overflow-hidden relative max-[992px]:h-[260px] [&>img]:w-full [&>img]:h-full [&>img]:object-cover [&>img]:transition-transform [&>img]:duration-500 [&>img]:ease-in-out group-hover/story:[&>img]:scale-[1.04]";
+            ?>
 
             <!-- Mission Section -->
-            <section class="story-section animate-fade-in">
-                <div class="story-content">
-                    <div class="story-badge">
-                        <span class="material-symbols-outlined" style="font-size: 16px;">rocket_launch</span>
+            <section class="<?= $storySectionClasses ?>">
+                <div class="flex flex-col max-[992px]:order-1">
+                    <div class="<?= $storyBadgeClasses ?>">
+                        <span class="material-symbols-outlined text-[16px]">rocket_launch</span>
                         Our Mission
                     </div>
-                    <h2><?= htmlspecialchars($aboutData['mission_title'] ?? 'Our Mission', ENT_QUOTES, 'UTF-8') ?></h2>
-                    <p><?= htmlspecialchars($aboutData['mission_p'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                    <h2 class="text-[clamp(1.6rem,3vw,2.25rem)] font-extrabold text-slate-900 dark:text-slate-50 mt-0 mb-4 leading-[1.25] tracking-[-0.02em]"><?= htmlspecialchars($aboutData['mission_title'] ?? 'Our Mission', ENT_QUOTES, 'UTF-8') ?></h2>
+                    <p class="text-base leading-[1.75] text-slate-500 dark:text-slate-400 m-0"><?= htmlspecialchars($aboutData['mission_p'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
                 </div>
-                <div class="story-image-placeholder">
+                <div class="<?= $storyImgClasses ?> max-[992px]:order-2">
                     <?php if (!empty($aboutData['mission_img']) && file_exists($aboutData['mission_img'])): ?>
                         <img src="<?= htmlspecialchars($aboutData['mission_img'], ENT_QUOTES, 'UTF-8') ?>" alt="Our Mission">
                     <?php else: ?>
@@ -245,21 +184,21 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
             </section>
 
             <!-- Vision Section -->
-            <section class="story-section animate-fade-in">
-                <div class="story-image-placeholder">
+            <section class="<?= $storySectionClasses ?>">
+                <div class="<?= $storyImgClasses ?> max-[992px]:order-2">
                     <?php if (!empty($aboutData['vision_img']) && file_exists($aboutData['vision_img'])): ?>
                         <img src="<?= htmlspecialchars($aboutData['vision_img'], ENT_QUOTES, 'UTF-8') ?>" alt="Our Vision">
                     <?php else: ?>
                         <span>No Vision Image Assigned</span>
                     <?php endif; ?>
                 </div>
-                <div class="story-content">
-                    <div class="story-badge">
-                        <span class="material-symbols-outlined" style="font-size: 16px;">visibility</span>
+                <div class="flex flex-col max-[992px]:order-1">
+                    <div class="<?= $storyBadgeClasses ?>">
+                        <span class="material-symbols-outlined text-[16px]">visibility</span>
                         Our Vision
                     </div>
-                    <h2><?= htmlspecialchars($aboutData['vision_title'] ?? 'Our Vision', ENT_QUOTES, 'UTF-8') ?></h2>
-                    <p><?= htmlspecialchars($aboutData['vision_p'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                    <h2 class="text-[clamp(1.6rem,3vw,2.25rem)] font-extrabold text-slate-900 dark:text-slate-50 mt-0 mb-4 leading-[1.25] tracking-[-0.02em]"><?= htmlspecialchars($aboutData['vision_title'] ?? 'Our Vision', ENT_QUOTES, 'UTF-8') ?></h2>
+                    <p class="text-base leading-[1.75] text-slate-500 dark:text-slate-400 m-0"><?= htmlspecialchars($aboutData['vision_p'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
                 </div>
             </section>
 
@@ -267,14 +206,14 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
     </main>
 
     <!-- Institutional Goals Section -->
-    <section id="goals" class="goals-wrapper">
-        <article class="goals-card animate-fade-in">
+    <section id="goals" class="relative z-[2] w-full pt-4 px-6 pb-16 box-border max-[768px]:py-10 max-[768px]:px-4">
+        <article class="goals-card animate-fade-in max-w-[1200px] mx-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/8 rounded-[20px] p-12 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_2px_4px_-2px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.3)] relative overflow-hidden transition-[border-color,box-shadow] duration-300 ease-in-out hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)] dark:hover:shadow-[0_10px_25px_-5px_rgba(0,0,0,0.4)] before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-linear-to-r before:from-indigo-600 before:to-amber-500 dark:before:from-indigo-500 dark:before:to-amber-400 max-[768px]:p-7">
             <span class="material-symbols-outlined edtec-card-watermark" aria-hidden="true">flag</span>
-            <div class="goals-header">
-                <span class="section-tag" style="color: var(--accent-amber); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;">// STRATEGIC OBJECTIVES</span>
-                <h2><?= htmlspecialchars($aboutData['goals_title'] ?? 'Institutional Goals', ENT_QUOTES, 'UTF-8') ?></h2>
+            <div class="text-center mb-8">
+                <span class="section-tag text-amber-500 dark:text-amber-400 text-[0.8rem] font-extrabold tracking-[0.1em] uppercase">// STRATEGIC OBJECTIVES</span>
+                <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold text-slate-900 dark:text-slate-50 mt-2 mb-0 tracking-[-0.02em]"><?= htmlspecialchars($aboutData['goals_title'] ?? 'Institutional Goals', ENT_QUOTES, 'UTF-8') ?></h2>
             </div>
-            <div class="goals-body">
+            <div class="goals-body flex flex-col gap-5 [&>p]:text-[1.025rem] [&>p]:leading-[1.7] [&>p]:text-slate-500 dark:[&>p]:text-slate-400 [&>p]:m-0 [&>p]:text-justify max-[768px]:[&>p]:text-left max-[768px]:[&>p]:text-[0.95rem]">
                 <?php foreach ($goalsList as $goal): ?>
                     <p><?= htmlspecialchars($goal, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
@@ -283,10 +222,10 @@ foreach (['mission_img', 'vision_img'] as $imgKey) {
     </section>
 
     <!-- Tagline Section -->
-    <section id="tagline" class="tagline-banner">
-        <div class="tagline-content animate-fade-in">
-            <h2><?= htmlspecialchars($aboutData['tagline_title'] ?? 'Our Commitment to Excellence', ENT_QUOTES, 'UTF-8') ?></h2>
-            <div class="tagline-body">
+    <section id="tagline" class="tagline-banner relative z-[2] w-full bg-linear-135 from-slate-900 via-indigo-950 to-[#311b92] border-t border-white/10 text-white py-20 px-6 box-border text-center max-[768px]:py-14 max-[768px]:px-4">
+        <div class="animate-fade-in max-w-[950px] mx-auto">
+            <h2 class="text-[clamp(1.85rem,4vw,2.75rem)] font-extrabold text-white mt-0 mb-6 tracking-[-0.02em] leading-[1.25]"><?= htmlspecialchars($aboutData['tagline_title'] ?? 'Our Commitment to Excellence', ENT_QUOTES, 'UTF-8') ?></h2>
+            <div class="flex flex-col gap-4 [&>p]:text-[1.1rem] [&>p]:leading-[1.7] [&>p]:text-slate-50/90 [&>p]:m-0">
                 <?php foreach ($taglinesList as $tagline): ?>
                     <p><?= htmlspecialchars($tagline, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>

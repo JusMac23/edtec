@@ -266,126 +266,43 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
             document.documentElement.classList.add('edtec-js', 'edtec-entering');
         })();
     </script>
-    <link rel="stylesheet" href="./css/effects.css">
+    <link rel="stylesheet" href="./public/assets/css/tailwind-site.css">
     <script src="./js/effects.js" defer></script>
-    <style>
-        :root {
-            --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.9);
-            --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5;
-            --accent-primary-hover: #4338ca; --accent-amber: #f59e0b;
-            --badge-bg: rgba(79, 70, 229, 0.08); --badge-border: rgba(79, 70, 229, 0.2); --badge-text: #4f46e5;
-            --input-bg: #ffffff; --input-border: #cbd5e1; --focus-ring: rgba(79, 70, 229, 0.22);
-            --subtle-surface: #f1f5f9;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05); --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
-        }
-        [data-theme="dark"], body.dark {
-            --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.09);
-            --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1;
-            --accent-primary-hover: #818cf8; --accent-amber: #fbbf24;
-            --badge-bg: rgba(99, 102, 241, 0.16); --badge-border: rgba(99, 102, 241, 0.32); --badge-text: #a5b4fc;
-            --input-bg: #020617; --input-border: rgba(255, 255, 255, 0.15); --focus-ring: rgba(129, 140, 248, 0.28);
-            --subtle-surface: #1e293b;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.35); --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.5);
-        }
-
-        body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-
-        .hero-banner { width: 100%; padding: 3.5rem 1.5rem 2.5rem; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; }
-        .hero-banner-content { max-width: 920px; margin: 0 auto; }
-        .hero-banner span.section-tag { color: var(--accent-amber); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
-        .hero-banner h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.025em; margin: 0 0 0.85rem 0; line-height: 1.2; }
-        .hero-banner p { font-size: 1.05rem; color: var(--text-subtle); margin: 0 auto; max-width: 720px; line-height: 1.6; }
-
-        .hero-status-link { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.5rem; padding: 0.55rem 1.15rem; border-radius: 9999px; background: var(--badge-bg); border: 1px solid var(--badge-border); color: var(--badge-text); text-decoration: none; font-size: 0.875rem; font-weight: 600; transition: all 0.25s ease; }
-        .hero-status-link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.3); }
-
-        main.enroll-wrapper { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 2.75rem 1.5rem 4.5rem; box-sizing: border-box; }
-
-        .enroll-alert { padding: 1rem 1.25rem; border-radius: 14px; margin-bottom: 1.75rem; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.1); color: #dc2626; font-size: 0.92rem; }
-        html[data-theme="dark"] .enroll-alert { color: #fca5a5; background: rgba(127, 29, 29, 0.28); }
-        .enroll-alert ul { margin: 0.5rem 0 0 1.2rem; padding: 0; }
-
-        .enroll-form-layout { display: flex; flex-direction: column; gap: 2rem; }
-
-        .enroll-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 2rem 2.25rem; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
-        .enroll-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--accent-primary), var(--accent-amber)); }
-
-        .enroll-card-header { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--card-border); }
-        .enroll-step-badge { width: 38px; height: 38px; border-radius: 11px; background: var(--badge-bg); border: 1px solid var(--badge-border); color: var(--badge-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; flex-shrink: 0; }
-        .enroll-card-header h2 { margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.015em; }
-        .enroll-card-header p { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--text-subtle); }
-
-        .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
-        .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-        .form-grid-4 { display: grid; grid-template-columns: 1.3fr 1.1fr 1.3fr 0.7fr; gap: 1.1rem; }
-        .span-2 { grid-column: span 2; }
-
-        .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
-        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
-        .req-star { color: #ef4444; margin-left: 2px; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%; padding: 0.7rem 0.95rem; border: 1px solid var(--input-border); border-radius: 11px;
-            background: var(--input-bg); color: var(--text-main); font-family: inherit; font-size: 0.925rem;
-            box-sizing: border-box; transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-subtle); opacity: 0.75; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 4px var(--focus-ring);
-        }
-        .form-group select:disabled { opacity: 0.62; cursor: not-allowed; background: var(--subtle-surface); }
-        .form-group input.zip-auto-input[readonly] { background: var(--subtle-surface); font-weight: 700; color: var(--badge-text); cursor: default; }
-        .form-group textarea { min-height: 96px; resize: vertical; }
-        .field-hint { font-size: 0.78rem; color: var(--text-subtle); }
-        .zip-auto-hint.zip-matched { color: var(--badge-text); font-weight: 600; }
-
-        .req-checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
-        .req-item { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.75rem 0.9rem; border-radius: 12px; background: var(--subtle-surface); border: 1px solid var(--card-border); cursor: pointer; font-size: 0.86rem; line-height: 1.45; color: var(--text-main); transition: border-color 0.2s ease, background-color 0.2s ease; }
-        .req-item:hover { border-color: var(--accent-primary); }
-        .req-item input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--accent-primary); flex-shrink: 0; }
-
-        .fee-notice-box { background: var(--badge-bg); border: 1px solid var(--badge-border); border-radius: 14px; padding: 1.15rem 1.35rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
-        .fee-notice-box strong { color: var(--badge-text); font-size: 0.95rem; }
-        .fee-notice-box p { margin: 0; font-size: 0.875rem; color: var(--text-subtle); line-height: 1.55; }
-
-        .agree-row { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-main); cursor: pointer; margin-bottom: 1.5rem; }
-        .agree-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent-primary); flex-shrink: 0; }
-
-        .submit-enroll-btn {
-            width: 100%; height: 52px; border: none; border-radius: 14px; cursor: pointer;
-            background: linear-gradient(135deg, var(--accent-primary), #6366f1); color: #ffffff;
-            font-family: inherit; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
-            box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.45); transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .submit-enroll-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.55); }
-
-        @media screen and (max-width: 820px) {
-            .form-grid-4, .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; }
-            .span-2 { grid-column: auto; }
-            .enroll-card { padding: 1.5rem 1.25rem; }
-        }
-    </style>
 </head>
-<body>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans m-0 min-h-screen flex flex-col">
 
     <?php include 'header.php'; ?>
 
-    <section class="hero-banner">
-        <div class="hero-banner-content">
-            <span class="section-tag">// STUDENT ADMISSIONS</span>
-            <h1>Enroll Now at EDTEC Academy</h1>
-            <p>Complete your student enrollment application below. Once reviewed and approved by the Registrar, you will receive your official payment assessment receipt for over-the-counter settlement.</p>
-            <a href="enroll-status.php" class="hero-status-link">
-                <span class="material-symbols-outlined" style="font-size: 18px;">receipt_long</span>
+    <section class="hero-banner w-full pt-14 px-6 pb-10 bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200/90 dark:border-white/9 text-center">
+        <div class="hero-banner-content max-w-[920px] mx-auto">
+            <span class="section-tag text-amber-500 dark:text-amber-400 text-[0.85rem] font-extrabold tracking-[0.12em] uppercase block mb-2">// STUDENT ADMISSIONS</span>
+            <h1 class="text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-[-0.025em] mt-0 mb-[0.85rem] leading-[1.2]">Enroll Now at EDTEC Academy</h1>
+            <p class="text-[1.05rem] text-slate-500 dark:text-slate-400 m-0 mx-auto max-w-[720px] leading-[1.6]">Complete your student enrollment application below. Once reviewed and approved by the Registrar, you will receive your official payment assessment receipt for over-the-counter settlement.</p>
+            <a href="enroll-status.php" class="inline-flex items-center gap-[0.45rem] mt-6 py-[0.55rem] px-[1.15rem] rounded-full bg-indigo-600/8 dark:bg-indigo-500/16 border border-indigo-600/20 dark:border-indigo-500/32 text-indigo-600 dark:text-indigo-300 no-underline text-sm font-semibold transition-all duration-250 ease-in-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(79,70,229,0.3)]">
+                <span class="material-symbols-outlined text-[18px]">receipt_long</span>
                 Already Applied? Check Status &amp; Official Receipt
             </a>
         </div>
     </section>
 
-    <main class="enroll-wrapper">
+    <?php
+        $enrollCardClasses = "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-white/9 rounded-[20px] py-8 px-9 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.35)] relative overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:w-1 before:h-full before:bg-linear-to-b before:from-indigo-600 before:to-amber-500 dark:before:from-indigo-500 dark:before:to-amber-400 max-[820px]:py-6 max-[820px]:px-5";
+        $enrollCardHeaderClasses = "flex items-center gap-[0.85rem] mb-6 pb-4 border-b border-slate-200/90 dark:border-white/9";
+        $enrollStepBadgeClasses = "w-[38px] h-[38px] rounded-[11px] bg-indigo-600/8 dark:bg-indigo-500/16 border border-indigo-600/20 dark:border-indigo-500/32 text-indigo-600 dark:text-indigo-300 flex items-center justify-center font-extrabold text-[0.95rem] shrink-0";
+        $enrollCardTitleClasses = "m-0 text-[1.25rem] font-extrabold text-slate-900 dark:text-slate-50 tracking-[-0.015em]";
+        $enrollCardDescClasses = "mt-[0.2rem] mb-0 text-[0.85rem] text-slate-500 dark:text-slate-400";
+        $enrollFormGroupClasses = "flex flex-col gap-[0.45rem]";
+        $enrollLabelClasses = "text-[0.85rem] font-semibold text-slate-900 dark:text-slate-50";
+        $enrollReqStar = '<span class="text-red-500 ml-0.5">*</span>';
+        $enrollControlClasses = "w-full py-[0.7rem] px-[0.95rem] border border-slate-300 dark:border-white/15 rounded-[11px] bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-inherit text-[0.925rem] box-border transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-slate-500 dark:placeholder:text-slate-400 placeholder:opacity-75 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_4px_rgba(79,70,229,0.22)] dark:focus:shadow-[0_0_0_4px_rgba(129,140,248,0.28)] disabled:opacity-62 disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-800";
+        $enrollHintClasses = "text-[0.78rem] text-slate-500 dark:text-slate-400";
+    ?>
+
+    <main class="flex-1 max-w-[1080px] w-full mx-auto pt-11 px-6 pb-[4.5rem] box-border">
         <?php if (!empty($errors)): ?>
-            <div class="enroll-alert" role="alert">
+            <div class="py-4 px-5 rounded-[14px] mb-7 border border-red-500/35 bg-red-500/10 dark:bg-red-900/28 text-red-600 dark:text-red-300 text-[0.92rem]" role="alert">
                 <strong>Please review the following before submitting:</strong>
-                <ul>
+                <ul class="mt-2 ml-[1.2rem] mb-0 p-0 list-disc">
                     <?php foreach ($errors as $err): ?>
                         <li><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8') ?></li>
                     <?php endforeach; ?>
@@ -393,27 +310,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
             </div>
         <?php endif; ?>
 
-        <form action="enroll.php" method="POST" enctype="multipart/form-data" class="enroll-form-layout" id="studentEnrollForm">
+        <form action="enroll.php" method="POST" enctype="multipart/form-data" class="flex flex-col gap-8" id="studentEnrollForm">
             <input type="hidden" name="action" value="submit_enrollment">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-            <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <div class="absolute -left-[9999px] opacity-0 pointer-events-none" aria-hidden="true">
                 <label for="website_url">Website</label>
                 <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
             </div>
 
             <!-- 1. Program & Applicant Classification -->
-            <section class="enroll-card" data-spotlight data-reveal="fade-up">
-                <div class="enroll-card-header">
-                    <div class="enroll-step-badge">1</div>
+            <section class="<?= $enrollCardClasses ?>" data-spotlight data-reveal="fade-up">
+                <div class="<?= $enrollCardHeaderClasses ?>">
+                    <div class="<?= $enrollStepBadgeClasses ?>">1</div>
                     <div>
-                        <h2>Program &amp; Applicant Classification</h2>
-                        <p>Select your desired course track, specific course, and admission category.</p>
+                        <h2 class="<?= $enrollCardTitleClasses ?>">Program &amp; Applicant Classification</h2>
+                        <p class="<?= $enrollCardDescClasses ?>">Select your desired course track, specific course, and admission category.</p>
                     </div>
                 </div>
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label for="program_key">Program Track <span class="req-star">*</span></label>
-                        <select id="program_key" name="program_key" required>
+                <div class="grid grid-cols-2 gap-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="program_key" class="<?= $enrollLabelClasses ?>">Program Track <?= $enrollReqStar ?></label>
+                        <select id="program_key" name="program_key" class="<?= $enrollControlClasses ?>" required>
                             <?php foreach ($tracks as $tKey => $track): ?>
                                 <option value="<?= htmlspecialchars($tKey, ENT_QUOTES, 'UTF-8') ?>" <?= $old['program_key'] === $tKey ? 'selected' : '' ?>>
                                     <?= htmlspecialchars($track['label'], ENT_QUOTES, 'UTF-8') ?>
@@ -422,23 +339,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
                         </select>
                     </div>
 
-                    <div class="form-group">
-                        <label for="course_name">Course Applying For <span class="req-star">*</span></label>
-                        <select id="course_name" name="course_name" required></select>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="course_name" class="<?= $enrollLabelClasses ?>">Course Applying For <?= $enrollReqStar ?></label>
+                        <select id="course_name" name="course_name" class="<?= $enrollControlClasses ?>" required></select>
                     </div>
 
-                    <div class="form-group">
-                        <label for="applicant_type">Applicant Type <span class="req-star">*</span></label>
-                        <select id="applicant_type" name="applicant_type" required>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="applicant_type" class="<?= $enrollLabelClasses ?>">Applicant Type <?= $enrollReqStar ?></label>
+                        <select id="applicant_type" name="applicant_type" class="<?= $enrollControlClasses ?>" required>
                             <option value="freshman" <?= $old['applicant_type'] === 'freshman' ? 'selected' : '' ?>>Freshman (New Student)</option>
                             <option value="transferee" <?= $old['applicant_type'] === 'transferee' ? 'selected' : '' ?>>Transferee</option>
                             <option value="re_admission" <?= $old['applicant_type'] === 're_admission' ? 'selected' : '' ?>>Re-Admission (Returning Student)</option>
                         </select>
                     </div>
 
-                    <div class="form-group">
-                        <label for="preferred_schedule">Preferred Schedule <span class="req-star">*</span></label>
-                        <select id="preferred_schedule" name="preferred_schedule" required>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="preferred_schedule" class="<?= $enrollLabelClasses ?>">Preferred Schedule <?= $enrollReqStar ?></label>
+                        <select id="preferred_schedule" name="preferred_schedule" class="<?= $enrollControlClasses ?>" required>
                             <?php foreach (['Weekday (Morning)', 'Weekday (Afternoon)', 'Weekend (Saturday)', 'Flexible / Blended'] as $sched): ?>
                                 <option value="<?= htmlspecialchars($sched, ENT_QUOTES, 'UTF-8') ?>" <?= $old['preferred_schedule'] === $sched ? 'selected' : '' ?>>
                                     <?= htmlspecialchars($sched, ENT_QUOTES, 'UTF-8') ?>
@@ -450,94 +367,94 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
             </section>
 
             <!-- 2. Personal Information -->
-            <section class="enroll-card" data-spotlight data-reveal="fade-up">
-                <div class="enroll-card-header">
-                    <div class="enroll-step-badge">2</div>
+            <section class="<?= $enrollCardClasses ?>" data-spotlight data-reveal="fade-up">
+                <div class="<?= $enrollCardHeaderClasses ?>">
+                    <div class="<?= $enrollStepBadgeClasses ?>">2</div>
                     <div>
-                        <h2>Personal Information</h2>
-                        <p>Provide your complete legal name and personal background as shown on your PSA Birth Certificate.</p>
+                        <h2 class="<?= $enrollCardTitleClasses ?>">Personal Information</h2>
+                        <p class="<?= $enrollCardDescClasses ?>">Provide your complete legal name and personal background as shown on your PSA Birth Certificate.</p>
                     </div>
                 </div>
-                <div class="form-grid-4" style="margin-bottom: 1.2rem;">
-                    <div class="form-group">
-                        <label for="first_name">First Name <span class="req-star">*</span></label>
-                        <input type="text" id="first_name" name="first_name" required placeholder="Juan" value="<?= htmlspecialchars($old['first_name'], ENT_QUOTES, 'UTF-8') ?>">
+                <div class="grid grid-cols-[1.3fr_1.1fr_1.3fr_0.7fr] gap-[1.1rem] mb-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="first_name" class="<?= $enrollLabelClasses ?>">First Name <?= $enrollReqStar ?></label>
+                        <input type="text" id="first_name" name="first_name" class="<?= $enrollControlClasses ?>" required placeholder="Juan" value="<?= htmlspecialchars($old['first_name'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="middle_name">Middle Name</label>
-                        <input type="text" id="middle_name" name="middle_name" placeholder="Santos" value="<?= htmlspecialchars($old['middle_name'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="middle_name" class="<?= $enrollLabelClasses ?>">Middle Name</label>
+                        <input type="text" id="middle_name" name="middle_name" class="<?= $enrollControlClasses ?>" placeholder="Santos" value="<?= htmlspecialchars($old['middle_name'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="last_name">Last Name <span class="req-star">*</span></label>
-                        <input type="text" id="last_name" name="last_name" required placeholder="Dela Cruz" value="<?= htmlspecialchars($old['last_name'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="last_name" class="<?= $enrollLabelClasses ?>">Last Name <?= $enrollReqStar ?></label>
+                        <input type="text" id="last_name" name="last_name" class="<?= $enrollControlClasses ?>" required placeholder="Dela Cruz" value="<?= htmlspecialchars($old['last_name'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="suffix">Suffix</label>
-                        <input type="text" id="suffix" name="suffix" placeholder="Jr., III" value="<?= htmlspecialchars($old['suffix'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="suffix" class="<?= $enrollLabelClasses ?>">Suffix</label>
+                        <input type="text" id="suffix" name="suffix" class="<?= $enrollControlClasses ?>" placeholder="Jr., III" value="<?= htmlspecialchars($old['suffix'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
                 </div>
 
-                <div class="form-grid-3">
-                    <div class="form-group">
-                        <label for="date_of_birth">Date of Birth <span class="req-star">*</span></label>
-                        <input type="date" id="date_of_birth" name="date_of_birth" required max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($old['date_of_birth'], ENT_QUOTES, 'UTF-8') ?>">
+                <div class="grid grid-cols-3 gap-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="date_of_birth" class="<?= $enrollLabelClasses ?>">Date of Birth <?= $enrollReqStar ?></label>
+                        <input type="date" id="date_of_birth" name="date_of_birth" class="<?= $enrollControlClasses ?>" required max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($old['date_of_birth'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="sex">Sex <span class="req-star">*</span></label>
-                        <select id="sex" name="sex" required>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="sex" class="<?= $enrollLabelClasses ?>">Sex <?= $enrollReqStar ?></label>
+                        <select id="sex" name="sex" class="<?= $enrollControlClasses ?>" required>
                             <option value="">Select...</option>
                             <?php foreach (['Male', 'Female', 'Prefer not to say'] as $sexOpt): ?>
                                 <option value="<?= $sexOpt ?>" <?= $old['sex'] === $sexOpt ? 'selected' : '' ?>><?= $sexOpt ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="civil_status">Civil Status <span class="req-star">*</span></label>
-                        <select id="civil_status" name="civil_status" required>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="civil_status" class="<?= $enrollLabelClasses ?>">Civil Status <?= $enrollReqStar ?></label>
+                        <select id="civil_status" name="civil_status" class="<?= $enrollControlClasses ?>" required>
                             <?php foreach (['Single', 'Married', 'Widowed', 'Separated'] as $csOpt): ?>
                                 <option value="<?= $csOpt ?>" <?= $old['civil_status'] === $csOpt ? 'selected' : '' ?>><?= $csOpt ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="nationality">Nationality <span class="req-star">*</span></label>
-                        <input type="text" id="nationality" name="nationality" required value="<?= htmlspecialchars($old['nationality'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="nationality" class="<?= $enrollLabelClasses ?>">Nationality <?= $enrollReqStar ?></label>
+                        <input type="text" id="nationality" name="nationality" class="<?= $enrollControlClasses ?>" required value="<?= htmlspecialchars($old['nationality'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group span-2">
-                        <label for="place_of_birth">Place of Birth <span class="req-star">*</span></label>
-                        <input type="text" id="place_of_birth" name="place_of_birth" required placeholder="Municipality / City, Province" value="<?= htmlspecialchars($old['place_of_birth'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?> col-span-2 max-[820px]:col-span-auto">
+                        <label for="place_of_birth" class="<?= $enrollLabelClasses ?>">Place of Birth <?= $enrollReqStar ?></label>
+                        <input type="text" id="place_of_birth" name="place_of_birth" class="<?= $enrollControlClasses ?>" required placeholder="Municipality / City, Province" value="<?= htmlspecialchars($old['place_of_birth'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
                 </div>
             </section>
 
             <!-- 3. Contact & Residential Address -->
-            <section class="enroll-card" data-spotlight data-reveal="fade-up">
-                <div class="enroll-card-header">
-                    <div class="enroll-step-badge">3</div>
+            <section class="<?= $enrollCardClasses ?>" data-spotlight data-reveal="fade-up">
+                <div class="<?= $enrollCardHeaderClasses ?>">
+                    <div class="<?= $enrollStepBadgeClasses ?>">3</div>
                     <div>
-                        <h2>Contact Information &amp; Complete Address</h2>
-                        <p>Your email address will be used to send approval receipts, payment instructions, or requirement notices.</p>
+                        <h2 class="<?= $enrollCardTitleClasses ?>">Contact Information &amp; Complete Address</h2>
+                        <p class="<?= $enrollCardDescClasses ?>">Your email address will be used to send approval receipts, payment instructions, or requirement notices.</p>
                     </div>
                 </div>
-                <div class="form-grid-3" style="margin-bottom: 1.2rem;">
-                    <div class="form-group">
-                        <label for="email">Active Email Address <span class="req-star">*</span></label>
-                        <input type="email" id="email" name="email" required placeholder="student@example.com" value="<?= htmlspecialchars($old['email'], ENT_QUOTES, 'UTF-8') ?>">
+                <div class="grid grid-cols-3 gap-[1.2rem] mb-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="email" class="<?= $enrollLabelClasses ?>">Active Email Address <?= $enrollReqStar ?></label>
+                        <input type="email" id="email" name="email" class="<?= $enrollControlClasses ?>" required placeholder="student@example.com" value="<?= htmlspecialchars($old['email'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="contact_number">Mobile / Contact Number <span class="req-star">*</span></label>
-                        <input type="tel" id="contact_number" name="contact_number" required placeholder="09XXXXXXXXX" value="<?= htmlspecialchars($old['contact_number'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="contact_number" class="<?= $enrollLabelClasses ?>">Mobile / Contact Number <?= $enrollReqStar ?></label>
+                        <input type="tel" id="contact_number" name="contact_number" class="<?= $enrollControlClasses ?>" required placeholder="09XXXXXXXXX" value="<?= htmlspecialchars($old['contact_number'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="facebook_profile">Facebook / Messenger Name</label>
-                        <input type="text" id="facebook_profile" name="facebook_profile" placeholder="Optional for quick contact" value="<?= htmlspecialchars($old['facebook_profile'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="facebook_profile" class="<?= $enrollLabelClasses ?>">Facebook / Messenger Name</label>
+                        <input type="text" id="facebook_profile" name="facebook_profile" class="<?= $enrollControlClasses ?>" placeholder="Optional for quick contact" value="<?= htmlspecialchars($old['facebook_profile'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
                 </div>
 
-                <div class="form-grid-3" style="margin-bottom: 1.2rem;">
-                    <div class="form-group">
-                        <label for="province">Province <span class="req-star">*</span></label>
-                        <select id="province" name="province" required>
+                <div class="grid grid-cols-3 gap-[1.2rem] mb-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="province" class="<?= $enrollLabelClasses ?>">Province <?= $enrollReqStar ?></label>
+                        <select id="province" name="province" class="<?= $enrollControlClasses ?>" required>
                             <option value="">-- Select Province --</option>
                             <?php foreach ($phProvinces as $prov): ?>
                                 <?php $pName = (string) ($prov['name'] ?? ''); $pCode = (string) ($prov['code'] ?? ''); ?>
@@ -547,144 +464,144 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="city_municipality">City / Municipality <span class="req-star">*</span></label>
-                        <select id="city_municipality" name="city_municipality" required disabled>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="city_municipality" class="<?= $enrollLabelClasses ?>">City / Municipality <?= $enrollReqStar ?></label>
+                        <select id="city_municipality" name="city_municipality" class="<?= $enrollControlClasses ?>" required disabled>
                             <option value="">-- Select Province First --</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="barangay">Barangay <span class="req-star">*</span></label>
-                        <select id="barangay" name="barangay" required disabled>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="barangay" class="<?= $enrollLabelClasses ?>">Barangay <?= $enrollReqStar ?></label>
+                        <select id="barangay" name="barangay" class="<?= $enrollControlClasses ?>" required disabled>
                             <option value="">-- Select City / Municipality First --</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label for="street_address">House No. / Street / Purok / Sitio <span class="req-star">*</span></label>
-                        <input type="text" id="street_address" name="street_address" required placeholder="Zone 1, Sitio Caburas" value="<?= htmlspecialchars($old['street_address'], ENT_QUOTES, 'UTF-8') ?>">
+                <div class="grid grid-cols-2 gap-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="street_address" class="<?= $enrollLabelClasses ?>">House No. / Street / Purok / Sitio <?= $enrollReqStar ?></label>
+                        <input type="text" id="street_address" name="street_address" class="<?= $enrollControlClasses ?>" required placeholder="Zone 1, Sitio Caburas" value="<?= htmlspecialchars($old['street_address'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="zip_code">ZIP / Postal Code <span class="field-hint">(Automatic)</span></label>
-                        <input type="text" id="zip_code" name="zip_code" class="zip-auto-input" readonly placeholder="Auto-filled from selected address" value="<?= htmlspecialchars($old['zip_code'], ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="field-hint zip-auto-hint" id="zipAutoHint">Automatically filled once City / Municipality &amp; Barangay are selected.</span>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="zip_code" class="<?= $enrollLabelClasses ?>">ZIP / Postal Code <span class="<?= $enrollHintClasses ?>">(Automatic)</span></label>
+                        <input type="text" id="zip_code" name="zip_code" class="<?= $enrollControlClasses ?> read-only:!bg-slate-100 dark:read-only:!bg-slate-800 read-only:font-bold read-only:!text-indigo-600 dark:read-only:!text-indigo-300 read-only:cursor-default" readonly placeholder="Auto-filled from selected address" value="<?= htmlspecialchars($old['zip_code'], ENT_QUOTES, 'UTF-8') ?>">
+                        <span class="<?= $enrollHintClasses ?> [&.zip-matched]:text-indigo-600 dark:[&.zip-matched]:text-indigo-300 [&.zip-matched]:font-semibold" id="zipAutoHint">Automatically filled once City / Municipality &amp; Barangay are selected.</span>
                     </div>
                 </div>
             </section>
 
             <!-- 4. Parent / Guardian / Emergency Contact -->
-            <section class="enroll-card" data-spotlight data-reveal="fade-up">
-                <div class="enroll-card-header">
-                    <div class="enroll-step-badge">4</div>
+            <section class="<?= $enrollCardClasses ?>" data-spotlight data-reveal="fade-up">
+                <div class="<?= $enrollCardHeaderClasses ?>">
+                    <div class="<?= $enrollStepBadgeClasses ?>">4</div>
                     <div>
-                        <h2>Parent / Guardian / Emergency Contact</h2>
-                        <p>Person to contact in case of emergency or official academic coordination.</p>
+                        <h2 class="<?= $enrollCardTitleClasses ?>">Parent / Guardian / Emergency Contact</h2>
+                        <p class="<?= $enrollCardDescClasses ?>">Person to contact in case of emergency or official academic coordination.</p>
                     </div>
                 </div>
-                <div class="form-grid-3">
-                    <div class="form-group">
-                        <label for="guardian_name">Full Name <span class="req-star">*</span></label>
-                        <input type="text" id="guardian_name" name="guardian_name" required placeholder="Maria S. Dela Cruz" value="<?= htmlspecialchars($old['guardian_name'], ENT_QUOTES, 'UTF-8') ?>">
+                <div class="grid grid-cols-3 gap-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="guardian_name" class="<?= $enrollLabelClasses ?>">Full Name <?= $enrollReqStar ?></label>
+                        <input type="text" id="guardian_name" name="guardian_name" class="<?= $enrollControlClasses ?>" required placeholder="Maria S. Dela Cruz" value="<?= htmlspecialchars($old['guardian_name'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="guardian_relationship">Relationship <span class="req-star">*</span></label>
-                        <select id="guardian_relationship" name="guardian_relationship" required>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="guardian_relationship" class="<?= $enrollLabelClasses ?>">Relationship <?= $enrollReqStar ?></label>
+                        <select id="guardian_relationship" name="guardian_relationship" class="<?= $enrollControlClasses ?>" required>
                             <?php foreach (['Parent', 'Spouse', 'Sibling', 'Legal Guardian', 'Relative'] as $rel): ?>
                                 <option value="<?= $rel ?>" <?= $old['guardian_relationship'] === $rel ? 'selected' : '' ?>><?= $rel ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="guardian_contact">Contact Number <span class="req-star">*</span></label>
-                        <input type="tel" id="guardian_contact" name="guardian_contact" required placeholder="09XXXXXXXXX" value="<?= htmlspecialchars($old['guardian_contact'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="guardian_contact" class="<?= $enrollLabelClasses ?>">Contact Number <?= $enrollReqStar ?></label>
+                        <input type="tel" id="guardian_contact" name="guardian_contact" class="<?= $enrollControlClasses ?>" required placeholder="09XXXXXXXXX" value="<?= htmlspecialchars($old['guardian_contact'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
                 </div>
             </section>
 
             <!-- 5. Educational Background -->
-            <section class="enroll-card" data-spotlight data-reveal="fade-up">
-                <div class="enroll-card-header">
-                    <div class="enroll-step-badge">5</div>
+            <section class="<?= $enrollCardClasses ?>" data-spotlight data-reveal="fade-up">
+                <div class="<?= $enrollCardHeaderClasses ?>">
+                    <div class="<?= $enrollStepBadgeClasses ?>">5</div>
                     <div>
-                        <h2>Educational Background</h2>
-                        <p>Previous academic record used to evaluate admission eligibility.</p>
+                        <h2 class="<?= $enrollCardTitleClasses ?>">Educational Background</h2>
+                        <p class="<?= $enrollCardDescClasses ?>">Previous academic record used to evaluate admission eligibility.</p>
                     </div>
                 </div>
-                <div class="form-grid-2" style="margin-bottom: 1.2rem;">
-                    <div class="form-group">
-                        <label for="last_school_attended">Last School Attended <span class="req-star">*</span></label>
-                        <input type="text" id="last_school_attended" name="last_school_attended" required placeholder="Name of Senior High / College / Training Center" value="<?= htmlspecialchars($old['last_school_attended'], ENT_QUOTES, 'UTF-8') ?>">
+                <div class="grid grid-cols-2 gap-[1.2rem] mb-[1.2rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="last_school_attended" class="<?= $enrollLabelClasses ?>">Last School Attended <?= $enrollReqStar ?></label>
+                        <input type="text" id="last_school_attended" name="last_school_attended" class="<?= $enrollControlClasses ?>" required placeholder="Name of Senior High / College / Training Center" value="<?= htmlspecialchars($old['last_school_attended'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="school_address">School Address</label>
-                        <input type="text" id="school_address" name="school_address" placeholder="Municipality / City, Province" value="<?= htmlspecialchars($old['school_address'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="school_address" class="<?= $enrollLabelClasses ?>">School Address</label>
+                        <input type="text" id="school_address" name="school_address" class="<?= $enrollControlClasses ?>" placeholder="Municipality / City, Province" value="<?= htmlspecialchars($old['school_address'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
                 </div>
-                <div class="form-grid-4">
-                    <div class="form-group">
-                        <label for="highest_attainment">Highest Attainment <span class="req-star">*</span></label>
-                        <select id="highest_attainment" name="highest_attainment" required>
+                <div class="grid grid-cols-[1.3fr_1.1fr_1.3fr_0.7fr] gap-[1.1rem] max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="highest_attainment" class="<?= $enrollLabelClasses ?>">Highest Attainment <?= $enrollReqStar ?></label>
+                        <select id="highest_attainment" name="highest_attainment" class="<?= $enrollControlClasses ?>" required>
                             <option value="">Select...</option>
                             <?php foreach (['Senior High School Graduate', 'High School Graduate (Old Curriculum)', 'College Level / Undergraduate', 'College Graduate', 'TESDA / Vocational Graduate', 'ALS Passer'] as $att): ?>
                                 <option value="<?= $att ?>" <?= $old['highest_attainment'] === $att ? 'selected' : '' ?>><?= $att ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="year_graduated">Year Graduated / Attended <span class="req-star">*</span></label>
-                        <input type="text" id="year_graduated" name="year_graduated" required placeholder="e.g., 2025" value="<?= htmlspecialchars($old['year_graduated'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="year_graduated" class="<?= $enrollLabelClasses ?>">Year Graduated / Attended <?= $enrollReqStar ?></label>
+                        <input type="text" id="year_graduated" name="year_graduated" class="<?= $enrollControlClasses ?>" required placeholder="e.g., 2025" value="<?= htmlspecialchars($old['year_graduated'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="general_average">General Average (%)</label>
-                        <input type="text" id="general_average" name="general_average" placeholder="e.g., 87.5%" value="<?= htmlspecialchars($old['general_average'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="general_average" class="<?= $enrollLabelClasses ?>">General Average (%)</label>
+                        <input type="text" id="general_average" name="general_average" class="<?= $enrollControlClasses ?>" placeholder="e.g., 87.5%" value="<?= htmlspecialchars($old['general_average'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
-                    <div class="form-group">
-                        <label for="lrn">LRN (if applicable)</label>
-                        <input type="text" id="lrn" name="lrn" placeholder="12-digit LRN" value="<?= htmlspecialchars($old['lrn'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="lrn" class="<?= $enrollLabelClasses ?>">LRN (if applicable)</label>
+                        <input type="text" id="lrn" name="lrn" class="<?= $enrollControlClasses ?>" placeholder="12-digit LRN" value="<?= htmlspecialchars($old['lrn'], ENT_QUOTES, 'UTF-8') ?>">
                     </div>
                 </div>
             </section>
 
             <!-- 6. Entry Requirements & Confirmation -->
-            <section class="enroll-card" data-spotlight data-reveal="fade-up">
-                <div class="enroll-card-header">
-                    <div class="enroll-step-badge">6</div>
+            <section class="<?= $enrollCardClasses ?>" data-spotlight data-reveal="fade-up">
+                <div class="<?= $enrollCardHeaderClasses ?>">
+                    <div class="<?= $enrollStepBadgeClasses ?>">6</div>
                     <div>
-                        <h2>Admission Requirements &amp; Confirmation</h2>
-                        <p>Check the requirements you currently have ready. Missing requirements may defer your application until provided.</p>
+                        <h2 class="<?= $enrollCardTitleClasses ?>">Admission Requirements &amp; Confirmation</h2>
+                        <p class="<?= $enrollCardDescClasses ?>">Check the requirements you currently have ready. Missing requirements may defer your application until provided.</p>
                     </div>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 1.25rem;">
-                    <label>Entry Requirements Checklist (<span id="reqTypeLabel">Freshman</span>)</label>
-                    <div class="req-checklist" id="reqChecklistContainer"></div>
+                <div class="<?= $enrollFormGroupClasses ?> mb-5">
+                    <label class="<?= $enrollLabelClasses ?>">Entry Requirements Checklist (<span id="reqTypeLabel">Freshman</span>)</label>
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 mt-2 [&>.req-item]:flex [&>.req-item]:items-start [&>.req-item]:gap-[0.65rem] [&>.req-item]:py-3 [&>.req-item]:px-[0.9rem] [&>.req-item]:rounded-xl [&>.req-item]:bg-slate-100 dark:[&>.req-item]:bg-slate-800 [&>.req-item]:border [&>.req-item]:border-slate-200/90 dark:[&>.req-item]:border-white/9 [&>.req-item]:cursor-pointer [&>.req-item]:text-[0.86rem] [&>.req-item]:leading-[1.45] [&>.req-item]:text-slate-900 dark:[&>.req-item]:text-slate-50 [&>.req-item]:transition-[border-color,background-color] [&>.req-item]:duration-200 [&>.req-item]:ease-in-out [&>.req-item:hover]:border-indigo-600 dark:[&>.req-item:hover]:border-indigo-500 [&>.req-item_input[type='checkbox']]:w-[17px] [&>.req-item_input[type='checkbox']]:h-[17px] [&>.req-item_input[type='checkbox']]:mt-0.5 [&>.req-item_input[type='checkbox']]:accent-indigo-600 dark:[&>.req-item_input[type='checkbox']]:accent-indigo-500 [&>.req-item_input[type='checkbox']]:shrink-0" id="reqChecklistContainer"></div>
                 </div>
 
-                <div class="form-grid-2" style="margin-bottom: 1.25rem;">
-                    <div class="form-group">
-                        <label for="supporting_document">Upload Supporting Document (Optional)</label>
-                        <input type="file" id="supporting_document" name="supporting_document" accept=".jpg,.jpeg,.png,.webp,.pdf">
-                        <span class="field-hint">Report Card (Form 138), TOR, PSA Birth Certificate, or combined PDF/Image (max 5 MB).</span>
+                <div class="grid grid-cols-2 gap-[1.2rem] mb-5 max-[820px]:grid-cols-1">
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="supporting_document" class="<?= $enrollLabelClasses ?>">Upload Supporting Document (Optional)</label>
+                        <input type="file" id="supporting_document" name="supporting_document" class="<?= $enrollControlClasses ?>" accept=".jpg,.jpeg,.png,.webp,.pdf">
+                        <span class="<?= $enrollHintClasses ?>">Report Card (Form 138), TOR, PSA Birth Certificate, or combined PDF/Image (max 5 MB).</span>
                     </div>
-                    <div class="form-group">
-                        <label for="student_notes">Additional Notes / Questions for Registrar</label>
-                        <textarea id="student_notes" name="student_notes" placeholder="Mention any scholarship, pending document date, or special request..."><?= htmlspecialchars($old['student_notes'], ENT_QUOTES, 'UTF-8') ?></textarea>
+                    <div class="<?= $enrollFormGroupClasses ?>">
+                        <label for="student_notes" class="<?= $enrollLabelClasses ?>">Additional Notes / Questions for Registrar</label>
+                        <textarea id="student_notes" name="student_notes" class="<?= $enrollControlClasses ?> min-h-24 resize-y" placeholder="Mention any scholarship, pending document date, or special request..."><?= htmlspecialchars($old['student_notes'], ENT_QUOTES, 'UTF-8') ?></textarea>
                     </div>
                 </div>
 
-                <div class="fee-notice-box">
-                    <strong>Tuition &amp; Registrar Payment Policy Reminder</strong>
-                    <p>Standard rate is <strong>&#8369;150 / unit</strong> plus <strong>&#8369;1,200 miscellaneous fee</strong> (Prelim 20%, Midterm 20%, Final 20%, Post Assessment 40%). Once your application is approved, an official assessment receipt will be issued for <strong>over-the-counter payment at the Office of the Registrar</strong> (<?= htmlspecialchars($registrarContact['org_address'], ENT_QUOTES, 'UTF-8') ?>).</p>
+                <div class="bg-indigo-600/8 dark:bg-indigo-500/16 border border-indigo-600/20 dark:border-indigo-500/32 rounded-[14px] py-[1.15rem] px-[1.35rem] mb-5 flex flex-col gap-[0.45rem]">
+                    <strong class="text-indigo-600 dark:text-indigo-300 text-[0.95rem]">Tuition &amp; Registrar Payment Policy Reminder</strong>
+                    <p class="m-0 text-[0.875rem] text-slate-500 dark:text-slate-400 leading-[1.55]">Standard rate is <strong>&#8369;150 / unit</strong> plus <strong>&#8369;1,200 miscellaneous fee</strong> (Prelim 20%, Midterm 20%, Final 20%, Post Assessment 40%). Once your application is approved, an official assessment receipt will be issued for <strong>over-the-counter payment at the Office of the Registrar</strong> (<?= htmlspecialchars($registrarContact['org_address'], ENT_QUOTES, 'UTF-8') ?>).</p>
                 </div>
 
-                <label class="agree-row">
-                    <input type="checkbox" name="agree_terms" value="1" required>
-                    <span>I certify that all information provided in this enrollment application is true and accurate, and I agree to abide by the <a href="academic-rules.php" target="_blank" style="color:var(--accent-primary);font-weight:600;">Academic</a> and <a href="administrative-rules.php" target="_blank" style="color:var(--accent-primary);font-weight:600;">Administrative Rules</a> of EDTEC Academy Inc.</span>
+                <label class="flex items-start gap-[0.7rem] text-[0.9rem] leading-normal text-slate-900 dark:text-slate-50 cursor-pointer mb-6">
+                    <input type="checkbox" class="w-[18px] h-[18px] mt-[3px] accent-indigo-600 dark:accent-indigo-500 shrink-0" name="agree_terms" value="1" required>
+                    <span>I certify that all information provided in this enrollment application is true and accurate, and I agree to abide by the <a href="academic-rules.php" target="_blank" class="text-indigo-600 dark:text-indigo-500 font-semibold">Academic</a> and <a href="administrative-rules.php" target="_blank" class="text-indigo-600 dark:text-indigo-500 font-semibold">Administrative Rules</a> of EDTEC Academy Inc.</span>
                 </label>
 
-                <button type="submit" class="submit-enroll-btn">
+                <button type="submit" class="w-full h-[52px] border-0 rounded-[14px] cursor-pointer bg-linear-135 from-indigo-600 dark:from-indigo-500 to-indigo-500 text-white font-inherit text-base font-bold inline-flex items-center justify-center gap-[0.55rem] shadow-[0_10px_24px_-6px_rgba(79,70,229,0.45)] transition-[transform,box-shadow] duration-250 ease-in-out hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-6px_rgba(79,70,229,0.55)]">
                     <span class="material-symbols-outlined">how_to_reg</span>
                     Submit Enrollment Application
                 </button>

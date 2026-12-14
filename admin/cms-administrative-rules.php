@@ -1,47 +1,3 @@
-<style>
-    /* CMS ADMINISTRATIVE RULES DASHBOARD STYLES */
-    :root { --primary-color: #2563eb; --primary-hover: #1d4ed8; --primary-light: #eff6ff; --text-dark: #0f172a; --text-medium: #475569; --text-muted: #64748b; --border-color: #e2e8f0; --bg-card: #ffffff; --bg-subtle: #f8fafc; --radius-sm: 6px; --radius-md: 10px; --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
-
-    /* Dynamic Section Router */
-    .dashboard-section { display: none; opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease; margin-bottom: 0; }
-    .dashboard-section.active { display: block; opacity: 1; transform: translateY(0); }
-
-    /* Section Header & Card */
-    .section-header { margin-bottom: 1.5rem; }
-    .section-header h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin: 0; }
-    .cms-table-card { font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
-    .cms-card-heading { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); background-color: var(--bg-subtle); font-size: 1.125rem; font-weight: 600; color: var(--text-dark); margin: 0; }
-
-    /* Form Layouts & Controls */
-    .policy-cms-form { padding: 1.5rem; display: flex; flex-direction: column; gap: 2rem; }
-    .policy-cms-form h1 { font-size: 1.125rem; font-weight: 600; color: var(--primary-color); margin: 0 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); }
-    .form-grid { display: flex; flex-direction: column; gap: 1.25rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
-    .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--text-dark); }
-    .form-group input[type="text"], .form-group textarea { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: #ffffff; box-sizing: border-box; transition: var(--transition); }
-    .form-group input[type="text"]:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
-    .form-group textarea { min-height: 120px; resize: vertical; }
-
-    /* Buttons */
-    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.625rem 1.5rem; border: none; background-color: var(--primary-color); color: #ffffff; font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-sm); }
-    .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
-
-    /* Dynamic Optional Field Controls */
-    .policy-field-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-    .policy-optional-badge { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); margin-left: 0.25rem; }
-    .policy-remove-field-btn { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.55rem; border: 1px solid var(--border-color); background-color: #ffffff; color: var(--text-muted); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.75rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
-    .policy-remove-field-btn:hover { border-color: #ef4444; color: #dc2626; background-color: #fef2f2; }
-    .policy-fields-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.25rem; }
-    .policy-add-field-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.95rem; border: 1px dashed var(--primary-color); background-color: var(--primary-light); color: var(--primary-color); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.85rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
-    .policy-add-field-btn:hover { background-color: var(--primary-color); color: #ffffff; border-style: solid; }
-    .policy-optional-hint { font-size: 0.8rem; color: var(--text-muted); }
-
-    /* Mobile Breakpoints */
-    @media (max-width: 768px) {
-        .policy-cms-form { gap: 1.5rem; padding: 1rem; }
-    }
-</style>
-
 <?php
 $fallbackPolicyList = function(array $data): array {
     $items = [(string)($data['policy_desc1'] ?? '')];
@@ -62,26 +18,26 @@ if (empty($policyFieldItems)) {
 }
 ?>
 
-<section id="manage-administrative" class="dashboard-section">
+<section id="manage-administrative" class="dashboard-section hidden opacity-0 translate-y-2.5 transition-[opacity,transform] duration-300 ease-in-out [&.active]:block [&.active]:opacity-100 [&.active]:translate-none [&.active]:animate-dash-reveal">
 
-    <div class="section-header">
-        <h2>Manage Policy and Guidelines Content</h2>
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">Manage Policy and Guidelines Content</h2>
     </div>
     
-    <div class="cms-table-card">
-        <div class="cms-card-heading">Static Structural Component Controls</div>
-        <form action="dashboard.php" method="POST" enctype="multipart/form-data" class="policy-cms-form">
+    <div class="font-sans bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-[10px] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] overflow-hidden">
+        <div class="py-5 px-6 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-lg font-semibold text-slate-900 dark:text-slate-50 m-0">Static Structural Component Controls</div>
+        <form action="dashboard.php" method="POST" enctype="multipart/form-data" class="policy-cms-form p-6 flex flex-col gap-8 max-[768px]:gap-6 max-[768px]:p-4 [&_.form-group]:flex [&_.form-group]:flex-col [&_.form-group]:gap-2 [&_.form-group_label]:text-sm [&_.form-group_label]:font-semibold [&_.form-group_label]:text-slate-900 dark:[&_.form-group_label]:text-slate-50 [&_.form-group_textarea]:w-full [&_.form-group_textarea]:py-[0.625rem] [&_.form-group_textarea]:px-[0.875rem] [&_.form-group_textarea]:border [&_.form-group_textarea]:border-slate-200 dark:[&_.form-group_textarea]:border-white/14 [&_.form-group_textarea]:rounded-md [&_.form-group_textarea]:font-sans [&_.form-group_textarea]:text-sm [&_.form-group_textarea]:text-slate-900 dark:[&_.form-group_textarea]:text-slate-50 [&_.form-group_textarea]:bg-white dark:[&_.form-group_textarea]:bg-slate-950 [&_.form-group_textarea]:box-border [&_.form-group_textarea]:min-h-[120px] [&_.form-group_textarea]:resize-y [&_.form-group_textarea]:transition-all [&_.form-group_textarea]:duration-200 [&_.form-group_textarea:focus]:outline-none [&_.form-group_textarea:focus]:border-blue-600 dark:[&_.form-group_textarea:focus]:border-indigo-500 [&_.form-group_textarea:focus]:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] [&_.policy-field-header]:flex [&_.policy-field-header]:items-center [&_.policy-field-header]:justify-between [&_.policy-field-header]:gap-2 [&_.policy-field-header]:flex-wrap [&_.policy-optional-badge]:text-xs [&_.policy-optional-badge]:font-medium [&_.policy-optional-badge]:text-slate-500 dark:[&_.policy-optional-badge]:text-slate-400 [&_.policy-optional-badge]:ml-1 [&_.policy-remove-field-btn]:inline-flex [&_.policy-remove-field-btn]:items-center [&_.policy-remove-field-btn]:gap-1 [&_.policy-remove-field-btn]:py-1 [&_.policy-remove-field-btn]:px-[0.55rem] [&_.policy-remove-field-btn]:border [&_.policy-remove-field-btn]:border-slate-200 dark:[&_.policy-remove-field-btn]:border-white/12 [&_.policy-remove-field-btn]:bg-white dark:[&_.policy-remove-field-btn]:bg-slate-800 [&_.policy-remove-field-btn]:text-slate-500 dark:[&_.policy-remove-field-btn]:text-slate-300 [&_.policy-remove-field-btn]:font-sans [&_.policy-remove-field-btn]:text-xs [&_.policy-remove-field-btn]:font-semibold [&_.policy-remove-field-btn]:rounded-md [&_.policy-remove-field-btn]:cursor-pointer [&_.policy-remove-field-btn]:transition-all [&_.policy-remove-field-btn]:duration-200 hover:[&_.policy-remove-field-btn]:border-red-500 hover:[&_.policy-remove-field-btn]:text-red-600 hover:[&_.policy-remove-field-btn]:bg-red-50 dark:hover:[&_.policy-remove-field-btn]:bg-red-500/16 dark:hover:[&_.policy-remove-field-btn]:text-red-300 dark:hover:[&_.policy-remove-field-btn]:border-red-500/35">
             <input type="hidden" name="action" value="update_policy_cms">
             
-            <div class="form-grid">
-                <h1>Administrative Rules</h1>
+            <div class="flex flex-col gap-5">
+                <h1 class="text-lg font-semibold text-blue-600 dark:text-indigo-300 mt-0 mb-4 pb-2 border-b border-slate-200 dark:border-white/10">Administrative Rules</h1>
                 
                 <div class="form-group">
                     <label for="policy_title">Policy Title</label>
-                    <input type="text" id="policy_title" name="policy_title" value="<?= htmlspecialchars($policyData['policy_title'] ?? '') ?>" required>
+                    <input type="text" id="policy_title" name="policy_title" class="w-full py-[0.625rem] px-[0.875rem] border border-slate-200 dark:border-white/14 rounded-md font-sans text-sm text-slate-900 dark:text-slate-50 bg-white dark:bg-slate-950 box-border transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] focus:outline-none focus:border-blue-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)]" value="<?= htmlspecialchars($policyData['policy_title'] ?? '') ?>" required>
                 </div>
                 
-                <div class="form-grid" id="policyDescriptionsContainer" data-field-name="policy_desc[]" data-label-prefix="Policy Description" data-id-prefix="policy_desc" data-placeholder="Enter optional policy description...">
+                <div class="flex flex-col gap-5" id="policyDescriptionsContainer" data-field-name="policy_desc[]" data-label-prefix="Policy Description" data-id-prefix="policy_desc" data-placeholder="Enter optional policy description...">
                     <?php foreach (array_values($policyFieldItems) as $index => $value): ?>
                         <?php
                             $num = $index + 1;
@@ -108,18 +64,18 @@ if (empty($policyFieldItems)) {
                     <?php endforeach; ?>
                 </div>
 
-                <div class="policy-fields-actions">
-                    <button type="button" class="policy-add-field-btn" id="addPolicyDescriptionBtn" data-container="policyDescriptionsContainer">
+                <div class="flex items-center gap-3 flex-wrap mt-1">
+                    <button type="button" class="inline-flex items-center gap-[0.4rem] py-2 px-[0.95rem] border border-dashed border-blue-600 dark:border-indigo-500 bg-blue-50 dark:bg-indigo-500/16 text-blue-600 dark:text-indigo-300 font-sans text-[0.85rem] font-semibold rounded-md cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-blue-600 dark:hover:bg-indigo-500 hover:text-white hover:border-solid" id="addPolicyDescriptionBtn" data-container="policyDescriptionsContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
                         Add Field
                     </button>
-                    <span class="policy-optional-hint">Optional — add extra policy descriptions if needed</span>
+                    <span class="text-[0.8rem] text-slate-500 dark:text-slate-400">Optional — add extra policy descriptions if needed</span>
                 </div>
             </div>
 
             <!-- Styled matching the submit button container in the previous pages -->
-            <div style="text-align: right; margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-                <button type="submit" class="btn-primary">Update Policy Fields</button>
+            <div class="text-right mt-2.5 border-t border-slate-200 dark:border-white/10 pt-6">
+                <button type="submit" class="inline-flex items-center justify-center py-[0.625rem] px-6 border-0 bg-blue-600 dark:bg-indigo-500 text-white font-sans text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:bg-blue-700 dark:hover:bg-indigo-400 hover:-translate-y-px">Update Policy Fields</button>
             </div>
         </form>
     </div>

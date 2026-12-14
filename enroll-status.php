@@ -147,159 +147,38 @@ try {
             document.documentElement.classList.add('edtec-js', 'edtec-entering');
         })();
     </script>
-    <link rel="stylesheet" href="./css/effects.css">
+    <link rel="stylesheet" href="./public/assets/css/tailwind-site.css">
     <script src="./js/effects.js" defer></script>
-    <style>
-        :root {
-            --page-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(226, 232, 240, 0.9);
-            --text-main: #0f172a; --text-subtle: #64748b; --accent-primary: #4f46e5;
-            --accent-amber: #f59e0b; --badge-bg: rgba(79, 70, 229, 0.08);
-            --badge-border: rgba(79, 70, 229, 0.22); --badge-text: #4f46e5;
-            --input-bg: #ffffff; --input-border: #cbd5e1; --subtle-surface: #f1f5f9;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05); --shadow-md: 0 12px 30px -6px rgba(15, 23, 42, 0.09);
-        }
-        [data-theme="dark"], body.dark {
-            --page-bg: #020617; --card-bg: #0f172a; --card-border: rgba(255, 255, 255, 0.09);
-            --text-main: #f8fafc; --text-subtle: #94a3b8; --accent-primary: #6366f1;
-            --accent-amber: #fbbf24; --badge-bg: rgba(99, 102, 241, 0.16);
-            --badge-border: rgba(99, 102, 241, 0.34); --badge-text: #a5b4fc;
-            --input-bg: #020617; --input-border: rgba(255, 255, 255, 0.14); --subtle-surface: #1e293b;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.35); --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.55);
-        }
-
-        body { background-color: var(--page-bg); color: var(--text-main); font-family: 'Inter', 'Poppins', -apple-system, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-
-        .hero-banner { width: 100%; padding: 3.25rem 1.5rem 2.25rem; background: linear-gradient(180deg, var(--card-bg) 0%, var(--page-bg) 100%); border-bottom: 1px solid var(--card-border); text-align: center; }
-        .hero-banner-content { max-width: 900px; margin: 0 auto; }
-        .hero-banner span.section-tag { color: var(--accent-amber); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
-        .hero-banner h1 { font-size: clamp(1.85rem, 4vw, 2.85rem); font-weight: 800; letter-spacing: -0.025em; margin: 0 0 0.75rem 0; }
-        .hero-banner p { font-size: 1.02rem; color: var(--text-subtle); margin: 0 auto; max-width: 680px; line-height: 1.6; }
-
-        main.status-wrapper { flex: 1; max-width: 980px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem 4.5rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 2rem; }
-
-        .status-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 2rem; box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
-        .lookup-form { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 1rem; align-items: end; }
-        .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
-        .form-group label { font-size: 0.84rem; font-weight: 600; color: var(--text-main); }
-        .form-group input, .form-group textarea { width: 100%; padding: 0.72rem 0.95rem; border: 1px solid var(--input-border); border-radius: 11px; background: var(--input-bg); color: var(--text-main); font-family: inherit; font-size: 0.92rem; box-sizing: border-box; }
-        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22); }
-
-        .btn-action { height: 46px; padding: 0 1.4rem; border: none; border-radius: 11px; background: linear-gradient(135deg, var(--accent-primary), #6366f1); color: #ffffff; font-family: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .btn-action:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.5); }
-        .btn-outline { height: 44px; padding: 0 1.25rem; border: 1px solid var(--card-border); border-radius: 11px; background: var(--subtle-surface); color: var(--text-main); font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-decoration: none; }
-
-        .banner-notice { padding: 1rem 1.25rem; border-radius: 14px; font-weight: 600; font-size: 0.92rem; display: flex; align-items: flex-start; gap: 0.75rem; line-height: 1.5; }
-        .banner-success { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #059669; }
-        html[data-theme="dark"] .banner-success { color: #6ee7b7; }
-        .banner-error { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #dc2626; }
-        html[data-theme="dark"] .banner-error { color: #fca5a5; }
-        .banner-warning { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #b45309; }
-        html[data-theme="dark"] .banner-warning { color: #fcd34d; }
-
-        /* Status Pills & Progress */
-        .status-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--card-border); margin-bottom: 1.5rem; }
-        .status-badge { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 1rem; border-radius: 9999px; font-size: 0.84rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
-        .status-pending { background: rgba(79, 70, 229, 0.12); color: var(--badge-text); border: 1px solid var(--badge-border); }
-        .status-approved { background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); }
-        html[data-theme="dark"] .status-approved { color: #6ee7b7; }
-        .status-deferred { background: rgba(234, 88, 12, 0.14); color: #c2410c; border: 1px solid rgba(234, 88, 12, 0.35); }
-        html[data-theme="dark"] .status-deferred { color: #fdba74; }
-
-        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-        .detail-box { padding: 0.9rem 1rem; border-radius: 12px; background: var(--subtle-surface); border: 1px solid var(--card-border); }
-        .detail-box span { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); margin-bottom: 0.25rem; }
-        .detail-box strong { font-size: 0.95rem; color: var(--text-main); word-break: break-word; }
-
-        /* Official Registrar Receipt */
-        .receipt-card { background: var(--card-bg); border: 2px solid var(--accent-primary); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); }
-        .receipt-top { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: #ffffff; padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
-        .receipt-brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
-        .receipt-logo { width: 72px; height: 72px; padding: 4px; border-radius: 12px; box-sizing: border-box; background: #ffffff; object-fit: contain; flex: 0 0 auto; }
-        .receipt-brand-copy { min-width: 0; }
-        .receipt-top h2 { margin: 0; font-size: 1.35rem; font-weight: 800; }
-        .receipt-top p { margin: 0.25rem 0 0; font-size: 0.85rem; color: #cbd5e1; max-width: 520px; }
-        .receipt-num-box { text-align: right; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); padding: 0.75rem 1rem; border-radius: 12px; }
-        .receipt-num-box small { display: block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fbbf24; font-weight: 700; }
-        .receipt-num-box strong { font-size: 1.1rem; letter-spacing: 0.04em; color: #ffffff; }
-
-        .receipt-body { padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
-        .receipt-table { width: 100%; border-collapse: collapse; border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; }
-        .receipt-table th, .receipt-table td { padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--card-border); text-align: left; font-size: 0.92rem; }
-        .receipt-table thead th { background: var(--subtle-surface); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); }
-        .receipt-table td:last-child, .receipt-table th:last-child { text-align: right; font-weight: 700; }
-        .receipt-table tr.total-line td { background: var(--badge-bg); color: var(--badge-text); font-weight: 800; font-size: 1.05rem; border-bottom: none; }
-
-        .otc-box { border: 1px dashed var(--accent-amber); background: rgba(245, 158, 11, 0.08); border-radius: 14px; padding: 1.25rem 1.5rem; }
-        .otc-box h3 { margin: 0 0 0.5rem 0; font-size: 1.05rem; color: var(--accent-amber); display: flex; align-items: center; gap: 0.45rem; }
-        .otc-box p { margin: 0.35rem 0; font-size: 0.92rem; color: var(--text-main); line-height: 1.55; }
-
-        /* Deferral Box */
-        .deferral-list { margin: 0.75rem 0; padding-left: 1.25rem; }
-        .deferral-list li { margin-bottom: 0.4rem; font-weight: 600; }
-        .req-checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.65rem; margin-top: 0.5rem; }
-        .req-item { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.7rem 0.85rem; border-radius: 10px; background: var(--subtle-surface); border: 1px solid var(--card-border); font-size: 0.85rem; cursor: pointer; }
-        .req-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent-primary); flex-shrink: 0; }
-
-        @media screen and (max-width: 768px) {
-            .lookup-form { grid-template-columns: 1fr; }
-            .receipt-num-box { text-align: left; width: 100%; }
-            .receipt-body, .status-card { padding: 1.35rem; }
-        }
-
-        @page {
-            size: A4 portrait;
-            margin: 8mm;
-        }
-
-        @media print {
-            header, footer, .hero-banner, .no-print, #edtecPageTransition, #edtecScrollProgress, #edtecBackToTop {
-                display: none !important;
-            }
-            html, body { width: 100% !important; height: auto !important; background: #ffffff !important; color: #0f172a !important; }
-            main.status-wrapper { display: block !important; width: 194mm !important; max-width: 194mm !important; margin: 0 !important; padding: 0 !important; }
-            .receipt-card { width: 194mm !important; box-sizing: border-box !important; border: 1px solid #0f172a !important; border-radius: 0 !important; box-shadow: none !important; background: #ffffff !important; color: #0f172a !important; break-inside: avoid !important; page-break-inside: avoid !important; }
-            .receipt-top { padding: 3.5mm 4mm !important; gap: 3mm !important; flex-wrap: nowrap !important; align-items: center !important; background: #ffffff !important; color: #0f172a !important; border-bottom: 1px solid #cbd5e1 !important; }
-            .receipt-brand { gap: 3mm !important; }
-            .receipt-logo { width: 16mm !important; height: 16mm !important; padding: 1mm !important; border-radius: 2mm !important; }
-            .receipt-top h2 { font-size: 12pt !important; }
-            .receipt-top p { margin-top: 1mm !important; font-size: 7.5pt !important; line-height: 1.25 !important; color: #334155 !important; }
-            .receipt-num-box { padding: 2mm 3mm !important; border: 1px solid #cbd5e1 !important; border-radius: 2mm !important; background: #f8fafc !important; }
-            .receipt-num-box small { font-size: 6.5pt !important; color: #475569 !important; }
-            .receipt-num-box strong, .receipt-num-box div { color: #0f172a !important; }
-            .receipt-num-box strong { font-size: 9pt !important; }
-            .receipt-body { padding: 4mm !important; gap: 3mm !important; }
-            .details-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2mm !important; }
-            .detail-box { padding: 2mm !important; border-radius: 2mm !important; }
-            .detail-box span { margin-bottom: 0.75mm !important; font-size: 6.2pt !important; letter-spacing: 0.03em !important; }
-            .detail-box strong { font-size: 7.4pt !important; line-height: 1.25 !important; }
-            .receipt-body h3 { margin: 0 0 2mm 0 !important; font-size: 8.5pt !important; }
-            .receipt-table th, .receipt-table td { padding: 1.8mm 2.5mm !important; font-size: 7.4pt !important; }
-            .receipt-table thead th { font-size: 6.4pt !important; }
-            .receipt-table tr.total-line td { font-size: 8pt !important; }
-            .otc-box { padding: 2.5mm 3mm !important; border-radius: 2mm !important; }
-            .otc-box h3 { margin-bottom: 1mm !important; font-size: 8pt !important; }
-            .otc-box p { margin: 0.75mm 0 !important; font-size: 7.2pt !important; line-height: 1.3 !important; }
-            .detail-box, .receipt-table thead th, .receipt-table tr.total-line td { background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-            .detail-box span, .detail-box strong, .receipt-table td, .otc-box p { color: #0f172a !important; }
-        }
-    </style>
 </head>
-<body>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans m-0 min-h-screen flex flex-col print:!w-full print:!h-auto print:!bg-white print:!text-slate-900">
 
     <?php include 'header.php'; ?>
 
-    <section class="hero-banner">
-        <div class="hero-banner-content">
-            <span class="section-tag">// APPLICATION TRACKER &amp; RECEIPT</span>
-            <h1>Enrollment Status &amp; Payment Receipt</h1>
-            <p>Check your application review status, view missing requirement notices, or print your official Registrar payment receipt.</p>
+    <section class="hero-banner w-full pt-[3.25rem] px-6 pb-9 bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200/90 dark:border-white/9 text-center print:hidden">
+        <div class="hero-banner-content max-w-[900px] mx-auto">
+            <span class="section-tag text-amber-500 dark:text-amber-400 text-[0.85rem] font-extrabold tracking-[0.12em] uppercase block mb-2">// APPLICATION TRACKER &amp; RECEIPT</span>
+            <h1 class="text-[clamp(1.85rem,4vw,2.85rem)] font-extrabold tracking-[-0.025em] mt-0 mb-3">Enrollment Status &amp; Payment Receipt</h1>
+            <p class="text-[1.02rem] text-slate-500 dark:text-slate-400 m-0 mx-auto max-w-[680px] leading-[1.6]">Check your application review status, view missing requirement notices, or print your official Registrar payment receipt.</p>
         </div>
     </section>
 
-    <main class="status-wrapper">
+    <?php
+        $statusCardClasses = "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-white/9 rounded-[20px] p-8 shadow-[0_12px_30px_-6px_rgba(15,23,42,0.09)] dark:shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] relative overflow-hidden max-[768px]:p-[1.35rem]";
+        $statusFieldLabel = "text-[0.84rem] font-semibold text-slate-900 dark:text-slate-50";
+        $statusFieldControl = "w-full py-[0.72rem] px-[0.95rem] border border-slate-300 dark:border-white/14 rounded-[11px] bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-inherit text-[0.92rem] box-border focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.22)]";
+        $btnActionClasses = "h-[46px] px-[1.4rem] border-0 rounded-[11px] bg-linear-135 from-indigo-600 dark:from-indigo-500 to-indigo-500 text-white font-inherit text-[0.92rem] font-bold cursor-pointer inline-flex items-center justify-center gap-[0.45rem] no-underline transition-[transform,box-shadow] duration-200 ease-in-out hover:-translate-y-px hover:shadow-[0_8px_20px_-6px_rgba(79,70,229,0.5)]";
+        $btnOutlineClasses = "h-11 px-5 border border-slate-200/90 dark:border-white/9 rounded-[11px] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-50 font-inherit text-[0.9rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-[0.45rem] no-underline";
+        $bannerBase = "py-4 px-5 rounded-[14px] font-semibold text-[0.92rem] flex items-start gap-3 leading-normal";
+        $bannerSuccess = "$bannerBase bg-emerald-500/12 border border-emerald-500/35 text-emerald-600 dark:text-emerald-300";
+        $bannerError = "$bannerBase bg-red-500/12 border border-red-500/35 text-red-600 dark:text-red-300";
+        $bannerWarning = "$bannerBase bg-amber-500/12 border border-amber-500/35 text-amber-700 dark:text-amber-300";
+        $detailBoxClasses = "p-[0.9rem_1rem] rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/90 dark:border-white/9 print:!p-[2mm] print:!rounded-[2mm] print:!bg-slate-50 print:!text-slate-900 print:!border-slate-300 [&_span]:block [&_span]:text-[0.74rem] [&_span]:font-bold [&_span]:uppercase [&_span]:tracking-[0.06em] [&_span]:text-slate-500 dark:[&_span]:text-slate-400 [&_span]:mb-1 print:[&_span]:!mb-[0.75mm] print:[&_span]:!text-[6.2pt] print:[&_span]:!tracking-[0.03em] print:[&_span]:!text-slate-900 [&_strong]:text-[0.95rem] [&_strong]:text-slate-900 dark:[&_strong]:text-slate-50 [&_strong]:break-words print:[&_strong]:!text-[7.4pt] print:[&_strong]:!leading-[1.25] print:[&_strong]:!text-slate-900";
+    ?>
+
+    <main class="flex-1 max-w-[980px] w-full mx-auto pt-10 px-6 pb-[4.5rem] box-border flex flex-col gap-8 print:!block print:!w-[194mm] print:!max-w-[194mm] print:!m-0 print:!p-0">
 
         <?php if ($justSubmitted): ?>
-            <div class="banner-notice banner-success no-print">
+            <div class="<?= $bannerSuccess ?> print:hidden">
                 <span class="material-symbols-outlined">check_circle</span>
                 <div>
                     <strong>Application Submitted Successfully!</strong> Save your Reference Number below to track Registrar approval and print your payment receipt once approved.
@@ -308,7 +187,7 @@ try {
         <?php endif; ?>
 
         <?php if ($justResubmitted): ?>
-            <div class="banner-notice banner-success no-print">
+            <div class="<?= $bannerSuccess ?> print:hidden">
                 <span class="material-symbols-outlined">task_alt</span>
                 <div>
                     <strong>Requirements Updated!</strong> Your updated documents/notes have been resubmitted and returned to the Registrar queue for review.
@@ -317,24 +196,24 @@ try {
         <?php endif; ?>
 
         <!-- Lookup Form -->
-        <section class="status-card no-print" data-spotlight>
-            <h2 style="margin:0 0 1rem 0;font-size:1.15rem;font-weight:800;">Look Up Your Application</h2>
-            <form action="enroll-status.php" method="GET" class="lookup-form">
-                <div class="form-group">
-                    <label for="lookup_ref">Enrollment Reference No.</label>
-                    <input type="text" id="lookup_ref" name="ref" required placeholder="e.g., ENR-2026-A1B2C3" value="<?= htmlspecialchars($refParam, ENT_QUOTES, 'UTF-8') ?>">
+        <section class="<?= $statusCardClasses ?> print:hidden" data-spotlight>
+            <h2 class="mt-0 mb-4 text-[1.15rem] font-extrabold">Look Up Your Application</h2>
+            <form action="enroll-status.php" method="GET" class="grid grid-cols-[1fr_1.2fr_auto] gap-4 items-end max-[768px]:grid-cols-1">
+                <div class="flex flex-col gap-[0.45rem]">
+                    <label for="lookup_ref" class="<?= $statusFieldLabel ?>">Enrollment Reference No.</label>
+                    <input type="text" id="lookup_ref" name="ref" class="<?= $statusFieldControl ?>" required placeholder="e.g., ENR-2026-A1B2C3" value="<?= htmlspecialchars($refParam, ENT_QUOTES, 'UTF-8') ?>">
                 </div>
-                <div class="form-group">
-                    <label for="lookup_email">Registered Email Address</label>
-                    <input type="email" id="lookup_email" name="email" <?= $isAdminLoggedIn ? '' : 'required' ?> placeholder="student@example.com" value="<?= htmlspecialchars($emailParam !== '' ? $emailParam : (string) ($enrollment['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <div class="flex flex-col gap-[0.45rem]">
+                    <label for="lookup_email" class="<?= $statusFieldLabel ?>">Registered Email Address</label>
+                    <input type="email" id="lookup_email" name="email" class="<?= $statusFieldControl ?>" <?= $isAdminLoggedIn ? '' : 'required' ?> placeholder="student@example.com" value="<?= htmlspecialchars($emailParam !== '' ? $emailParam : (string) ($enrollment['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 </div>
-                <button type="submit" class="btn-action">
-                    <span class="material-symbols-outlined" style="font-size:19px;">search</span>
+                <button type="submit" class="<?= $btnActionClasses ?>">
+                    <span class="material-symbols-outlined text-[19px]">search</span>
                     Check Status
                 </button>
             </form>
             <?php if ($lookupError !== ''): ?>
-                <div class="banner-notice banner-error" style="margin-top:1rem;">
+                <div class="<?= $bannerError ?> mt-4">
                     <span class="material-symbols-outlined">error</span>
                     <div><?= htmlspecialchars($lookupError, ENT_QUOTES, 'UTF-8') ?></div>
                 </div>
@@ -353,64 +232,64 @@ try {
 
             <?php if ($status === 'approved'): ?>
                 <!-- OFFICIAL PAYMENT ASSESSMENT RECEIPT -->
-                <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
-                    <div class="status-badge status-approved">
-                        <span class="material-symbols-outlined" style="font-size:18px;">verified</span>
+                <div class="flex justify-between items-center flex-wrap gap-3 print:hidden">
+                    <div class="inline-flex items-center gap-[0.45rem] py-[0.45rem] px-4 rounded-full text-[0.84rem] font-extrabold uppercase tracking-[0.06em] bg-emerald-500/14 text-emerald-600 dark:text-emerald-300 border border-emerald-500/35">
+                        <span class="material-symbols-outlined text-[18px]">verified</span>
                         Application Approved — Ready for Over-the-Counter Payment
                     </div>
-                    <button type="button" class="btn-action" onclick="window.print()">
-                        <span class="material-symbols-outlined" style="font-size:19px;">print</span>
+                    <button type="button" class="<?= $btnActionClasses ?>" onclick="window.print()">
+                        <span class="material-symbols-outlined text-[19px]">print</span>
                         Print / Save Official Receipt
                     </button>
                 </div>
 
-                <article class="receipt-card" id="officialReceiptCard">
-                    <div class="receipt-top">
-                        <div class="receipt-brand">
-                            <img class="receipt-logo" src="public/assets/edtec-logo.jpg" alt="EDTEC Academy logo">
-                            <div class="receipt-brand-copy">
-                                <h2><?= htmlspecialchars($registrarContact['org_name'], ENT_QUOTES, 'UTF-8') ?></h2>
-                                <p>OFFICIAL ENROLLMENT ASSESSMENT &amp; PAYMENT RECEIPT<br>SEC Registration No.: 2025040199006-61</p>
+                <article class="bg-white dark:bg-slate-900 border-2 border-indigo-600 dark:border-indigo-500 rounded-[20px] overflow-hidden shadow-[0_12px_30px_-6px_rgba(15,23,42,0.09)] dark:shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] print:!w-[194mm] print:!box-border print:!border print:!border-slate-900 print:!rounded-none print:!shadow-none print:!bg-white print:!text-slate-900 print:break-inside-avoid" id="officialReceiptCard">
+                    <div class="bg-linear-135 from-slate-900 to-indigo-950 text-white py-7 px-8 flex justify-between items-start flex-wrap gap-4 print:!py-[3.5mm] print:!px-[4mm] print:!gap-[3mm] print:!flex-nowrap print:!items-center print:!bg-none print:!bg-white print:!text-slate-900 print:!border-b print:!border-slate-300">
+                        <div class="flex items-center gap-[0.9rem] min-w-0 print:!gap-[3mm]">
+                            <img class="w-[72px] h-[72px] p-1 rounded-xl box-border bg-white object-contain flex-none print:!w-[16mm] print:!h-[16mm] print:!p-[1mm] print:!rounded-[2mm]" src="public/assets/edtec-logo.jpg" alt="EDTEC Academy logo">
+                            <div class="min-w-0">
+                                <h2 class="m-0 text-[1.35rem] font-extrabold print:!text-[12pt]"><?= htmlspecialchars($registrarContact['org_name'], ENT_QUOTES, 'UTF-8') ?></h2>
+                                <p class="mt-1 mb-0 text-[0.85rem] text-slate-300 max-w-[520px] print:!mt-[1mm] print:!text-[7.5pt] print:!leading-[1.25] print:!text-slate-700">OFFICIAL ENROLLMENT ASSESSMENT &amp; PAYMENT RECEIPT<br>SEC Registration No.: 2025040199006-61</p>
                             </div>
                         </div>
-                        <div class="receipt-num-box">
-                            <small>Official Receipt / Slip No.</small>
-                            <strong><?= htmlspecialchars((string) ($enrollment['receipt_no'] ?? 'PENDING'), ENT_QUOTES, 'UTF-8') ?></strong>
-                            <div style="font-size:0.78rem;color:#e2e8f0;margin-top:4px;">Ref: <?= htmlspecialchars((string) $enrollment['reference_no'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <div class="text-right bg-white/8 border border-white/16 py-3 px-4 rounded-xl max-[768px]:text-left max-[768px]:w-full print:!py-[2mm] print:!px-[3mm] print:!border print:!border-slate-300 print:!rounded-[2mm] print:!bg-slate-50">
+                            <small class="block text-[0.7rem] tracking-[0.1em] uppercase text-amber-400 font-bold print:!text-[6.5pt] print:!text-slate-600">Official Receipt / Slip No.</small>
+                            <strong class="text-[1.1rem] tracking-[0.04em] text-white print:!text-[9pt] print:!text-slate-900"><?= htmlspecialchars((string) ($enrollment['receipt_no'] ?? 'PENDING'), ENT_QUOTES, 'UTF-8') ?></strong>
+                            <div class="text-[0.78rem] text-slate-200 mt-1 print:!text-slate-900">Ref: <?= htmlspecialchars((string) $enrollment['reference_no'], ENT_QUOTES, 'UTF-8') ?></div>
                         </div>
                     </div>
 
-                    <div class="receipt-body">
-                        <div class="details-grid">
-                            <div class="detail-box">
+                    <div class="p-8 flex flex-col gap-6 max-[768px]:p-[1.35rem] print:!p-[4mm] print:!gap-[3mm]">
+                        <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 print:!grid-cols-4 print:!gap-[2mm]">
+                            <div class="<?= $detailBoxClasses ?>">
                                 <span>Student Full Name</span>
                                 <strong><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
-                            <div class="detail-box">
+                            <div class="<?= $detailBoxClasses ?>">
                                 <span>Applicant Classification</span>
                                 <strong><?= htmlspecialchars($typeLabel, ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
-                            <div class="detail-box">
+                            <div class="<?= $detailBoxClasses ?>">
                                 <span>Date Approved</span>
                                 <strong><?= !empty($enrollment['approved_at']) ? date('F d, Y h:i A', strtotime((string) $enrollment['approved_at'])) : date('F d, Y') ?></strong>
                             </div>
-                            <div class="detail-box">
+                            <div class="<?= $detailBoxClasses ?>">
                                 <span>Program Track</span>
                                 <strong><?= htmlspecialchars((string) $enrollment['program_category'], ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
-                            <div class="detail-box">
+                            <div class="<?= $detailBoxClasses ?>">
                                 <span>Course Enrolled</span>
                                 <strong><?= htmlspecialchars((string) $enrollment['course_name'], ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
-                            <div class="detail-box">
+                            <div class="<?= $detailBoxClasses ?>">
                                 <span>Preferred Schedule</span>
                                 <strong><?= htmlspecialchars((string) $enrollment['preferred_schedule'], ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
-                            <div class="detail-box">
+                            <div class="<?= $detailBoxClasses ?>">
                                 <span>Email &amp; Mobile</span>
                                 <strong><?= htmlspecialchars((string) $enrollment['email'] . ' | ' . $enrollment['contact_number'], ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
-                            <div class="detail-box" style="grid-column: span 2;">
+                            <div class="<?= $detailBoxClasses ?> col-span-2 max-[768px]:col-span-1">
                                 <span>Complete Address</span>
                                 <strong><?= htmlspecialchars($fullAddr, ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
@@ -425,8 +304,8 @@ try {
                         ?>
 
                         <div>
-                            <h3 style="margin:0 0 0.75rem 0;font-size:1rem;font-weight:800;">Assessment &amp; Payment Breakdown</h3>
-                            <table class="receipt-table">
+                            <h3 class="mt-0 mb-3 text-base font-extrabold print:!mt-0 print:!mb-[2mm] print:!text-[8.5pt]">Assessment &amp; Payment Breakdown</h3>
+                            <table class="w-full border-collapse border border-slate-200/90 dark:border-white/9 rounded-xl overflow-hidden [&_th]:py-[0.9rem] [&_th]:px-[1.15rem] [&_th]:border-b [&_th]:border-slate-200/90 dark:[&_th]:border-white/9 [&_th]:text-left [&_th]:text-[0.92rem] [&_td]:py-[0.9rem] [&_td]:px-[1.15rem] [&_td]:border-b [&_td]:border-slate-200/90 dark:[&_td]:border-white/9 [&_td]:text-left [&_td]:text-[0.92rem] [&_thead_th]:bg-slate-100 dark:[&_thead_th]:bg-slate-800 [&_thead_th]:text-[0.78rem] [&_thead_th]:uppercase [&_thead_th]:tracking-[0.06em] [&_thead_th]:text-slate-500 dark:[&_thead_th]:text-slate-400 [&_td:last-child]:text-right [&_td:last-child]:font-bold [&_th:last-child]:text-right [&_th:last-child]:font-bold print:[&_th]:!py-[1.8mm] print:[&_th]:!px-[2.5mm] print:[&_th]:!text-[7.4pt] print:[&_td]:!py-[1.8mm] print:[&_td]:!px-[2.5mm] print:[&_td]:!text-[7.4pt] print:[&_td]:!text-slate-900 print:[&_thead_th]:!text-[6.4pt] print:[&_thead_th]:!bg-slate-50 print:[&_thead_th]:!text-slate-900 print:[&_thead_th]:!border-slate-300">
                                 <thead>
                                     <tr>
                                         <th>Fee Description</th>
@@ -445,7 +324,7 @@ try {
                                         <td>Standard Institutional Misc. Assessment</td>
                                         <td>&#8369;<?= number_format($miscFee, 2) ?></td>
                                     </tr>
-                                    <tr class="total-line">
+                                    <tr class="[&>td]:bg-indigo-600/8 dark:[&>td]:bg-indigo-500/16 [&>td]:text-indigo-600 dark:[&>td]:text-indigo-300 [&>td]:font-extrabold [&>td]:text-[1.05rem] [&>td]:border-b-0 print:[&>td]:!text-[8pt] print:[&>td]:!bg-slate-50 print:[&>td]:!text-slate-900 print:[&>td]:!border-slate-300">
                                         <td colspan="2">TOTAL ASSESSED AMOUNT PAYABLE</td>
                                         <td>&#8369;<?= number_format($totalPayable, 2) ?></td>
                                     </tr>
@@ -454,23 +333,23 @@ try {
                         </div>
 
                         <div>
-                            <h3 style="margin:0 0 0.75rem 0;font-size:1rem;font-weight:800;">Term Payment Breakdown (Academic Rules Schedule)</h3>
-                            <div class="details-grid">
-                                <div class="detail-box"><span>Prelim (20%)</span><strong>&#8369;<?= number_format($totalPayable * 0.20, 2) ?></strong></div>
-                                <div class="detail-box"><span>Midterm (20%)</span><strong>&#8369;<?= number_format($totalPayable * 0.20, 2) ?></strong></div>
-                                <div class="detail-box"><span>Final (20%)</span><strong>&#8369;<?= number_format($totalPayable * 0.20, 2) ?></strong></div>
-                                <div class="detail-box"><span>Post Assessment (40%)</span><strong>&#8369;<?= number_format($totalPayable * 0.40, 2) ?></strong></div>
+                            <h3 class="mt-0 mb-3 text-base font-extrabold print:!mt-0 print:!mb-[2mm] print:!text-[8.5pt]">Term Payment Breakdown (Academic Rules Schedule)</h3>
+                            <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 print:!grid-cols-4 print:!gap-[2mm]">
+                                <div class="<?= $detailBoxClasses ?>"><span>Prelim (20%)</span><strong>&#8369;<?= number_format($totalPayable * 0.20, 2) ?></strong></div>
+                                <div class="<?= $detailBoxClasses ?>"><span>Midterm (20%)</span><strong>&#8369;<?= number_format($totalPayable * 0.20, 2) ?></strong></div>
+                                <div class="<?= $detailBoxClasses ?>"><span>Final (20%)</span><strong>&#8369;<?= number_format($totalPayable * 0.20, 2) ?></strong></div>
+                                <div class="<?= $detailBoxClasses ?>"><span>Post Assessment (40%)</span><strong>&#8369;<?= number_format($totalPayable * 0.40, 2) ?></strong></div>
                             </div>
                         </div>
 
-                        <div class="otc-box">
-                            <h3>
+                        <div class="border border-dashed border-amber-500 dark:border-amber-400 bg-amber-500/8 rounded-[14px] py-5 px-6 print:!py-[2.5mm] print:!px-[3mm] print:!rounded-[2mm]">
+                            <h3 class="mt-0 mb-2 text-[1.05rem] text-amber-500 dark:text-amber-400 flex items-center gap-[0.45rem] print:!mb-[1mm] print:!text-[8pt]">
                                 <span class="material-symbols-outlined">payments</span>
                                 Payment Channel: Over the Counter — Office of the Registrar
                             </h3>
-                            <p><strong>Instructions:</strong> <?= nl2br(htmlspecialchars((string) ($enrollment['payment_instructions'] ?: 'Present this Official Assessment Receipt (or Reference Number) over the counter at the Office of the Registrar to complete your payment and official enrollment.'), ENT_QUOTES, 'UTF-8')) ?></p>
-                            <p><strong>Office of the Registrar Location:</strong> <?= htmlspecialchars($registrarContact['org_address'], ENT_QUOTES, 'UTF-8') ?></p>
-                            <p><strong>Registrar Contact:</strong> Globe <?= htmlspecialchars($registrarContact['org_contact_number_globe'], ENT_QUOTES, 'UTF-8') ?> &bull; Smart <?= htmlspecialchars($registrarContact['org_contact_number_smart'], ENT_QUOTES, 'UTF-8') ?> &bull; <?= htmlspecialchars($registrarContact['org_email'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <p class="my-[0.35rem] text-[0.92rem] text-slate-900 dark:text-slate-50 leading-[1.55] print:!my-[0.75mm] print:!text-[7.2pt] print:!leading-[1.3] print:!text-slate-900"><strong>Instructions:</strong> <?= nl2br(htmlspecialchars((string) ($enrollment['payment_instructions'] ?: 'Present this Official Assessment Receipt (or Reference Number) over the counter at the Office of the Registrar to complete your payment and official enrollment.'), ENT_QUOTES, 'UTF-8')) ?></p>
+                            <p class="my-[0.35rem] text-[0.92rem] text-slate-900 dark:text-slate-50 leading-[1.55] print:!my-[0.75mm] print:!text-[7.2pt] print:!leading-[1.3] print:!text-slate-900"><strong>Office of the Registrar Location:</strong> <?= htmlspecialchars($registrarContact['org_address'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <p class="my-[0.35rem] text-[0.92rem] text-slate-900 dark:text-slate-50 leading-[1.55] print:!my-[0.75mm] print:!text-[7.2pt] print:!leading-[1.3] print:!text-slate-900"><strong>Registrar Contact:</strong> Globe <?= htmlspecialchars($registrarContact['org_contact_number_globe'], ENT_QUOTES, 'UTF-8') ?> &bull; Smart <?= htmlspecialchars($registrarContact['org_contact_number_smart'], ENT_QUOTES, 'UTF-8') ?> &bull; <?= htmlspecialchars($registrarContact['org_email'], ENT_QUOTES, 'UTF-8') ?></p>
                         </div>
                     </div>
                 </article>
@@ -481,80 +360,80 @@ try {
                     if (!is_array($missingList)) $missingList = [];
                     $reqPool = $requirementCatalog[$enrollment['applicant_type'] ?? 'freshman'] ?? $requirementCatalog['freshman'];
                 ?>
-                <section class="status-card">
-                    <div class="status-header-row">
+                <section class="<?= $statusCardClasses ?>">
+                    <div class="flex justify-between items-center flex-wrap gap-4 pb-5 border-b border-slate-200/90 dark:border-white/9 mb-6">
                         <div>
-                            <h2 style="margin:0;font-size:1.35rem;font-weight:800;"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></h2>
-                            <div style="color:var(--text-subtle);font-size:0.9rem;margin-top:0.25rem;">
+                            <h2 class="m-0 text-[1.35rem] font-extrabold"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></h2>
+                            <div class="text-slate-500 dark:text-slate-400 text-[0.9rem] mt-1">
                                 Ref: <strong><?= htmlspecialchars((string) $enrollment['reference_no'], ENT_QUOTES, 'UTF-8') ?></strong> &bull; <?= htmlspecialchars((string) $enrollment['course_name'], ENT_QUOTES, 'UTF-8') ?>
                             </div>
                         </div>
-                        <span class="status-badge status-deferred">
-                            <span class="material-symbols-outlined" style="font-size:18px;">assignment_late</span>
+                        <span class="inline-flex items-center gap-[0.45rem] py-[0.45rem] px-4 rounded-full text-[0.84rem] font-extrabold uppercase tracking-[0.06em] bg-orange-600/14 text-orange-700 dark:text-orange-300 border border-orange-600/35">
+                            <span class="material-symbols-outlined text-[18px]">assignment_late</span>
                             Deferred — Action Required
                         </span>
                     </div>
 
-                    <div class="banner-notice banner-warning" style="flex-direction:column;gap:0.4rem;margin-bottom:1.75rem;">
-                        <div style="display:flex;align-items:center;gap:0.5rem;">
+                    <div class="<?= $bannerWarning ?> flex-col gap-[0.4rem] mb-7">
+                        <div class="flex items-center gap-2">
                             <span class="material-symbols-outlined">warning</span>
                             <strong>Your application has been deferred pending the requirements below:</strong>
                         </div>
                         <?php if (!empty($missingList)): ?>
-                            <ul class="deferral-list">
+                            <ul class="my-3 pl-5 list-disc [&>li]:mb-[0.4rem] [&>li]:font-semibold">
                                 <?php foreach ($missingList as $reqItem): ?>
                                     <li><?= htmlspecialchars((string) $reqItem, ENT_QUOTES, 'UTF-8') ?></li>
                                 <?php endforeach; ?>
                             </ul>
                         <?php endif; ?>
                         <?php if (!empty($enrollment['deferral_reason'])): ?>
-                            <p style="margin:0.4rem 0 0;font-weight:500;"><strong>Registrar Remarks:</strong> <?= nl2br(htmlspecialchars((string) $enrollment['deferral_reason'], ENT_QUOTES, 'UTF-8')) ?></p>
+                            <p class="mt-[0.4rem] mb-0 font-medium"><strong>Registrar Remarks:</strong> <?= nl2br(htmlspecialchars((string) $enrollment['deferral_reason'], ENT_QUOTES, 'UTF-8')) ?></p>
                         <?php endif; ?>
                     </div>
 
-                    <h3 style="margin:0 0 0.75rem 0;font-size:1.08rem;font-weight:800;">Provide Missing Requirement Details / Documents</h3>
-                    <p style="margin:0 0 1.25rem 0;font-size:0.9rem;color:var(--text-subtle);">
+                    <h3 class="mt-0 mb-3 text-[1.08rem] font-extrabold">Provide Missing Requirement Details / Documents</h3>
+                    <p class="mt-0 mb-5 text-[0.9rem] text-slate-500 dark:text-slate-400">
                         Upload your missing document scan/photo below or bring the physical copies to the Office of the Registrar (<?= htmlspecialchars($registrarContact['org_address'], ENT_QUOTES, 'UTF-8') ?>).
                     </p>
 
                     <?php if ($resubmitError !== ''): ?>
-                        <div class="banner-notice banner-error" style="margin-bottom:1rem;">
+                        <div class="<?= $bannerError ?> mb-4">
                             <span class="material-symbols-outlined">error</span>
                             <div><?= htmlspecialchars($resubmitError, ENT_QUOTES, 'UTF-8') ?></div>
                         </div>
                     <?php endif; ?>
 
-                    <form action="enroll-status.php?ref=<?= urlencode((string) $enrollment['reference_no']) ?>" method="POST" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:1.2rem;">
+                    <form action="enroll-status.php?ref=<?= urlencode((string) $enrollment['reference_no']) ?>" method="POST" enctype="multipart/form-data" class="flex flex-col gap-[1.2rem]">
                         <input type="hidden" name="action" value="resubmit_requirements">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="ref" value="<?= htmlspecialchars((string) $enrollment['reference_no'], ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="email" value="<?= htmlspecialchars((string) $enrollment['email'], ENT_QUOTES, 'UTF-8') ?>">
 
-                        <div class="form-group">
-                            <label>Check Newly Prepared / Available Requirements</label>
-                            <div class="req-checklist">
+                        <div class="flex flex-col gap-[0.45rem]">
+                            <label class="<?= $statusFieldLabel ?>">Check Newly Prepared / Available Requirements</label>
+                            <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[0.65rem] mt-2">
                                 <?php foreach ($reqPool as $reqLabel): ?>
-                                    <label class="req-item">
-                                        <input type="checkbox" name="submitted_reqs[]" value="<?= htmlspecialchars($reqLabel, ENT_QUOTES, 'UTF-8') ?>" <?= in_array($reqLabel, $submittedReqs, true) ? 'checked' : '' ?>>
+                                    <label class="flex items-start gap-[0.6rem] py-[0.7rem] px-[0.85rem] rounded-[10px] bg-slate-100 dark:bg-slate-800 border border-slate-200/90 dark:border-white/9 text-[0.85rem] cursor-pointer">
+                                        <input type="checkbox" class="w-4 h-4 mt-0.5 accent-indigo-600 dark:accent-indigo-500 shrink-0" name="submitted_reqs[]" value="<?= htmlspecialchars($reqLabel, ENT_QUOTES, 'UTF-8') ?>" <?= in_array($reqLabel, $submittedReqs, true) ? 'checked' : '' ?>>
                                         <span><?= htmlspecialchars($reqLabel, ENT_QUOTES, 'UTF-8') ?></span>
                                     </label>
                                 <?php endforeach; ?>
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="resubmit_doc">Upload Missing Supporting Document (JPG, PNG, WebP, or PDF — max 5 MB)</label>
-                            <input type="file" id="resubmit_doc" name="supporting_document" accept=".jpg,.jpeg,.png,.webp,.pdf">
+                        <div class="flex flex-col gap-[0.45rem]">
+                            <label for="resubmit_doc" class="<?= $statusFieldLabel ?>">Upload Missing Supporting Document (JPG, PNG, WebP, or PDF — max 5 MB)</label>
+                            <input type="file" id="resubmit_doc" name="supporting_document" class="<?= $statusFieldControl ?>" accept=".jpg,.jpeg,.png,.webp,.pdf">
                         </div>
 
-                        <div class="form-group">
-                            <label for="student_resubmit_notes">Details / Message for Registrar</label>
-                            <textarea id="student_resubmit_notes" name="student_resubmit_notes" rows="3" placeholder="Explain the requirements you attached or when you will bring hardcopies to the Registrar..."></textarea>
+                        <div class="flex flex-col gap-[0.45rem]">
+                            <label for="student_resubmit_notes" class="<?= $statusFieldLabel ?>">Details / Message for Registrar</label>
+                            <textarea id="student_resubmit_notes" name="student_resubmit_notes" class="<?= $statusFieldControl ?>" rows="3" placeholder="Explain the requirements you attached or when you will bring hardcopies to the Registrar..."></textarea>
                         </div>
 
                         <div>
-                            <button type="submit" class="btn-action">
-                                <span class="material-symbols-outlined" style="font-size:19px;">upload_file</span>
+                            <button type="submit" class="<?= $btnActionClasses ?>">
+                                <span class="material-symbols-outlined text-[19px]">upload_file</span>
                                 Resubmit Requirements for Review
                             </button>
                         </div>
@@ -563,41 +442,41 @@ try {
 
             <?php else: ?>
                 <!-- PENDING REVIEW VIEW -->
-                <section class="status-card">
-                    <div class="status-header-row">
+                <section class="<?= $statusCardClasses ?>">
+                    <div class="flex justify-between items-center flex-wrap gap-4 pb-5 border-b border-slate-200/90 dark:border-white/9 mb-6">
                         <div>
-                            <h2 style="margin:0;font-size:1.35rem;font-weight:800;"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></h2>
-                            <div style="color:var(--text-subtle);font-size:0.9rem;margin-top:0.25rem;">
+                            <h2 class="m-0 text-[1.35rem] font-extrabold"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></h2>
+                            <div class="text-slate-500 dark:text-slate-400 text-[0.9rem] mt-1">
                                 Ref: <strong><?= htmlspecialchars((string) $enrollment['reference_no'], ENT_QUOTES, 'UTF-8') ?></strong> &bull; Submitted <?= date('M d, Y h:i A', strtotime((string) $enrollment['created_at'])) ?>
                             </div>
                         </div>
-                        <span class="status-badge status-pending">
-                            <span class="material-symbols-outlined" style="font-size:18px;">hourglass_top</span>
+                        <span class="inline-flex items-center gap-[0.45rem] py-[0.45rem] px-4 rounded-full text-[0.84rem] font-extrabold uppercase tracking-[0.06em] bg-indigo-600/12 text-indigo-600 dark:text-indigo-300 border border-indigo-600/22 dark:border-indigo-500/34">
+                            <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
                             Pending Registrar Review
                         </span>
                     </div>
 
-                    <div class="details-grid" style="margin-bottom: 1.5rem;">
-                        <div class="detail-box"><span>Program Track</span><strong><?= htmlspecialchars((string) $enrollment['program_category'], ENT_QUOTES, 'UTF-8') ?></strong></div>
-                        <div class="detail-box"><span>Course Applied</span><strong><?= htmlspecialchars((string) $enrollment['course_name'], ENT_QUOTES, 'UTF-8') ?></strong></div>
-                        <div class="detail-box"><span>Applicant Type</span><strong><?= htmlspecialchars($typeLabel, ENT_QUOTES, 'UTF-8') ?></strong></div>
-                        <div class="detail-box"><span>Preferred Schedule</span><strong><?= htmlspecialchars((string) $enrollment['preferred_schedule'], ENT_QUOTES, 'UTF-8') ?></strong></div>
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 mb-6">
+                        <div class="<?= $detailBoxClasses ?>"><span>Program Track</span><strong><?= htmlspecialchars((string) $enrollment['program_category'], ENT_QUOTES, 'UTF-8') ?></strong></div>
+                        <div class="<?= $detailBoxClasses ?>"><span>Course Applied</span><strong><?= htmlspecialchars((string) $enrollment['course_name'], ENT_QUOTES, 'UTF-8') ?></strong></div>
+                        <div class="<?= $detailBoxClasses ?>"><span>Applicant Type</span><strong><?= htmlspecialchars($typeLabel, ENT_QUOTES, 'UTF-8') ?></strong></div>
+                        <div class="<?= $detailBoxClasses ?>"><span>Preferred Schedule</span><strong><?= htmlspecialchars((string) $enrollment['preferred_schedule'], ENT_QUOTES, 'UTF-8') ?></strong></div>
                     </div>
 
-                    <div class="otc-box">
-                        <h3><span class="material-symbols-outlined">info</span> What Happens Next?</h3>
-                        <p>The Office of the Registrar is currently reviewing your application and entry requirements. Once approved, your <strong>Official Payment Receipt</strong> (for over-the-counter settlement at the Office of the Registrar) will appear right here and be sent to <strong><?= htmlspecialchars((string) $enrollment['email'], ENT_QUOTES, 'UTF-8') ?></strong>.</p>
+                    <div class="border border-dashed border-amber-500 dark:border-amber-400 bg-amber-500/8 rounded-[14px] py-5 px-6">
+                        <h3 class="mt-0 mb-2 text-[1.05rem] text-amber-500 dark:text-amber-400 flex items-center gap-[0.45rem]"><span class="material-symbols-outlined">info</span> What Happens Next?</h3>
+                        <p class="my-[0.35rem] text-[0.92rem] text-slate-900 dark:text-slate-50 leading-[1.55]">The Office of the Registrar is currently reviewing your application and entry requirements. Once approved, your <strong>Official Payment Receipt</strong> (for over-the-counter settlement at the Office of the Registrar) will appear right here and be sent to <strong><?= htmlspecialchars((string) $enrollment['email'], ENT_QUOTES, 'UTF-8') ?></strong>.</p>
                     </div>
                 </section>
             <?php endif; ?>
 
-            <div class="no-print" style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                <a href="enroll.php" class="btn-outline">
-                    <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span>
+            <div class="flex gap-3 flex-wrap print:hidden">
+                <a href="enroll.php" class="<?= $btnOutlineClasses ?>">
+                    <span class="material-symbols-outlined text-[18px]">add_circle</span>
                     Submit Another Application
                 </a>
-                <a href="courses.php" class="btn-outline">
-                    <span class="material-symbols-outlined" style="font-size:18px;">menu_book</span>
+                <a href="courses.php" class="<?= $btnOutlineClasses ?>">
+                    <span class="material-symbols-outlined text-[18px]">menu_book</span>
                     Browse Courses
                 </a>
             </div>

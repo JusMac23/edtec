@@ -1,158 +1,53 @@
-<style>
-    /* CMS ARTICLES DASHBOARD & MODAL STYLES */
-    :root { --primary-color: #2563eb; --primary-hover: #1d4ed8; --primary-light: #eff6ff; --danger-color: #ef4444; --danger-hover: #dc2626; --danger-light: #fef2f2; --text-dark: #0f172a; --text-medium: #475569; --text-muted: #64748b; --border-color: #e2e8f0; --bg-card: #ffffff; --bg-subtle: #f8fafc; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+<?php
+$articleInputClasses = "w-full py-[0.625rem] px-[0.875rem] border border-slate-200 dark:border-white/14 rounded-md font-sans text-sm text-slate-900 dark:text-slate-50 bg-white dark:bg-slate-950 box-border transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] focus:outline-none focus:border-blue-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)]";
+$articleLabelClasses = "text-sm font-semibold text-slate-900 dark:text-slate-50";
+?>
 
-    /* Section Header */
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
-    .section-header h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin: 0; }
+<section id="manage-articles" class="dashboard-section active hidden opacity-0 translate-y-2.5 transition-[opacity,transform] duration-300 ease-in-out [&.active]:block [&.active]:opacity-100 [&.active]:translate-none [&.active]:animate-dash-reveal">
 
-    /* Core Buttons */
-    .icon-btn.action-accent-btn { display: inline-flex; align-items: center; gap: 0.5rem; background-color: var(--primary-color); color: #ffffff; border: none; border-radius: var(--radius-sm); padding: 0.625rem 1.125rem; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-sm); }
-    .icon-btn.action-accent-btn:hover { background-color: var(--primary-hover); box-shadow: var(--shadow-md); transform: translateY(-1px); }
-    .action-icon { width: 18px; height: 18px; stroke: currentColor; }
-
-    /* CMS Table Container */
-    .cms-table-card { font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
-    .table-responsive-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-    /* Table Styling */
-    .cms-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; }
-    .cms-table thead tr { background-color: var(--bg-subtle); border-bottom: 1px solid var(--border-color); }
-    .cms-table th { padding: 0.875rem 1rem; font-weight: 600; color: var(--text-medium); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; white-space: nowrap; }
-    .cms-table td { padding: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-medium); vertical-align: middle; }
-    .cms-table tbody tr:last-child td { border-bottom: none; }
-    .cms-table tbody tr:hover { background-color: var(--bg-subtle); }
-
-    /* Status Pill */
-    .status-pill { display: inline-block; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; text-transform: capitalize; background-color: var(--bg-subtle); color: var(--text-dark); border: 1px solid var(--border-color); }
-
-    /* Table Action Buttons */
-    .action-container { display: flex; align-items: center; gap: 0.5rem; }
-    .action-ui-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-medium); cursor: pointer; text-decoration: none; transition: var(--transition); }
-    .action-ui-btn .material-symbols-outlined { font-size: 18px; }
-    .edit-trigger-btn:hover { border-color: var(--primary-color); color: var(--primary-color); background-color: var(--primary-light); }
-    .delete-trigger-btn:hover { border-color: var(--danger-color); color: var(--danger-color); background-color: var(--danger-light); }
-
-    /* CMS Table Pagination Styling */
-    .cms-table-pagination { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.25rem; border-top: 1px solid var(--border-color); background-color: var(--bg-card); flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; color: var(--text-medium); }
-    .pagination-limit-selector { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; font-size: 0.85rem; }
-    .pagination-select { padding: 0.375rem 0.625rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background-color: var(--bg-subtle); color: var(--text-dark); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); outline: none; }
-    .pagination-select:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
-    .pagination-info { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
-    .pagination-nav { display: flex; align-items: center; gap: 0.375rem; }
-    .pagination-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; padding: 0.375rem 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background-color: var(--bg-card); color: var(--text-medium); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); user-select: none; }
-    .pagination-btn:hover:not(:disabled) { border-color: var(--primary-color); color: var(--primary-color); background-color: var(--primary-light); }
-    .pagination-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .pagination-btn .material-symbols-outlined { font-size: 18px; }
-    .pagination-numbers { display: flex; align-items: center; gap: 0.25rem; }
-    .page-num-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 0.375rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background-color: var(--bg-card); color: var(--text-medium); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
-    .page-num-btn:hover { border-color: var(--primary-color); color: var(--primary-color); background-color: var(--primary-light); }
-    .page-num-btn.active { background-color: var(--primary-color); color: #ffffff; border-color: var(--primary-color); }
-
-    /* Global Viewport Modal Component */
-    .article-modal-overlay { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 99999; opacity: 0; visibility: hidden; transition: var(--transition); padding: 1rem; }
-    .article-modal-overlay.active { opacity: 1; visibility: visible; }
-    .article-modal-card { background: var(--bg-card); width: 100%; max-width: 650px; max-height: 90vh; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; transform: scale(0.95); transition: var(--transition); }
-    .article-modal-overlay.active .article-modal-card { transform: scale(1); }
-    .article-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); }
-    .article-modal-header h3 { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--text-dark); }
-    .article-modal-close-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 0.25rem; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; transition: var(--transition); }
-    .article-modal-close-btn:hover { color: var(--text-dark); background-color: var(--bg-subtle); }
-    .article-modal-form { padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.25rem; }
-
-    /* Alert Box */
-    .modal-alert-box { padding: 0.875rem 1rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500; }
-    .modal-alert-box.error-alert { background-color: var(--danger-light); color: var(--danger-hover); border: 1px solid #fca5a5; }
-
-    /* Form Controls */
-    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
-    .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--text-dark); }
-    .form-group input[type="text"], .form-group textarea { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.875rem; color: var(--text-dark); background-color: var(--bg-card); box-sizing: border-box; transition: var(--transition); }
-    .form-group input[type="text"]:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
-
-    /* Dynamic Asset Upload Tabs */
-    .upload-tabs { display: flex; background-color: var(--bg-subtle); padding: 4px; border-radius: var(--radius-sm); gap: 4px; margin-bottom: 0.5rem; }
-    .tab-btn { flex: 1; padding: 0.5rem; border: none; background: transparent; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: calc(var(--radius-sm) - 2px); cursor: pointer; transition: var(--transition); }
-    .tab-btn.active { background-color: var(--bg-card); color: var(--primary-color); box-shadow: var(--shadow-sm); }
-    .upload-slot { display: none; }
-    .upload-slot.active { display: block; }
-
-    /* Dropzone Styling */
-    .dropzone-area { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; border: 2px dashed var(--border-color); border-radius: var(--radius-md); background-color: var(--bg-subtle); cursor: pointer; transition: var(--transition); text-align: center; }
-    .dropzone-area:hover, .dropzone-area.drag-over { border-color: var(--primary-color); background-color: var(--primary-light); }
-    .dropzone-icon { width: 32px; height: 32px; stroke: var(--text-muted); margin-bottom: 0.5rem; transition: var(--transition); }
-    .dropzone-area:hover .dropzone-icon { stroke: var(--primary-color); }
-    .dropzone-text { font-size: 0.875rem; font-weight: 600; color: var(--text-dark); }
-    .dropzone-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
-    .dropzone-area input[type="file"] { display: none; }
-    .file-name-indicator { font-size: 0.8rem; color: var(--primary-color); font-weight: 600; margin-top: 0.5rem; word-break: break-all; }
-
-    /* Modal Footer */
-    .article-modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
-    .modal-cancel-btn { padding: 0.625rem 1rem; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-medium); font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
-    .modal-cancel-btn:hover { background-color: var(--bg-subtle); }
-    .modal-submit-btn { padding: 0.625rem 1.25rem; border: none; background-color: var(--primary-color); color: #ffffff; font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
-    .modal-submit-btn:hover { background-color: var(--primary-hover); }
-
-    /* Mobile Breakpoints */
-    @media (max-width: 640px) {
-        .section-header { flex-direction: column; align-items: stretch; }
-        .icon-btn.action-accent-btn { justify-content: center; }
-        .article-modal-card { max-height: 95vh; }
-        .article-modal-footer { flex-direction: column-reverse; }
-        .modal-cancel-btn, .modal-submit-btn { width: 100%; }
-        .text-btn, .modal-submit-btn, .modal-cancel-btn { font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; }
-        .cms-table-pagination { flex-direction: column; align-items: center; text-align: center; justify-content: center; }
-        .pagination-nav { width: 100%; justify-content: center; }
-    }
-</style>
-
-<section id="manage-articles" class="dashboard-section active">
-
-    <div class="section-header">
-        <h2>Manage Articles Content</h2>
-        <button class="icon-btn action-accent-btn" id="modalOpenBtn" aria-label="Create New Post">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="action-icon">
+    <div class="flex justify-between items-center mb-6 gap-4 flex-wrap max-[640px]:flex-col max-[640px]:items-stretch">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">Manage Articles Content</h2>
+        <button class="inline-flex items-center gap-2 bg-blue-600 dark:bg-indigo-500 text-white border-0 rounded-md py-[0.625rem] px-[1.125rem] text-sm font-semibold cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:bg-blue-700 dark:hover:bg-indigo-400 hover:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-1px_rgba(0,0,0,0.06)] hover:-translate-y-px max-[640px]:justify-center" id="modalOpenBtn" aria-label="Create New Post">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] stroke-current">
                 <path d="M12 5v14M5 12h14"/>
             </svg>
-            <span class="text-btn">Create New Article</span>
+            <span class="font-sans">Create New Article</span>
         </button>
     </div>
     
-    <div class="cms-table-card">
+    <div class="font-sans bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-[10px] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] overflow-hidden">
         <?php if (!empty($posts) && is_array($posts)): ?>
-            <div class="table-responsive-wrapper">
-                <table class="cms-table">
+            <div class="w-full overflow-x-auto [-webkit-overflow-scrolling:touch]">
+                <table class="cms-table w-full border-collapse text-left text-sm">
                     <thead>
-                        <tr>
-                            <th>Article Identifier / Title</th>
-                            <th>Author Identity</th>
-                            <th>Publication Date & Time</th>
-                            <th>Status State</th>
-                            <th style="text-align: center;">Action</th>
+                        <tr class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-white/10">
+                            <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Article Identifier / Title</th>
+                            <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Author Identity</th>
+                            <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Publication Date &amp; Time</th>
+                            <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Status State</th>
+                            <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($posts as $post): ?>
-                            <tr>
-                                <td>
-                                    <strong style="color: var(--text-dark); font-weight: 600;"><?= htmlspecialchars($post['title'] ?? 'Untitled Link') ?></strong>
-                                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Slug: <?= htmlspecialchars($post['slug'] ?? '') ?></div>
+                            <tr class="group transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/60 [&:not(:last-child)>td]:border-b [&:not(:last-child)>td]:border-slate-200 dark:[&:not(:last-child)>td]:border-white/10">
+                                <td class="p-4 text-slate-600 dark:text-slate-300 align-middle">
+                                    <strong class="text-slate-900 dark:text-slate-50 font-semibold"><?= htmlspecialchars($post['title'] ?? 'Untitled Link') ?></strong>
+                                    <div class="text-[0.8rem] text-slate-500 dark:text-slate-400 mt-0.5">Slug: <?= htmlspecialchars($post['slug'] ?? '') ?></div>
                                 </td>
-                                <td><?= htmlspecialchars(trim(($post['first_name'] ?? '') . ' ' . ($post['last_name'] ?? ''))) ?: 'Unknown System Author' ?></td>
-                                <td style="color: var(--text-medium);"><?= !empty($post['published_at']) ? date('M d, Y | h:i A', strtotime($post['published_at'])) : 'Pending Timestamp' ?></td>
-                                <td><span class="status-pill"><?= htmlspecialchars($post['status'] ?? 'Draft') ?></span></td>
-                                <td>
-                                    <div class="action-container" style="justify-content: center;">
-                                        <a href="dashboard.php?edit_id=<?= (int)$post['id'] ?>" class="action-ui-btn edit-trigger-btn" title="Edit">
-                                            <span class="material-symbols-outlined">edit</span>
+                                <td class="p-4 text-slate-600 dark:text-slate-300 align-middle"><?= htmlspecialchars(trim(($post['first_name'] ?? '') . ' ' . ($post['last_name'] ?? ''))) ?: 'Unknown System Author' ?></td>
+                                <td class="p-4 text-slate-600 dark:text-slate-300 align-middle"><?= !empty($post['published_at']) ? date('M d, Y | h:i A', strtotime($post['published_at'])) : 'Pending Timestamp' ?></td>
+                                <td class="p-4 text-slate-600 dark:text-slate-300 align-middle"><span class="inline-block py-1 px-[0.625rem] rounded-full text-xs font-semibold capitalize bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-white/12"><?= htmlspecialchars($post['status'] ?? 'Draft') ?></span></td>
+                                <td class="p-4 text-slate-600 dark:text-slate-300 align-middle">
+                                    <div class="flex items-center justify-center gap-2">
+                                        <a href="dashboard.php?edit_id=<?= (int)$post['id'] ?>" class="inline-flex items-center justify-center w-[34px] h-[34px] rounded-md border border-slate-200 dark:border-white/12 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer no-underline transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-blue-600 dark:hover:border-indigo-400 hover:text-blue-600 dark:hover:text-indigo-300 hover:bg-blue-50 dark:hover:bg-indigo-500/16" title="Edit">
+                                            <span class="material-symbols-outlined !text-[18px]">edit</span>
                                         </a>
-                                        <form action="dashboard.php" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to permanently erase this article? This action cannot be undone.');">
+                                        <form action="dashboard.php" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to permanently erase this article? This action cannot be undone.');">
                                             <input type="hidden" name="action" value="delete_post">
                                             <input type="hidden" name="post_id" value="<?= (int)($post['id'] ?? 0) ?>">
-                                            <button type="submit" class="action-ui-btn delete-trigger-btn" title="Delete">
-                                                <span class="material-symbols-outlined">delete</span>
+                                            <button type="submit" class="inline-flex items-center justify-center w-[34px] h-[34px] rounded-md border border-slate-200 dark:border-white/12 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer no-underline transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-red-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/16 dark:hover:text-red-300 dark:hover:border-red-500/35" title="Delete">
+                                                <span class="material-symbols-outlined !text-[18px]">delete</span>
                                             </button>
                                         </form>
                                     </div>
@@ -164,10 +59,10 @@
             </div>
 
             <!-- CMS Table Pagination Bar -->
-            <div class="cms-table-pagination" id="tablePagination">
-                <div class="pagination-limit-selector">
+            <div class="flex items-center justify-between py-[0.875rem] px-5 border-t border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 flex-wrap gap-4 text-sm text-slate-600 dark:text-slate-300 max-[640px]:flex-col max-[640px]:items-center max-[640px]:text-center max-[640px]:justify-center" id="tablePagination">
+                <div class="flex items-center gap-2 font-medium text-[0.85rem]">
                     <label for="rowsPerPageSelect">Show</label>
-                    <select id="rowsPerPageSelect" class="pagination-select">
+                    <select id="rowsPerPageSelect" class="py-1.5 px-[0.625rem] border border-slate-200 dark:border-white/12 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-50 text-[0.85rem] font-semibold cursor-pointer transition-all duration-200 outline-none focus:border-blue-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)]">
                         <option value="10" selected>10</option>
                         <option value="20">20</option>
                         <option value="50">50</option>
@@ -176,40 +71,40 @@
                     <span>entries</span>
                 </div>
 
-                <div class="pagination-info" id="paginationInfo">
+                <div class="text-slate-500 dark:text-slate-400 text-[0.85rem] font-medium" id="paginationInfo">
                     Showing 1 to 10 of 0 entries
                 </div>
 
-                <div class="pagination-nav">
-                    <button type="button" class="pagination-btn" id="prevPageBtn" disabled aria-label="Previous Page">
-                        <span class="material-symbols-outlined">chevron_left</span>
+                <div class="flex items-center gap-1.5 max-[640px]:w-full max-[640px]:justify-center">
+                    <button type="button" class="inline-flex items-center justify-center gap-1 py-1.5 px-3 border border-slate-200 dark:border-white/12 rounded-md bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[0.85rem] font-semibold cursor-pointer transition-all duration-200 select-none hover:not-disabled:border-blue-600 dark:hover:not-disabled:border-indigo-400 hover:not-disabled:text-blue-600 dark:hover:not-disabled:text-indigo-300 hover:not-disabled:bg-blue-50 dark:hover:not-disabled:bg-indigo-500/16 disabled:opacity-40 disabled:cursor-not-allowed" id="prevPageBtn" disabled aria-label="Previous Page">
+                        <span class="material-symbols-outlined !text-[18px]">chevron_left</span>
                     </button>
                     
-                    <div class="pagination-numbers" id="paginationNumbers"></div>
+                    <div class="flex items-center gap-1 [&_.page-num-btn]:inline-flex [&_.page-num-btn]:items-center [&_.page-num-btn]:justify-center [&_.page-num-btn]:min-w-[32px] [&_.page-num-btn]:h-8 [&_.page-num-btn]:px-1.5 [&_.page-num-btn]:border [&_.page-num-btn]:border-slate-200 dark:[&_.page-num-btn]:border-white/12 [&_.page-num-btn]:rounded-md [&_.page-num-btn]:bg-white dark:[&_.page-num-btn]:bg-slate-800 [&_.page-num-btn]:text-slate-600 dark:[&_.page-num-btn]:text-slate-300 [&_.page-num-btn]:text-[0.85rem] [&_.page-num-btn]:font-semibold [&_.page-num-btn]:cursor-pointer [&_.page-num-btn]:transition-all [&_.page-num-btn]:duration-200 hover:[&_.page-num-btn]:border-blue-600 dark:hover:[&_.page-num-btn]:border-indigo-400 hover:[&_.page-num-btn]:text-blue-600 dark:hover:[&_.page-num-btn]:text-indigo-300 hover:[&_.page-num-btn]:bg-blue-50 dark:hover:[&_.page-num-btn]:bg-indigo-500/16 [&_.page-num-btn.active]:!bg-blue-600 dark:[&_.page-num-btn.active]:!bg-indigo-500 [&_.page-num-btn.active]:!text-white [&_.page-num-btn.active]:!border-blue-600 dark:[&_.page-num-btn.active]:!border-indigo-500" id="paginationNumbers"></div>
 
-                    <button type="button" class="pagination-btn" id="nextPageBtn" disabled aria-label="Next Page">
-                        <span class="material-symbols-outlined">chevron_right</span>
+                    <button type="button" class="inline-flex items-center justify-center gap-1 py-1.5 px-3 border border-slate-200 dark:border-white/12 rounded-md bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[0.85rem] font-semibold cursor-pointer transition-all duration-200 select-none hover:not-disabled:border-blue-600 dark:hover:not-disabled:border-indigo-400 hover:not-disabled:text-blue-600 dark:hover:not-disabled:text-indigo-300 hover:not-disabled:bg-blue-50 dark:hover:not-disabled:bg-indigo-500/16 disabled:opacity-40 disabled:cursor-not-allowed" id="nextPageBtn" disabled aria-label="Next Page">
+                        <span class="material-symbols-outlined !text-[18px]">chevron_right</span>
                     </button>
                 </div>
             </div>
 
         <?php else: ?>
-            <div class="table-responsive-wrapper">
-                <div style="padding: 40px; text-align: center; color: var(--text-muted);">
-                    <span class="material-symbols-outlined" style="font-size: 48px; color: var(--text-muted); opacity: 0.55; margin-bottom: 8px;">auto_stories</span>
-                    <h3 style="margin: 0; font-size: 1rem; color: var(--text-medium);">No entries discovered inside core databases context.</h3>
-                    <p style="font-size: 0.85rem; margin: 4px 0 0 0; color: var(--text-muted);">Click the button above to begin inserting data structures layout content lines.</p>
+            <div class="w-full overflow-x-auto [-webkit-overflow-scrolling:touch]">
+                <div class="p-10 text-center text-slate-500 dark:text-slate-400">
+                    <span class="material-symbols-outlined !text-[48px] text-slate-400 dark:text-slate-500 opacity-55 mb-2">auto_stories</span>
+                    <h3 class="m-0 text-base text-slate-600 dark:text-slate-300 font-semibold">No entries discovered inside core databases context.</h3>
+                    <p class="text-[0.85rem] mt-1 mb-0 text-slate-500 dark:text-slate-400">Click the button above to begin inserting data structures layout content lines.</p>
                 </div>
             </div>
         <?php endif; ?>
     </div>
 </section>
 
-<div class="article-modal-overlay <?= (!empty($modalError) ||$isEditMode) ? 'active' : '' ?>" id="postModalOverlay">
-    <div class="article-modal-card">
-        <div class="article-modal-header">
-            <h3><?= $isEditMode ? 'Modify Technical Article' : 'Create New Article' ?></h3>
-            <button type="button" class="article-modal-close-btn" id="modalCloseBtn" aria-label="Close Modal">
+<div class="article-modal-overlay group/artmodal fixed inset-0 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs flex items-center justify-center z-[99999] opacity-0 invisible [&.active]:opacity-100 [&.active]:visible transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] p-4 <?= (!empty($modalError) || $isEditMode) ? 'active' : '' ?>" id="postModalOverlay">
+    <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-white/10 w-full max-w-[650px] max-h-[90vh] max-[640px]:max-h-[95vh] rounded-2xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] flex flex-col overflow-hidden scale-95 group-[.active]/artmodal:scale-100 transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]">
+        <div class="flex items-center justify-between py-5 px-6 border-b border-slate-200 dark:border-white/10">
+            <h3 class="m-0 text-lg font-semibold text-slate-900 dark:text-slate-50"><?= $isEditMode ? 'Modify Technical Article' : 'Create New Article' ?></h3>
+            <button type="button" class="bg-transparent border-0 text-slate-500 dark:text-slate-400 cursor-pointer p-1 rounded-md flex items-center justify-center transition-all duration-200 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800" id="modalCloseBtn" aria-label="Close Modal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -217,63 +112,63 @@
             </button>
         </div>
         
-        <form action="dashboard.php" method="POST" class="article-modal-form" enctype="multipart/form-data">
+        <form action="dashboard.php" method="POST" class="p-6 overflow-y-auto flex flex-col gap-5" enctype="multipart/form-data">
             <input type="hidden" name="action" value="<?= $isEditMode ? 'edit_post' : 'create_post' ?>">
             <?php if ($isEditMode): ?>
                 <input type="hidden" name="post_id" value="<?= (int)$editPostData['id'] ?>">
             <?php endif; ?>
 
             <?php if (!empty($modalError)): ?>
-                <div class="modal-alert-box error-alert">
+                <div class="py-[0.875rem] px-4 rounded-md text-sm font-medium bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-300 border border-red-300 dark:border-red-500/35">
                     ⚠️ <?= htmlspecialchars($modalError) ?>
                 </div>
             <?php endif; ?>
             
-            <div class="form-group">
-                <label for="postTitle">Article Title *</label>
-                <input type="text" id="postTitle" name="title" required placeholder="e.g., Article Title" value="<?= htmlspecialchars($isEditMode ? ($editPostData['title'] ?? '') : ($_POST['title'] ?? '')) ?>">
+            <div class="flex flex-col gap-2">
+                <label for="postTitle" class="<?= $articleLabelClasses ?>">Article Title *</label>
+                <input type="text" id="postTitle" name="title" class="<?= $articleInputClasses ?>" required placeholder="e.g., Article Title" value="<?= htmlspecialchars($isEditMode ? ($editPostData['title'] ?? '') : ($_POST['title'] ?? '')) ?>">
             </div>
 
-            <div class="form-group">
-                <label>Featured Asset Image Target <?= $isEditMode ? '(Optional — Leave blank to retain existing asset)' : '*' ?></label>
+            <div class="flex flex-col gap-2">
+                <label class="<?= $articleLabelClasses ?>">Featured Asset Image Target <?= $isEditMode ? '(Optional — Leave blank to retain existing asset)' : '*' ?></label>
                 
-                <div class="upload-tabs">
-                    <button type="button" class="tab-btn active" data-target="url-mode">Paste Direct Link</button>
-                    <button type="button" class="tab-btn" data-target="file-mode">Upload Native File</button>
+                <div class="upload-tabs flex bg-slate-100 dark:bg-slate-800 p-1 rounded-md gap-1 mb-2">
+                    <button type="button" class="tab-btn active flex-1 py-2 px-2 border-0 bg-transparent text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400 rounded cursor-pointer transition-all duration-200 [&.active]:bg-white dark:[&.active]:bg-slate-900 [&.active]:text-blue-600 dark:[&.active]:text-indigo-300 [&.active]:shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]" data-target="url-mode">Paste Direct Link</button>
+                    <button type="button" class="tab-btn flex-1 py-2 px-2 border-0 bg-transparent text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400 rounded cursor-pointer transition-all duration-200 [&.active]:bg-white dark:[&.active]:bg-slate-900 [&.active]:text-blue-600 dark:[&.active]:text-indigo-300 [&.active]:shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]" data-target="file-mode">Upload Native File</button>
                 </div>
 
-                <div class="upload-slot method-url active" id="url-mode">
-                    <input type="text" id="postImageURL" name="featured_image" <?= !$isEditMode ? 'required' : '' ?> placeholder="https://example.com/assets/image.jpg" value="<?= htmlspecialchars($isEditMode ? ($editPostData['featured_image'] ?? '') : ($_POST['featured_image'] ?? '')) ?>">
+                <div class="upload-slot method-url active hidden [&.active]:block" id="url-mode">
+                    <input type="text" id="postImageURL" name="featured_image" class="<?= $articleInputClasses ?>" <?= !$isEditMode ? 'required' : '' ?> placeholder="https://example.com/assets/image.jpg" value="<?= htmlspecialchars($isEditMode ? ($editPostData['featured_image'] ?? '') : ($_POST['featured_image'] ?? '')) ?>">
                 </div>
 
-                <div class="upload-slot method-file" id="file-mode">
-                    <label for="postImageFile" class="dropzone-area">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dropzone-icon">
+                <div class="upload-slot method-file hidden [&.active]:block" id="file-mode">
+                    <label for="postImageFile" class="dropzone-area group/dz flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-200 dark:border-white/14 rounded-[10px] bg-slate-50 dark:bg-slate-800/70 cursor-pointer transition-all duration-200 text-center hover:border-blue-600 dark:hover:border-indigo-400 hover:bg-blue-50 dark:hover:bg-indigo-500/15 [&.drag-over]:border-blue-600 dark:[&.drag-over]:border-indigo-400 [&.drag-over]:bg-blue-50 dark:[&.drag-over]:bg-indigo-500/15">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 stroke-slate-500 dark:stroke-slate-400 mb-2 transition-all duration-200 group-hover/dz:stroke-blue-600 dark:group-hover/dz:stroke-indigo-400">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="17 8 12 3 7 8"></polyline>
                             <line x1="12" y1="3" x2="12" y2="15"></line>
                         </svg>
-                        <span class="dropzone-text">Click to browse storage system assets</span>
-                        <span class="dropzone-hint">Supports production ready PNG, JPG, JPEG, or WebP layouts</span>
-                        <input type="file" id="postImageFile" name="featured_image_file" accept="image/*">
+                        <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Click to browse storage system assets</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Supports production ready PNG, JPG, JPEG, or WebP layouts</span>
+                        <input type="file" id="postImageFile" name="featured_image_file" accept="image/*" class="hidden">
                     </label>
-                    <div id="file-selected-name" class="file-name-indicator"></div>
+                    <div id="file-selected-name" class="text-[0.8rem] text-blue-600 dark:text-indigo-400 font-semibold mt-2 break-all"></div>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="postExcerpt">Brief Summary Narrative</label>
-                <input type="text" id="postExcerpt" name="excerpt" placeholder="Provide a short baseline overview description of the article." value="<?= htmlspecialchars($isEditMode ? ($editPostData['excerpt'] ?? '') : ($_POST['excerpt'] ?? '')) ?>">
+            <div class="flex flex-col gap-2">
+                <label for="postExcerpt" class="<?= $articleLabelClasses ?>">Brief Summary Narrative</label>
+                <input type="text" id="postExcerpt" name="excerpt" class="<?= $articleInputClasses ?>" placeholder="Provide a short baseline overview description of the article." value="<?= htmlspecialchars($isEditMode ? ($editPostData['excerpt'] ?? '') : ($_POST['excerpt'] ?? '')) ?>">
             </div>
 
-            <div class="form-group">
-                <label for="postContent">Article Body Content *</label>
-                <textarea id="postContent" name="content" rows="6" required placeholder="Provide the full descriptions of the article."><?= htmlspecialchars($isEditMode ? ($editPostData['content'] ?? '') : ($_POST['content'] ?? '')) ?></textarea>
+            <div class="flex flex-col gap-2">
+                <label for="postContent" class="<?= $articleLabelClasses ?>">Article Body Content *</label>
+                <textarea id="postContent" name="content" rows="6" class="<?= $articleInputClasses ?>" required placeholder="Provide the full descriptions of the article."><?= htmlspecialchars($isEditMode ? ($editPostData['content'] ?? '') : ($_POST['content'] ?? '')) ?></textarea>
             </div>
 
-            <div class="article-modal-footer">
-                <button type="button" class="modal-cancel-btn" id="modalCancelBtn">Cancel</button>
-                <button type="submit" class="modal-submit-btn"><?= $isEditMode ? 'Save Changes' : 'Publish Article' ?></button>
+            <div class="flex justify-end gap-3 pt-3 border-t border-slate-200 dark:border-white/10 max-[640px]:flex-col-reverse">
+                <button type="button" class="py-[0.625rem] px-4 border border-slate-200 dark:border-white/12 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 hover:bg-slate-100 dark:hover:bg-slate-700 max-[640px]:w-full" id="modalCancelBtn">Cancel</button>
+                <button type="submit" class="py-[0.625rem] px-5 border-0 bg-blue-600 dark:bg-indigo-500 text-white font-sans text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 hover:bg-blue-700 dark:hover:bg-indigo-400 max-[640px]:w-full"><?= $isEditMode ? 'Save Changes' : 'Publish Article' ?></button>
             </div>
         </form>
     </div>

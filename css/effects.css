@@ -649,10 +649,15 @@ body.dark [data-spotlight]::after {
     bottom: 4px;
     width: 4px;
     border-radius: 9999px;
-    background: linear-gradient(180deg, var(--accent-primary), var(--accent-amber));
+    background: linear-gradient(180deg, var(--accent-primary, #4f46e5), var(--accent-amber, #f59e0b));
     transform: scaleY(0);
     transform-origin: top;
     transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+html[data-theme="dark"] .latest-updates::before,
+body.dark .latest-updates::before {
+    background: linear-gradient(180deg, var(--accent-primary, #6366f1), var(--accent-amber, #fbbf24));
 }
 
 .latest-updates.is-revealed::before {
@@ -689,8 +694,14 @@ body.dark [data-spotlight]::after {
     height: 200px;
     flex-shrink: 0;
     overflow: hidden;
-    border-bottom: 1px solid var(--card-border);
-    background: var(--page-bg);
+    border-bottom: 1px solid var(--card-border, rgba(226, 232, 240, 0.8));
+    background: var(--page-bg, #f8fafc);
+}
+
+html[data-theme="dark"] .edtec-card-img-frame,
+body.dark .edtec-card-img-frame {
+    border-bottom-color: var(--card-border, rgba(255, 255, 255, 0.08));
+    background: var(--page-bg, #020617);
 }
 
 .edtec-card-img-frame .card-img {
@@ -728,11 +739,16 @@ body.dark [data-spotlight]::after {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-amber));
+    background: linear-gradient(90deg, var(--accent-primary, #4f46e5), var(--accent-amber, #f59e0b));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 3;
+}
+
+html[data-theme="dark"] .card::before,
+body.dark .card::before {
+    background: linear-gradient(90deg, var(--accent-primary, #6366f1), var(--accent-amber, #fbbf24));
 }
 
 .card:hover::before {

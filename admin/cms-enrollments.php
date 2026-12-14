@@ -1,125 +1,77 @@
-<style>
-    /* CMS ENROLLEES MANAGEMENT STYLES */
-    .enr-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
-    .enr-kpi-card { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
-    .enr-kpi-card span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
-    .enr-kpi-card strong { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); }
+<?php
+$enrInputClasses = "w-full py-[0.625rem] px-[0.875rem] border border-slate-200 dark:border-white/14 rounded-md font-sans text-sm text-slate-900 dark:text-slate-50 bg-white dark:bg-slate-950 box-border transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] focus:outline-none focus:border-blue-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)]";
+$enrLabelClasses = "text-sm font-semibold text-slate-900 dark:text-slate-50";
+$enrFilterBtnClasses = "enr-filter-btn py-[0.45rem] px-[0.9rem] border border-slate-200 dark:border-white/12 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-[0.82rem] font-semibold cursor-pointer transition-all duration-200 hover:border-blue-600 dark:hover:border-indigo-400 hover:text-blue-600 dark:hover:text-indigo-300 [&.active]:!bg-blue-600 dark:[&.active]:!bg-indigo-500 [&.active]:!text-white [&.active]:!border-blue-600 dark:[&.active]:!border-indigo-500";
+$enrActionBtnBase = "inline-flex items-center justify-center w-[34px] h-[34px] rounded-md border border-slate-200 dark:border-white/12 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer no-underline transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]";
+$enrStatusClasses = [
+    'pending' => 'bg-blue-50 dark:bg-indigo-500/15 text-blue-600 dark:text-indigo-300 border-indigo-600/25 dark:border-indigo-400/30',
+    'approved' => 'bg-emerald-500/14 text-emerald-600 dark:text-emerald-300 border-emerald-500/30',
+    'deferred' => 'bg-orange-600/14 text-orange-700 dark:text-orange-300 border-orange-600/30',
+];
+?>
 
-    .enr-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.15rem; }
-    .enr-toolbar .search-box { position: relative; display: flex; align-items: center; min-width: 260px; }
-    .enr-toolbar .search-box input { width: 100%; padding: 0.625rem 0.9rem 0.625rem 2.25rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.875rem; color: var(--text-dark); background: var(--bg-card); transition: var(--transition); }
-    .enr-toolbar .search-box input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16); }
-    .enr-toolbar .search-box .search-icon { position: absolute; left: 0.75rem; color: var(--text-muted); font-size: 1.125rem; pointer-events: none; }
-    #manage-enrollments .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
-    #manage-enrollments .section-header h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin: 0; }
-    #manage-enrollments .icon-btn.action-accent-btn { display: inline-flex; align-items: center; gap: 0.5rem; background-color: var(--primary-color); color: #ffffff; border: none; border-radius: var(--radius-sm); padding: 0.625rem 1.125rem; font-size: 0.875rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: var(--transition); box-shadow: var(--shadow-sm); }
-    #manage-enrollments .icon-btn.action-accent-btn:hover { background-color: var(--primary-hover); box-shadow: var(--shadow-md); transform: translateY(-1px); }
-    .enr-filter-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .enr-filter-btn { padding: 0.45rem 0.9rem; border: 1px solid var(--border-color); border-radius: 9999px; background: var(--bg-card); color: var(--text-medium); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
-    .enr-filter-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
-    .enr-filter-btn.active { background: var(--primary-color); color: #ffffff; border-color: var(--primary-color); }
-
-    .enr-status-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border: 1px solid transparent; }
-    .enr-status-pending { background: var(--primary-light); color: var(--primary-color); border-color: rgba(79, 70, 229, 0.25); }
-    .enr-status-approved { background: rgba(16, 185, 129, 0.14); color: #059669; border-color: rgba(16, 185, 129, 0.3); }
-    .enr-status-deferred { background: rgba(234, 88, 12, 0.14); color: #c2410c; border-color: rgba(234, 88, 12, 0.3); }
-    html[data-theme="dark"] .enr-status-pending { color: #a5b4fc; }
-    html[data-theme="dark"] .enr-status-approved { color: #6ee7b7; }
-    html[data-theme="dark"] .enr-status-deferred { color: #fdba74; }
-
-    .enr-approve-btn:hover { border-color: #10b981 !important; color: #059669 !important; background-color: rgba(16, 185, 129, 0.12) !important; }
-    .enr-defer-btn:hover { border-color: #f59e0b !important; color: #d97706 !important; background-color: rgba(245, 158, 11, 0.12) !important; }
-    .enr-view-btn:hover, .enr-receipt-btn:hover { border-color: var(--primary-color) !important; color: var(--primary-color) !important; background-color: var(--primary-light) !important; }
-    html[data-theme="dark"] .enr-approve-btn:hover { color: #6ee7b7 !important; }
-    html[data-theme="dark"] .enr-defer-btn:hover { color: #fcd34d !important; }
-    html[data-theme="dark"] .enr-view-btn:hover, html[data-theme="dark"] .enr-receipt-btn:hover { color: #a5b4fc !important; }
-
-    .enr-modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 99999; opacity: 0; visibility: hidden; transition: all 0.25s ease; }
-    .enr-modal-overlay.active { opacity: 1; visibility: visible; }
-    html[data-theme="dark"] .enr-modal-overlay { background: rgba(2, 6, 23, 0.78); }
-    .enr-modal-card { width: 100%; max-width: 720px; max-height: 90vh; background: var(--bg-card); color: var(--text-dark); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; transform: scale(0.96); transition: transform 0.25s ease; }
-    .enr-modal-overlay.active .enr-modal-card { transform: scale(1); }
-    .enr-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.15rem 1.5rem; border-bottom: 1px solid var(--border-color); }
-    .enr-modal-header h3 { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text-dark); }
-    .enr-modal-body { padding: 1.4rem 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.1rem; }
-
-    .enr-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; }
-    .enr-detail-item { padding: 0.7rem 0.85rem; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border-color); }
-    .enr-detail-item small { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.2rem; }
-    .enr-detail-item strong { font-size: 0.88rem; color: var(--text-dark); word-break: break-word; }
-
-    .enr-calc-preview { padding: 1rem 1.15rem; border-radius: 10px; background: var(--primary-light); border: 1px solid rgba(79, 70, 229, 0.25); display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem; }
-    .enr-calc-preview .enr-calc-total { font-size: 1.12rem; font-weight: 800; color: var(--primary-color); }
-    html[data-theme="dark"] .enr-calc-preview .enr-calc-total { color: #a5b4fc; }
-
-    .enr-req-list { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
-    .enr-req-opt { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border-color); font-size: 0.84rem; cursor: pointer; }
-    .enr-req-opt input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--primary-color); flex-shrink: 0; }
-    .enr-req-opt .enr-missing-tag { margin-left: auto; font-size: 0.7rem; font-weight: 700; color: #d97706; background: rgba(245, 158, 11, 0.14); padding: 0.15rem 0.45rem; border-radius: 9999px; white-space: nowrap; }
-</style>
-
-<section id="manage-enrollments" class="dashboard-section">
-    <div class="section-header">
-        <h2>Student Enrollment Applications</h2>
-        <a href="../enroll.php" target="_blank" class="icon-btn action-accent-btn" style="text-decoration:none;">
-            <span class="material-symbols-outlined" style="font-size:18px;">open_in_new</span>
-            <span class="text-btn">Open Enrollment Form</span>
+<section id="manage-enrollments" class="dashboard-section hidden opacity-0 translate-y-2.5 transition-[opacity,transform] duration-300 ease-in-out [&.active]:block [&.active]:opacity-100 [&.active]:translate-none [&.active]:animate-dash-reveal">
+    <div class="flex justify-between items-center mb-6 gap-4 flex-wrap max-[640px]:flex-col max-[640px]:items-stretch">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">Student Enrollment Applications</h2>
+        <a href="../enroll.php" target="_blank" class="inline-flex items-center gap-2 bg-blue-600 dark:bg-indigo-500 text-white border-0 rounded-md py-[0.625rem] px-[1.125rem] text-sm font-semibold cursor-pointer no-underline transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:bg-blue-700 dark:hover:bg-indigo-400 hover:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-1px_rgba(0,0,0,0.06)] hover:-translate-y-px max-[640px]:justify-center">
+            <span class="material-symbols-outlined !text-[18px]">open_in_new</span>
+            <span class="font-sans">Open Enrollment Form</span>
         </a>
     </div>
 
-    <div class="enr-kpi-grid">
-        <div class="enr-kpi-card">
-            <span>Total Applications</span>
-            <strong><?= (int) $enrollmentCounts['all'] ?></strong>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(175px,1fr))] gap-[0.9rem] mb-5">
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-white/10 rounded-[10px] py-[0.9rem] px-[1.1rem] flex flex-col gap-1">
+            <span class="text-xs font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Total Applications</span>
+            <strong class="text-2xl font-extrabold text-slate-900 dark:text-slate-50"><?= (int) $enrollmentCounts['all'] ?></strong>
         </div>
-        <div class="enr-kpi-card">
-            <span>Pending Review</span>
-            <strong style="color:var(--primary-color);"><?= (int) $enrollmentCounts['pending'] ?></strong>
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-white/10 rounded-[10px] py-[0.9rem] px-[1.1rem] flex flex-col gap-1">
+            <span class="text-xs font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Pending Review</span>
+            <strong class="text-2xl font-extrabold text-blue-600 dark:text-indigo-400"><?= (int) $enrollmentCounts['pending'] ?></strong>
         </div>
-        <div class="enr-kpi-card">
-            <span>Approved (Receipts Issued)</span>
-            <strong style="color:#10b981;"><?= (int) $enrollmentCounts['approved'] ?></strong>
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-white/10 rounded-[10px] py-[0.9rem] px-[1.1rem] flex flex-col gap-1">
+            <span class="text-xs font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Approved (Receipts Issued)</span>
+            <strong class="text-2xl font-extrabold text-emerald-500 dark:text-emerald-400"><?= (int) $enrollmentCounts['approved'] ?></strong>
         </div>
-        <div class="enr-kpi-card">
-            <span>Deferred</span>
-            <strong style="color:#f59e0b;"><?= (int) $enrollmentCounts['deferred'] ?></strong>
-        </div>
-    </div>
-
-    <div class="enr-toolbar">
-        <div class="enr-filter-pills" id="enrFilterPills">
-            <button type="button" class="enr-filter-btn active" data-status="all">All (<?= (int) $enrollmentCounts['all'] ?>)</button>
-            <button type="button" class="enr-filter-btn" data-status="pending">Pending (<?= (int) $enrollmentCounts['pending'] ?>)</button>
-            <button type="button" class="enr-filter-btn" data-status="approved">Approved (<?= (int) $enrollmentCounts['approved'] ?>)</button>
-            <button type="button" class="enr-filter-btn" data-status="deferred">Deferred (<?= (int) $enrollmentCounts['deferred'] ?>)</button>
-        </div>
-
-        <div class="search-box">
-            <span class="material-symbols-outlined search-icon">search</span>
-            <input type="text" id="enrSearchInput" placeholder="Search reference, student, course..." autocomplete="off">
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-white/10 rounded-[10px] py-[0.9rem] px-[1.1rem] flex flex-col gap-1">
+            <span class="text-xs font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">Deferred</span>
+            <strong class="text-2xl font-extrabold text-amber-500 dark:text-amber-400"><?= (int) $enrollmentCounts['deferred'] ?></strong>
         </div>
     </div>
 
-    <div class="cms-table-card">
-        <div class="cms-card-heading">Prospective Enrollees Directory</div>
-        <div class="table-responsive-wrapper">
-            <table class="cms-table" id="enrollmentsTable">
+    <div class="flex justify-between items-center flex-wrap gap-[0.85rem] mb-[1.15rem]">
+        <div class="flex flex-wrap gap-[0.45rem]" id="enrFilterPills">
+            <button type="button" class="<?= $enrFilterBtnClasses ?> active" data-status="all">All (<?= (int) $enrollmentCounts['all'] ?>)</button>
+            <button type="button" class="<?= $enrFilterBtnClasses ?>" data-status="pending">Pending (<?= (int) $enrollmentCounts['pending'] ?>)</button>
+            <button type="button" class="<?= $enrFilterBtnClasses ?>" data-status="approved">Approved (<?= (int) $enrollmentCounts['approved'] ?>)</button>
+            <button type="button" class="<?= $enrFilterBtnClasses ?>" data-status="deferred">Deferred (<?= (int) $enrollmentCounts['deferred'] ?>)</button>
+        </div>
+
+        <div class="relative flex items-center min-w-[260px] max-[640px]:w-full max-[640px]:min-w-0">
+            <span class="material-symbols-outlined absolute left-3 text-slate-500 dark:text-slate-400 !text-[18px] pointer-events-none">search</span>
+            <input type="text" id="enrSearchInput" placeholder="Search reference, student, course..." autocomplete="off" class="w-full py-[0.625rem] pr-[0.9rem] pl-9 border border-slate-200 dark:border-white/14 rounded-md font-sans text-sm text-slate-900 dark:text-slate-50 bg-white dark:bg-slate-900 transition-all duration-200 focus:outline-none focus:border-blue-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(79,70,229,0.16)]">
+        </div>
+    </div>
+
+    <div class="font-sans bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-[10px] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] overflow-hidden">
+        <div class="py-4 px-5 font-semibold text-[0.95rem] text-slate-900 dark:text-slate-50 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800">Prospective Enrollees Directory</div>
+        <div class="w-full overflow-x-auto [-webkit-overflow-scrolling:touch]">
+            <table class="w-full border-collapse text-left text-sm" id="enrollmentsTable">
                 <thead>
-                    <tr>
-                        <th>Reference / Receipt</th>
-                        <th>Student Name</th>
-                        <th>Course Applied</th>
-                        <th>Contact</th>
-                        <th>Submitted</th>
-                        <th>Status</th>
-                        <th style="text-align:center;">Actions</th>
+                    <tr class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-white/10">
+                        <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Reference / Receipt</th>
+                        <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Student Name</th>
+                        <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Course Applied</th>
+                        <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Contact</th>
+                        <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Submitted</th>
+                        <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap">Status</th>
+                        <th class="py-[0.875rem] px-4 font-semibold text-slate-600 dark:text-slate-300 uppercase text-xs tracking-[0.05em] whitespace-nowrap text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($enrollmentsList)): ?>
                         <tr class="enr-static-empty">
-                            <td colspan="7" style="text-align:center;color:var(--text-muted);padding:40px 20px;">
-                                <span class="material-symbols-outlined" style="font-size:46px;opacity:0.5;display:block;margin-bottom:8px;">how_to_reg</span>
+                            <td colspan="7" class="text-center text-slate-500 dark:text-slate-400 py-10 px-5">
+                                <span class="material-symbols-outlined !text-[46px] opacity-50 !block mb-2">how_to_reg</span>
                                 No student enrollment applications have been submitted yet.
                             </td>
                         </tr>
@@ -128,6 +80,7 @@
                             $fullName = edtec_format_full_name($enr);
                             $fullAddress = edtec_format_full_address($enr);
                             $st = (string) ($enr['status'] ?? 'pending');
+                            $statusPillClass = $enrStatusClasses[$st] ?? $enrStatusClasses['pending'];
                             $typeLabel = edtec_applicant_type_label((string) ($enr['applicant_type'] ?? 'freshman'));
                             $submittedReqs = json_decode((string) ($enr['submitted_requirements'] ?? '[]'), true);
                             if (!is_array($submittedReqs)) $submittedReqs = [];
@@ -176,54 +129,54 @@
                                 'created_at'             => !empty($enr['created_at']) ? date('M d, Y h:i A', strtotime((string) $enr['created_at'])) : '',
                             ], JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
                         ?>
-                            <tr class="enr-row" data-status="<?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>" data-payload="<?= $payloadJson ?>">
-                                <td>
-                                    <strong style="color:var(--text-dark);"><?= htmlspecialchars((string) $enr['reference_no'], ENT_QUOTES, 'UTF-8') ?></strong>
+                            <tr class="enr-row transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/60 [&:not(:last-child)>td]:border-b [&:not(:last-child)>td]:border-slate-200 dark:[&:not(:last-child)>td]:border-white/10" data-status="<?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>" data-payload="<?= $payloadJson ?>">
+                                <td class="p-4 align-middle">
+                                    <strong class="text-slate-900 dark:text-slate-50 font-semibold"><?= htmlspecialchars((string) $enr['reference_no'], ENT_QUOTES, 'UTF-8') ?></strong>
                                     <?php if (!empty($enr['receipt_no'])): ?>
-                                        <div style="font-size:0.76rem;color:#10b981;font-weight:700;">Receipt: <?= htmlspecialchars((string) $enr['receipt_no'], ENT_QUOTES, 'UTF-8') ?></div>
+                                        <div class="text-[0.76rem] text-emerald-500 dark:text-emerald-400 font-bold">Receipt: <?= htmlspecialchars((string) $enr['receipt_no'], ENT_QUOTES, 'UTF-8') ?></div>
                                     <?php endif; ?>
                                 </td>
-                                <td>
-                                    <div style="font-weight:600;color:var(--text-dark);"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></div>
-                                    <div style="font-size:0.78rem;color:var(--text-muted);"><?= htmlspecialchars($typeLabel, ENT_QUOTES, 'UTF-8') ?></div>
+                                <td class="p-4 align-middle">
+                                    <div class="font-semibold text-slate-900 dark:text-slate-50"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></div>
+                                    <div class="text-[0.78rem] text-slate-500 dark:text-slate-400"><?= htmlspecialchars($typeLabel, ENT_QUOTES, 'UTF-8') ?></div>
                                 </td>
-                                <td>
-                                    <div style="font-weight:600;color:var(--text-dark);"><?= htmlspecialchars((string) $enr['course_name'], ENT_QUOTES, 'UTF-8') ?></div>
-                                    <div style="font-size:0.78rem;color:var(--text-muted);"><?= htmlspecialchars((string) $enr['program_category'], ENT_QUOTES, 'UTF-8') ?></div>
+                                <td class="p-4 align-middle">
+                                    <div class="font-semibold text-slate-900 dark:text-slate-50"><?= htmlspecialchars((string) $enr['course_name'], ENT_QUOTES, 'UTF-8') ?></div>
+                                    <div class="text-[0.78rem] text-slate-500 dark:text-slate-400"><?= htmlspecialchars((string) $enr['program_category'], ENT_QUOTES, 'UTF-8') ?></div>
                                 </td>
-                                <td>
-                                    <div style="font-size:0.84rem;color:var(--text-medium);"><?= htmlspecialchars((string) $enr['email'], ENT_QUOTES, 'UTF-8') ?></div>
-                                    <div style="font-size:0.78rem;color:var(--text-muted);"><?= htmlspecialchars((string) $enr['contact_number'], ENT_QUOTES, 'UTF-8') ?></div>
+                                <td class="p-4 align-middle">
+                                    <div class="text-[0.84rem] text-slate-600 dark:text-slate-300"><?= htmlspecialchars((string) $enr['email'], ENT_QUOTES, 'UTF-8') ?></div>
+                                    <div class="text-[0.78rem] text-slate-500 dark:text-slate-400"><?= htmlspecialchars((string) $enr['contact_number'], ENT_QUOTES, 'UTF-8') ?></div>
                                 </td>
-                                <td style="font-size:0.82rem;color:var(--text-muted);">
+                                <td class="p-4 text-[0.82rem] text-slate-500 dark:text-slate-400 align-middle">
                                     <?= !empty($enr['created_at']) ? date('M d, Y', strtotime((string) $enr['created_at'])) : '' ?>
                                 </td>
-                                <td>
-                                    <span class="enr-status-pill enr-status-<?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>">
+                                <td class="p-4 align-middle">
+                                    <span class="inline-flex items-center gap-[0.3rem] py-1 px-[0.65rem] rounded-full text-xs font-bold uppercase tracking-[0.04em] border <?= $statusPillClass ?>">
                                         <?= htmlspecialchars(ucfirst($st), ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                 </td>
-                                <td>
-                                    <div class="action-container" style="justify-content:center;">
-                                        <button type="button" class="action-ui-btn enr-view-btn" title="View Complete Details" aria-label="View Details">
-                                            <span class="material-symbols-outlined">visibility</span>
+                                <td class="p-4 align-middle">
+                                    <div class="flex items-center justify-center gap-2">
+                                        <button type="button" class="enr-view-btn <?= $enrActionBtnBase ?> hover:!border-blue-600 dark:hover:!border-indigo-400 hover:!text-blue-600 dark:hover:!text-indigo-300 hover:!bg-blue-50 dark:hover:!bg-indigo-500/16" title="View Complete Details" aria-label="View Details">
+                                            <span class="material-symbols-outlined !text-[18px]">visibility</span>
                                         </button>
-                                        <button type="button" class="action-ui-btn enr-approve-btn" title="Approve &amp; Issue Registrar Receipt" aria-label="Approve Enrollee">
-                                            <span class="material-symbols-outlined">check_circle</span>
+                                        <button type="button" class="enr-approve-btn <?= $enrActionBtnBase ?> hover:!border-emerald-500 hover:!text-emerald-600 dark:hover:!text-emerald-300 hover:!bg-emerald-500/12" title="Approve &amp; Issue Registrar Receipt" aria-label="Approve Enrollee">
+                                            <span class="material-symbols-outlined !text-[18px]">check_circle</span>
                                         </button>
-                                        <button type="button" class="action-ui-btn enr-defer-btn" title="Defer &amp; Request Missing Requirements" aria-label="Defer Enrollee">
-                                            <span class="material-symbols-outlined">assignment_late</span>
+                                        <button type="button" class="enr-defer-btn <?= $enrActionBtnBase ?> hover:!border-amber-500 hover:!text-amber-600 dark:hover:!text-amber-300 hover:!bg-amber-500/12" title="Defer &amp; Request Missing Requirements" aria-label="Defer Enrollee">
+                                            <span class="material-symbols-outlined !text-[18px]">assignment_late</span>
                                         </button>
                                         <?php if ($st === 'approved'): ?>
-                                            <a href="../enroll-status.php?ref=<?= urlencode((string) $enr['reference_no']) ?>" target="_blank" class="action-ui-btn enr-receipt-btn" title="Open Printable Official Receipt" aria-label="View Official Receipt">
-                                                <span class="material-symbols-outlined">receipt_long</span>
+                                            <a href="../enroll-status.php?ref=<?= urlencode((string) $enr['reference_no']) ?>" target="_blank" class="enr-receipt-btn <?= $enrActionBtnBase ?> hover:!border-blue-600 dark:hover:!border-indigo-400 hover:!text-blue-600 dark:hover:!text-indigo-300 hover:!bg-blue-50 dark:hover:!bg-indigo-500/16" title="Open Printable Official Receipt" aria-label="View Official Receipt">
+                                                <span class="material-symbols-outlined !text-[18px]">receipt_long</span>
                                             </a>
                                         <?php endif; ?>
-                                        <form action="dashboard.php?tab=manage-enrollments" method="POST" style="display:inline;" onsubmit="return confirm('Delete this enrollment application permanently?');">
+                                        <form action="dashboard.php?tab=manage-enrollments" method="POST" class="inline" onsubmit="return confirm('Delete this enrollment application permanently?');">
                                             <input type="hidden" name="action" value="delete_enrollment_cms">
                                             <input type="hidden" name="enrollment_id" value="<?= (int) $enr['id'] ?>">
-                                            <button type="submit" class="action-ui-btn delete-trigger-btn" title="Delete Application" aria-label="Delete Application">
-                                                <span class="material-symbols-outlined">delete</span>
+                                            <button type="submit" class="<?= $enrActionBtnBase ?> hover:border-red-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/16 dark:hover:text-red-300 dark:hover:border-red-500/35" title="Delete Application" aria-label="Delete Application">
+                                                <span class="material-symbols-outlined !text-[18px]">delete</span>
                                             </button>
                                         </form>
                                     </div>
@@ -238,101 +191,101 @@
 </section>
 
 <!-- View Full Student Details Modal -->
-<div class="enr-modal-overlay" id="enrViewModal">
-    <div class="enr-modal-card">
-        <div class="enr-modal-header">
-            <h3 id="enrViewTitle">Applicant Full Details</h3>
-            <button type="button" class="user-modal-close-btn" id="enrViewCloseBtn" aria-label="Close Modal">
+<div class="enr-modal-overlay group/enrmodal fixed inset-0 bg-slate-900/55 dark:bg-slate-950/78 backdrop-blur-[5px] flex items-center justify-center p-4 z-[99999] opacity-0 invisible [&.active]:opacity-100 [&.active]:visible transition-all duration-250 ease-in-out" id="enrViewModal">
+    <div class="w-full max-w-[720px] max-h-[90vh] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-white/10 rounded-2xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] flex flex-col overflow-hidden scale-[0.96] group-[.active]/enrmodal:scale-100 transition-transform duration-250 ease-in-out">
+        <div class="flex justify-between items-center py-[1.15rem] px-6 border-b border-slate-200 dark:border-white/10">
+            <h3 id="enrViewTitle" class="m-0 text-[1.1rem] font-bold text-slate-900 dark:text-slate-50">Applicant Full Details</h3>
+            <button type="button" class="bg-transparent border-0 text-slate-500 dark:text-slate-400 cursor-pointer p-1 rounded-md flex items-center justify-center transition-all duration-200 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800" id="enrViewCloseBtn" aria-label="Close Modal">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <div class="enr-modal-body" id="enrViewBody"></div>
+        <div class="py-[1.4rem] px-6 overflow-y-auto flex flex-col gap-[1.1rem] [&_.enr-detail-grid]:grid [&_.enr-detail-grid]:grid-cols-[repeat(auto-fit,minmax(210px,1fr))] [&_.enr-detail-grid]:gap-3 [&_.enr-detail-item]:py-[0.7rem] [&_.enr-detail-item]:px-[0.85rem] [&_.enr-detail-item]:rounded-lg [&_.enr-detail-item]:bg-slate-50 dark:[&_.enr-detail-item]:bg-slate-800/80 [&_.enr-detail-item]:border [&_.enr-detail-item]:border-slate-200 dark:[&_.enr-detail-item]:border-white/10 [&_.enr-detail-item_small]:block [&_.enr-detail-item_small]:text-[0.7rem] [&_.enr-detail-item_small]:font-bold [&_.enr-detail-item_small]:uppercase [&_.enr-detail-item_small]:tracking-[0.05em] [&_.enr-detail-item_small]:text-slate-500 dark:[&_.enr-detail-item_small]:text-slate-400 [&_.enr-detail-item_small]:mb-[0.2rem] [&_.enr-detail-item_strong]:text-[0.88rem] [&_.enr-detail-item_strong]:text-slate-900 dark:[&_.enr-detail-item_strong]:text-slate-50 [&_.enr-detail-item_strong]:break-words" id="enrViewBody"></div>
     </div>
 </div>
 
 <!-- Approve & Generate Over-the-Counter Registrar Receipt Modal -->
-<div class="enr-modal-overlay" id="enrApproveModal">
-    <div class="enr-modal-card" style="max-width: 580px;">
-        <div class="enr-modal-header">
-            <h3>Approve Enrollment &amp; Generate Receipt</h3>
-            <button type="button" class="user-modal-close-btn" id="enrApproveCloseBtn" aria-label="Close Modal">
+<div class="enr-modal-overlay group/enrmodal fixed inset-0 bg-slate-900/55 dark:bg-slate-950/78 backdrop-blur-[5px] flex items-center justify-center p-4 z-[99999] opacity-0 invisible [&.active]:opacity-100 [&.active]:visible transition-all duration-250 ease-in-out" id="enrApproveModal">
+    <div class="w-full max-w-[580px] max-h-[90vh] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-white/10 rounded-2xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] flex flex-col overflow-hidden scale-[0.96] group-[.active]/enrmodal:scale-100 transition-transform duration-250 ease-in-out">
+        <div class="flex justify-between items-center py-[1.15rem] px-6 border-b border-slate-200 dark:border-white/10">
+            <h3 class="m-0 text-[1.1rem] font-bold text-slate-900 dark:text-slate-50">Approve Enrollment &amp; Generate Receipt</h3>
+            <button type="button" class="bg-transparent border-0 text-slate-500 dark:text-slate-400 cursor-pointer p-1 rounded-md flex items-center justify-center transition-all duration-200 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800" id="enrApproveCloseBtn" aria-label="Close Modal">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form action="dashboard.php?tab=manage-enrollments" method="POST" class="enr-modal-body" id="enrApproveForm">
+        <form action="dashboard.php?tab=manage-enrollments" method="POST" class="py-[1.4rem] px-6 overflow-y-auto flex flex-col gap-[1.1rem]" id="enrApproveForm">
             <input type="hidden" name="action" value="approve_enrollment_cms">
             <input type="hidden" name="enrollment_id" id="approveEnrollmentId" value="">
 
-            <div class="enr-detail-item">
-                <small>Approving Student &amp; Course</small>
-                <strong id="approveStudentSummary">-</strong>
+            <div class="py-[0.7rem] px-[0.85rem] rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10">
+                <small class="block text-[0.7rem] font-bold uppercase tracking-[0.05em] text-slate-500 dark:text-slate-400 mb-[0.2rem]">Approving Student &amp; Course</small>
+                <strong id="approveStudentSummary" class="text-[0.88rem] text-slate-900 dark:text-slate-50 break-words">-</strong>
             </div>
 
-            <div class="form-row-2col">
-                <div class="form-group">
-                    <label for="approveUnits">Assessed Units</label>
-                    <input type="number" step="0.5" min="0" id="approveUnits" name="total_units" value="18" required>
+            <div class="grid grid-cols-2 gap-4 max-[640px]:grid-cols-1">
+                <div class="flex flex-col gap-2">
+                    <label for="approveUnits" class="<?= $enrLabelClasses ?>">Assessed Units</label>
+                    <input type="number" step="0.5" min="0" id="approveUnits" name="total_units" value="18" class="<?= $enrInputClasses ?>" required>
                 </div>
-                <div class="form-group">
-                    <label for="approvePerUnit">Tuition Rate / Unit (PHP)</label>
-                    <input type="number" step="0.01" min="0" id="approvePerUnit" name="tuition_per_unit" value="150.00" required>
+                <div class="flex flex-col gap-2">
+                    <label for="approvePerUnit" class="<?= $enrLabelClasses ?>">Tuition Rate / Unit (PHP)</label>
+                    <input type="number" step="0.01" min="0" id="approvePerUnit" name="tuition_per_unit" value="150.00" class="<?= $enrInputClasses ?>" required>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="approveMiscFee">Miscellaneous Fee (PHP)</label>
-                <input type="number" step="0.01" min="0" id="approveMiscFee" name="misc_fee" value="1200.00" required>
+            <div class="flex flex-col gap-2">
+                <label for="approveMiscFee" class="<?= $enrLabelClasses ?>">Miscellaneous Fee (PHP)</label>
+                <input type="number" step="0.01" min="0" id="approveMiscFee" name="misc_fee" value="1200.00" class="<?= $enrInputClasses ?>" required>
             </div>
 
-            <div class="enr-calc-preview">
-                <div class="enr-calc-total">Total Assessed Payable: PHP <span id="approveTotalPreview">3,900.00</span></div>
-                <div id="approveBreakdownPreview" style="color:var(--text-medium);">Prelim (20%): PHP 780.00 &bull; Midterm (20%): PHP 780.00 &bull; Final (20%): PHP 780.00 &bull; Post Assessment (40%): PHP 1,560.00</div>
+            <div class="py-4 px-[1.15rem] rounded-[10px] bg-blue-50 dark:bg-indigo-500/12 border border-indigo-600/25 dark:border-indigo-400/30 flex flex-col gap-[0.35rem] text-[0.88rem]">
+                <div class="text-[1.12rem] font-extrabold text-blue-600 dark:text-indigo-300">Total Assessed Payable: PHP <span id="approveTotalPreview">3,900.00</span></div>
+                <div id="approveBreakdownPreview" class="text-slate-600 dark:text-slate-300">Prelim (20%): PHP 780.00 &bull; Midterm (20%): PHP 780.00 &bull; Final (20%): PHP 780.00 &bull; Post Assessment (40%): PHP 1,560.00</div>
             </div>
 
-            <div class="form-group">
-                <label for="approvePaymentInstructions">Registrar Over-the-Counter Payment Instructions</label>
-                <textarea id="approvePaymentInstructions" name="payment_instructions" rows="3" required>Please settle your assessed enrollment fees over the counter at the Office of the Registrar. Present this Official Receipt / Reference Number upon payment.</textarea>
+            <div class="flex flex-col gap-2">
+                <label for="approvePaymentInstructions" class="<?= $enrLabelClasses ?>">Registrar Over-the-Counter Payment Instructions</label>
+                <textarea id="approvePaymentInstructions" name="payment_instructions" rows="3" class="<?= $enrInputClasses ?>" required>Please settle your assessed enrollment fees over the counter at the Office of the Registrar. Present this Official Receipt / Reference Number upon payment.</textarea>
             </div>
 
-            <div class="user-modal-footer">
-                <button type="button" class="modal-cancel-btn" id="enrApproveCancelBtn">Cancel</button>
-                <button type="submit" class="modal-submit-btn" style="background:#10b981;">Approve &amp; Issue Receipt</button>
+            <div class="flex justify-end gap-3 pt-3 border-t border-slate-200 dark:border-white/10 max-[640px]:flex-col-reverse">
+                <button type="button" class="py-[0.625rem] px-4 border border-slate-200 dark:border-white/12 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 hover:bg-slate-100 dark:hover:bg-slate-700 max-[640px]:w-full" id="enrApproveCancelBtn">Cancel</button>
+                <button type="submit" class="py-[0.625rem] px-5 border-0 bg-emerald-500 text-white font-sans text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 hover:bg-emerald-600 max-[640px]:w-full">Approve &amp; Issue Receipt</button>
             </div>
         </form>
     </div>
 </div>
 
 <!-- Defer & Inform Student of Missing Requirements Modal -->
-<div class="enr-modal-overlay" id="enrDeferModal">
-    <div class="enr-modal-card" style="max-width: 600px;">
-        <div class="enr-modal-header">
-            <h3>Defer Enrollment — Specify Required Details</h3>
-            <button type="button" class="user-modal-close-btn" id="enrDeferCloseBtn" aria-label="Close Modal">
+<div class="enr-modal-overlay group/enrmodal fixed inset-0 bg-slate-900/55 dark:bg-slate-950/78 backdrop-blur-[5px] flex items-center justify-center p-4 z-[99999] opacity-0 invisible [&.active]:opacity-100 [&.active]:visible transition-all duration-250 ease-in-out" id="enrDeferModal">
+    <div class="w-full max-w-[600px] max-h-[90vh] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-white/10 rounded-2xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] flex flex-col overflow-hidden scale-[0.96] group-[.active]/enrmodal:scale-100 transition-transform duration-250 ease-in-out">
+        <div class="flex justify-between items-center py-[1.15rem] px-6 border-b border-slate-200 dark:border-white/10">
+            <h3 class="m-0 text-[1.1rem] font-bold text-slate-900 dark:text-slate-50">Defer Enrollment — Specify Required Details</h3>
+            <button type="button" class="bg-transparent border-0 text-slate-500 dark:text-slate-400 cursor-pointer p-1 rounded-md flex items-center justify-center transition-all duration-200 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800" id="enrDeferCloseBtn" aria-label="Close Modal">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form action="dashboard.php?tab=manage-enrollments" method="POST" class="enr-modal-body" id="enrDeferForm">
+        <form action="dashboard.php?tab=manage-enrollments" method="POST" class="py-[1.4rem] px-6 overflow-y-auto flex flex-col gap-[1.1rem]" id="enrDeferForm">
             <input type="hidden" name="action" value="defer_enrollment_cms">
             <input type="hidden" name="enrollment_id" id="deferEnrollmentId" value="">
 
-            <div class="enr-detail-item">
-                <small>Deferring Applicant</small>
-                <strong id="deferStudentSummary">-</strong>
+            <div class="py-[0.7rem] px-[0.85rem] rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10">
+                <small class="block text-[0.7rem] font-bold uppercase tracking-[0.05em] text-slate-500 dark:text-slate-400 mb-[0.2rem]">Deferring Applicant</small>
+                <strong id="deferStudentSummary" class="text-[0.88rem] text-slate-900 dark:text-slate-50 break-words">-</strong>
             </div>
 
-            <div class="form-group">
-                <label>Select Missing / Required Requirements to Inform Student</label>
-                <div class="enr-req-list" id="deferReqList"></div>
+            <div class="flex flex-col gap-2">
+                <label class="<?= $enrLabelClasses ?>">Select Missing / Required Requirements to Inform Student</label>
+                <div class="grid grid-cols-1 gap-2 [&_.enr-req-opt]:flex [&_.enr-req-opt]:items-start [&_.enr-req-opt]:gap-[0.6rem] [&_.enr-req-opt]:py-[0.6rem] [&_.enr-req-opt]:px-3 [&_.enr-req-opt]:rounded-lg [&_.enr-req-opt]:bg-slate-50 dark:[&_.enr-req-opt]:bg-slate-800/80 [&_.enr-req-opt]:border [&_.enr-req-opt]:border-slate-200 dark:[&_.enr-req-opt]:border-white/10 [&_.enr-req-opt]:text-[0.84rem] [&_.enr-req-opt]:text-slate-800 dark:[&_.enr-req-opt]:text-slate-200 [&_.enr-req-opt]:cursor-pointer [&_.enr-req-opt_input]:w-4 [&_.enr-req-opt_input]:h-4 [&_.enr-req-opt_input]:mt-0.5 [&_.enr-req-opt_input]:accent-blue-600 dark:[&_.enr-req-opt_input]:accent-indigo-500 [&_.enr-req-opt_input]:shrink-0 [&_.enr-missing-tag]:ml-auto [&_.enr-missing-tag]:text-[0.7rem] [&_.enr-missing-tag]:font-bold [&_.enr-missing-tag]:text-amber-600 dark:[&_.enr-missing-tag]:text-amber-300 [&_.enr-missing-tag]:bg-amber-500/14 [&_.enr-missing-tag]:py-[0.15rem] [&_.enr-missing-tag]:px-[0.45rem] [&_.enr-missing-tag]:rounded-full [&_.enr-missing-tag]:whitespace-nowrap" id="deferReqList"></div>
             </div>
 
-            <div class="form-group">
-                <label for="deferReasonInput">Registrar Remarks / Details Student Must Provide <span style="color:#ef4444;">*</span></label>
-                <textarea id="deferReasonInput" name="deferral_reason" rows="3" required placeholder="Specify exact details or missing documents the student needs to provide..."></textarea>
+            <div class="flex flex-col gap-2">
+                <label for="deferReasonInput" class="<?= $enrLabelClasses ?>">Registrar Remarks / Details Student Must Provide <span class="text-red-500">*</span></label>
+                <textarea id="deferReasonInput" name="deferral_reason" rows="3" class="<?= $enrInputClasses ?>" required placeholder="Specify exact details or missing documents the student needs to provide..."></textarea>
             </div>
 
-            <div class="user-modal-footer">
-                <button type="button" class="modal-cancel-btn" id="enrDeferCancelBtn">Cancel</button>
-                <button type="submit" class="modal-submit-btn" style="background:#ea580c;">Confirm Deferral &amp; Notify</button>
+            <div class="flex justify-end gap-3 pt-3 border-t border-slate-200 dark:border-white/10 max-[640px]:flex-col-reverse">
+                <button type="button" class="py-[0.625rem] px-4 border border-slate-200 dark:border-white/12 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 hover:bg-slate-100 dark:hover:bg-slate-700 max-[640px]:w-full" id="enrDeferCancelBtn">Cancel</button>
+                <button type="submit" class="py-[0.625rem] px-5 border-0 bg-orange-600 text-white font-sans text-sm font-semibold rounded-md cursor-pointer transition-all duration-200 hover:bg-orange-700 max-[640px]:w-full">Confirm Deferral &amp; Notify</button>
             </div>
         </form>
     </div>
@@ -437,11 +390,11 @@
                 if (!bodyEl) return;
 
                 const reqHtml = Array.isArray(d.submitted_requirements) && d.submitted_requirements.length
-                    ? `<ul style="margin:0.35rem 0 0 1.2rem;padding:0;">${d.submitted_requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>`
+                    ? `<ul class="mt-[0.35rem] mb-0 ml-5 p-0 list-disc">${d.submitted_requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>`
                     : '<span>None checked by applicant</span>';
 
                 const docHtml = d.supporting_document
-                    ? `<a href="../${escapeHtml(d.supporting_document)}" target="_blank" style="color:var(--primary-color);font-weight:700;">Open Uploaded Document</a>`
+                    ? `<a href="../${escapeHtml(d.supporting_document)}" target="_blank" class="text-blue-600 dark:text-indigo-400 font-bold hover:underline">Open Uploaded Document</a>`
                     : '<span>No file uploaded</span>';
 
                 bodyEl.innerHTML = `
@@ -458,7 +411,7 @@
                     </div>
                     <div class="enr-detail-item"><small>Declared Ready Requirements</small>${reqHtml}</div>
                     ${d.student_notes ? `<div class="enr-detail-item"><small>Student Notes</small><strong>${escapeHtml(d.student_notes)}</strong></div>` : ''}
-                    ${d.status === 'approved' && d.receipt_no ? `<div class="enr-detail-item"><small>Approved Receipt (${escapeHtml(d.receipt_no)})</small><strong>Total Assessed: PHP ${Number(d.total_amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} — <a href="../enroll-status.php?ref=${encodeURIComponent(d.reference_no)}" target="_blank" style="color:var(--primary-color);">Print Official Receipt</a></strong></div>` : ''}
+                    ${d.status === 'approved' && d.receipt_no ? `<div class="enr-detail-item"><small>Approved Receipt (${escapeHtml(d.receipt_no)})</small><strong>Total Assessed: PHP ${Number(d.total_amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} — <a href="../enroll-status.php?ref=${encodeURIComponent(d.reference_no)}" target="_blank" class="text-blue-600 dark:text-indigo-400 hover:underline">Print Official Receipt</a></strong></div>` : ''}
                     ${d.status === 'deferred' && d.deferral_reason ? `<div class="enr-detail-item"><small>Deferral Notice</small><strong>${escapeHtml(d.deferral_reason)}</strong></div>` : ''}
                 `;
                 viewModal.open();

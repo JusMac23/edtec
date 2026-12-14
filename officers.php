@@ -74,7 +74,7 @@ if ($pdo_conn) {
             document.documentElement.classList.add('edtec-js', 'edtec-entering');
         })();
     </script>
-    <link rel="stylesheet" href="./css/effects.css">
+    <link rel="stylesheet" href="./public/assets/css/tailwind-site.css">
     <script src="./js/effects.js" defer></script>
 
     <style>
