@@ -55,7 +55,7 @@ try {
             document.documentElement.classList.add('edtec-js', 'edtec-entering');
         })();
     </script>
-    <link rel="stylesheet" href="./public/assets/css/tailwind-site.css">
+    <link rel="stylesheet" href="./public/assets/css/tailwind-site.css?v=<?= @filemtime(__DIR__ . '/public/assets/css/tailwind-site.css') ?: '1' ?>">
     <script src="./js/effects.js" defer></script>
 </head>
 <body class="m-0 min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans transition-colors duration-300 ease-in-out [&.modal-open]:overflow-hidden">
@@ -76,35 +76,56 @@ try {
         <?php unset($_SESSION['flash_error']); ?>
     <?php endif; ?>
 
-    <section class="hero-container w-full pt-9 px-6 pb-11 box-border bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200/80 dark:border-white/8 text-center">
-        <div class="hero max-w-[1200px] mx-auto">
-            <div class="carousel-wrapper relative max-w-[1150px] mx-auto rounded-2xl overflow-hidden shadow-[0_20px_25px_-5px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.6)] border border-slate-200/80 dark:border-white/8 bg-white dark:bg-slate-900">
-                <?php if (!empty($posts) && is_array($posts) && count(array_slice($posts, 0, 3)) > 1): ?>
-                    <button class="absolute top-1/2 -translate-y-1/2 left-4 bg-slate-900/60 text-white border border-white/20 rounded-full w-11 h-11 flex items-center justify-center cursor-pointer z-10 backdrop-blur-[4px] transition-all duration-200 ease-in-out hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:border-indigo-600 dark:hover:border-indigo-500 hover:scale-110" id="prevBtn" aria-label="Previous Slide">
+    <?php
+        $carouselPosts = (!empty($posts) && is_array($posts)) ? array_slice($posts, 0, 3) : [];
+        $carouselSlides = [];
+        foreach ($carouselPosts as $post) {
+            $imgPath = trim((string) ($post['featured_image'] ?? ''));
+            if (strpos($imgPath, './') === 0) {
+                $imgPath = substr($imgPath, 2);
+            }
+            $isRemoteUrl = (bool) preg_match('#^https?://#i', $imgPath);
+            $finalSrc = ($imgPath !== '' && ($isRemoteUrl || file_exists($imgPath)))
+                ? htmlspecialchars($imgPath, ENT_QUOTES, 'UTF-8')
+                : 'https://picsum.photos/seed/' . urlencode($post['slug'] ?? 'default') . '/1200/500';
+            $carouselSlides[] = [
+                'post' => $post,
+                'src'  => $finalSrc,
+            ];
+        }
+    ?>
+
+    <section class="hero-container relative overflow-hidden w-full p-0 box-border bg-slate-900 dark:bg-slate-950 border-b border-slate-200/80 dark:border-white/8 text-center">
+        <?php if (!empty($carouselSlides)): ?>
+            <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden" id="heroCarouselBackdrop" aria-hidden="true">
+                <?php foreach ($carouselSlides as $index => $slide): ?>
+                    <img src="<?= $slide['src'] ?>" alt="" class="hero-backdrop-img absolute inset-0 w-full h-full object-cover scale-105 blur-xs opacity-0 [&.active]:opacity-100 transition-opacity duration-700 ease-in-out <?= $index === 0 ? 'active' : '' ?>">
+                <?php endforeach; ?>
+                <div class="absolute inset-0 bg-slate-900/12 dark:bg-slate-950/30"></div>
+            </div>
+        <?php endif; ?>
+
+        <div class="hero relative z-[2] max-w-7xl w-full mx-auto px-6 box-border">
+            <div class="carousel-wrapper relative w-full overflow-hidden !shadow-none bg-transparent">
+                <?php if (count($carouselSlides) > 1): ?>
+                    <button class="absolute top-1/2 -translate-y-1/2 left-2 bg-slate-900/65 text-white border border-white/25 rounded-full w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center cursor-pointer z-10 backdrop-blur-[4px] transition-all duration-200 ease-in-out hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:border-indigo-600 dark:hover:border-indigo-500 hover:scale-110" id="prevBtn" aria-label="Previous Slide">
                         <span class="material-symbols-outlined">arrow_back_ios_new</span>
                     </button>
-                    <button class="absolute top-1/2 -translate-y-1/2 right-4 bg-slate-900/60 text-white border border-white/20 rounded-full w-11 h-11 flex items-center justify-center cursor-pointer z-10 backdrop-blur-[4px] transition-all duration-200 ease-in-out hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:border-indigo-600 dark:hover:border-indigo-500 hover:scale-110" id="nextBtn" aria-label="Next Slide">
+                    <button class="absolute top-1/2 -translate-y-1/2 right-2 bg-slate-900/65 text-white border border-white/25 rounded-full w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center cursor-pointer z-10 backdrop-blur-[4px] transition-all duration-200 ease-in-out hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:border-indigo-600 dark:hover:border-indigo-500 hover:scale-110" id="nextBtn" aria-label="Next Slide">
                         <span class="material-symbols-outlined">arrow_forward_ios</span>
                     </button>
                 <?php endif; ?>
 
                 <div class="flex transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]" id="carouselTrack">
                     <?php
-                    $carouselPosts = (!empty($posts) && is_array($posts)) ? array_slice($posts, 0, 3) : [];
-                    if (!empty($carouselPosts)):
-                        foreach ($carouselPosts as $index => $post):
-                            $imgPath = $post['featured_image'] ?? '';
-                            if (!empty($imgPath) && strpos($imgPath, './') === 0) {
-                                $imgPath = substr($imgPath, 2);
-                            }
-                            
-                            $finalSrc = !empty($imgPath) && file_exists($imgPath) 
-                                ? htmlspecialchars($imgPath, ENT_QUOTES, 'UTF-8') 
-                                : 'https://picsum.photos/seed/' . urlencode($post['slug'] ?? 'default') . '/1200/500';
+                    if (!empty($carouselSlides)):
+                        foreach ($carouselSlides as $index => $slide):
+                            $post = $slide['post'];
+                            $finalSrc = $slide['src'];
                     ?>
-                            <div class="carousel-slide min-w-full box-border <?php echo $index === 0 ? 'active' : ''; ?>">
-                                <a href="post.php?slug=<?= urlencode($post['slug'] ?? '') ?>" class="group block w-full aspect-16/7 overflow-hidden bg-white dark:bg-slate-900" aria-label="Read <?= htmlspecialchars($post['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    <img src="<?= $finalSrc ?>" alt="<?= htmlspecialchars($post['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>" class="pure-carousel-img w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-[1.03]">
+                            <div class="carousel-slide min-w-full box-border overflow-hidden <?php echo $index === 0 ? 'active' : ''; ?>">
+                                <a href="post.php?slug=<?= urlencode($post['slug'] ?? '') ?>" class="group flex items-center justify-center w-full h-[290px] sm:h-[390px] md:h-[470px] lg:h-[520px] overflow-hidden bg-transparent" aria-label="Read <?= htmlspecialchars($post['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                    <img src="<?= $finalSrc ?>" alt="<?= htmlspecialchars($post['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>" class="pure-carousel-img max-w-full max-h-full h-full w-auto object-contain shadow-[0_12px_36px_rgba(0,0,0,0.38)] transition-transform duration-500 ease-in-out group-hover:scale-[1.02]">
                                 </a>
                             </div>
                     <?php 
@@ -117,9 +138,9 @@ try {
                     <?php endif; ?>
                 </div>
                 
-                <?php if (count($carouselPosts) > 1): ?>
-                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="carouselIndicators">
-                        <?php foreach ($carouselPosts as $index => $post): ?>
+                <?php if (count($carouselSlides) > 1): ?>
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="carouselIndicators">
+                        <?php foreach ($carouselSlides as $index => $slide): ?>
                             <button class="indicator-dot w-2.5 h-2.5 rounded-full bg-white/40 border-0 p-0 cursor-pointer transition-all duration-300 ease-in-out [&.active]:w-7 [&.active]:bg-amber-500 dark:[&.active]:bg-amber-400 <?php echo $index === 0 ? 'active' : ''; ?>" data-slide="<?= (int)$index ?>"></button>
                         <?php endforeach; ?>
                     </div>
@@ -205,7 +226,7 @@ try {
         </div>
     </div>
 
-    <script src="js/index.js"></script>
+    <script src="js/index.js?v=<?= @filemtime(__DIR__ . '/js/index.js') ?: '1' ?>"></script>
     
 </body>
 </html>

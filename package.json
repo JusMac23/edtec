@@ -1,9 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./css/tailwind-site.css -o ./public/assets/css/tailwind-site.css --minify && npx @tailwindcss/cli -i ./css/tailwind-auth.css -o ./public/assets/css/tailwind-auth.css --minify",
-    "watch:site-css": "npx @tailwindcss/cli -i ./css/tailwind-site.css -o ./public/assets/css/tailwind-site.css --watch",
-    "watch:auth-css": "npx @tailwindcss/cli -i ./css/tailwind-auth.css -o ./public/assets/css/tailwind-auth.css --watch"
+    "build:css": "npx @tailwindcss/cli -i ./css/tailwind-site.css -o ./public/assets/css/tailwind-site.css --minify",
+    "watch:site-css": "npx @tailwindcss/cli -i ./css/tailwind-site.css -o ./public/assets/css/tailwind-site.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

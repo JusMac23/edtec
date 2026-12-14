@@ -22,6 +22,8 @@ $justResubmitted = isset($_GET['resubmitted']) && $_GET['resubmitted'] === '1';
 
 $isAdminLoggedIn = isset($userId) && $userId && isset($currentUser) && (($currentUser['role'] ?? '') === 'administrator');
 $lookupError = '';
+$lookupErrorTitle = '';
+$lookupErrorField = '';
 $resubmitError = '';
 $enrollment = null;
 
@@ -31,9 +33,9 @@ try {
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'resubmit_requirements') {
         $postedCsrf = (string) ($_POST['csrf_token'] ?? '');
         if ($postedCsrf === '' || !hash_equals($csrfToken, $postedCsrf)) {
-            $resubmitError = 'Session expired. Please refresh the page and try again.';
+            $resubmitError = 'Your session expired. Please refresh the page and try again.';
         } elseif ($refParam === '') {
-            $resubmitError = 'Invalid enrollment reference number.';
+            $resubmitError = 'Invalid Enrollment Reference Number.';
         } else {
             $stmt = $pdo->prepare('SELECT * FROM student_enrollments WHERE reference_no = :ref LIMIT 1');
             $stmt->execute(['ref' => $refParam]);
@@ -99,7 +101,57 @@ try {
         }
     }
 
-    if ($refParam !== '') {
+    $isExplicitLookup = isset($_GET['lookup']) || isset($_GET['email']);
+
+    if ($isExplicitLookup) {
+        $foundByRef = null;
+        if ($refParam !== '') {
+            $stmt = $pdo->prepare('SELECT * FROM student_enrollments WHERE reference_no = :ref LIMIT 1');
+            $stmt->execute(['ref' => $refParam]);
+            $foundByRef = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        }
+
+        if ($foundByRef && $emailParam !== '' && strtolower($emailParam) === strtolower((string) $foundByRef['email'])) {
+            $enrollment = $foundByRef;
+            if (!isset($_SESSION['enrollment_access_refs']) || !is_array($_SESSION['enrollment_access_refs'])) {
+                $_SESSION['enrollment_access_refs'] = [];
+            }
+            $_SESSION['enrollment_access_refs'][$refParam] = strtolower((string) $foundByRef['email']);
+        } elseif ($foundByRef) {
+            $lookupErrorTitle = 'Invalid Email Address';
+            $lookupError = 'The Registered Email Address entered does not match this Enrollment Reference Number. Please check for typos and try again.';
+            $lookupErrorField = 'email';
+        } else {
+            $emailExists = false;
+            if ($emailParam !== '' && filter_var($emailParam, FILTER_VALIDATE_EMAIL)) {
+                $emailStmt = $pdo->prepare('SELECT 1 FROM student_enrollments WHERE LOWER(email) = LOWER(:email) LIMIT 1');
+                $emailStmt->execute(['email' => $emailParam]);
+                $emailExists = (bool) $emailStmt->fetchColumn();
+            }
+
+            if ($refParam === '' && $emailParam === '') {
+                $lookupErrorTitle = 'Missing Required Information';
+                $lookupError = 'Please enter both your Enrollment Reference Number and Registered Email Address.';
+                $lookupErrorField = 'both';
+            } elseif ($emailExists) {
+                $lookupErrorTitle = 'Invalid Enrollment Reference Number';
+                $lookupError = 'No enrollment application was found with that Enrollment Reference Number. Please verify your ENR code and try again.';
+                $lookupErrorField = 'ref';
+            } elseif ($refParam === '') {
+                $lookupErrorTitle = 'Invalid Enrollment Reference Number';
+                $lookupError = 'Please enter a valid Enrollment Reference Number (e.g., ENR-2026-A1B2C3).';
+                $lookupErrorField = 'ref';
+            } elseif ($emailParam === '' || !filter_var($emailParam, FILTER_VALIDATE_EMAIL)) {
+                $lookupErrorTitle = 'Invalid Email Address';
+                $lookupError = 'Please enter a valid Registered Email Address associated with your application.';
+                $lookupErrorField = 'email';
+            } else {
+                $lookupErrorTitle = 'No Matching Application Found';
+                $lookupError = 'Invalid Enrollment Reference Number and Registered Email Address. Please double-check both fields and try again.';
+                $lookupErrorField = 'both';
+            }
+        }
+    } elseif ($refParam !== '') {
         $stmt = $pdo->prepare('SELECT * FROM student_enrollments WHERE reference_no = :ref LIMIT 1');
         $stmt->execute(['ref' => $refParam]);
         $found = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -107,24 +159,24 @@ try {
         if ($found) {
             $sessionAuthorized = isset($_SESSION['enrollment_access_refs'][$refParam])
                 && strtolower((string) $_SESSION['enrollment_access_refs'][$refParam]) === strtolower((string) $found['email']);
-            $emailAuthorized = $emailParam !== '' && strtolower($emailParam) === strtolower((string) $found['email']);
 
-            if ($sessionAuthorized || $emailAuthorized || $isAdminLoggedIn) {
+            if ($sessionAuthorized || $isAdminLoggedIn) {
                 $enrollment = $found;
                 if (!isset($_SESSION['enrollment_access_refs']) || !is_array($_SESSION['enrollment_access_refs'])) {
                     $_SESSION['enrollment_access_refs'] = [];
                 }
                 $_SESSION['enrollment_access_refs'][$refParam] = strtolower((string) $found['email']);
-            } elseif ($emailParam !== '') {
-                $lookupError = 'The email address does not match that enrollment reference number.';
             }
-        } elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' || $emailParam !== '') {
-            $lookupError = 'No enrollment application was found with that reference number.';
+        } elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+            $lookupErrorTitle = 'Invalid Enrollment Reference Number';
+            $lookupError = 'No enrollment application was found with that Enrollment Reference Number.';
+            $lookupErrorField = 'ref';
         }
     }
 } catch (\Throwable $e) {
     error_log('Enrollment Status Error: ' . $e->getMessage());
-    $lookupError = 'Unable to retrieve enrollment records right now.';
+    $lookupErrorTitle = 'System Notice';
+    $lookupError = 'Unable to retrieve enrollment records right now. Please try again in a moment.';
 }
 ?>
 <!DOCTYPE html>
@@ -165,12 +217,45 @@ try {
     <?php
         $statusCardClasses = "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-white/9 rounded-[20px] p-8 shadow-[0_12px_30px_-6px_rgba(15,23,42,0.09)] dark:shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] relative overflow-hidden max-[768px]:p-[1.35rem]";
         $statusFieldLabel = "text-[0.84rem] font-semibold text-slate-900 dark:text-slate-50";
-        $statusFieldControl = "w-full py-[0.72rem] px-[0.95rem] border border-slate-300 dark:border-white/14 rounded-[11px] bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-inherit text-[0.92rem] box-border focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.22)]";
+        $statusFieldControl = "w-full py-[0.72rem] px-[0.95rem] border border-slate-300 dark:border-white/14 rounded-[11px] bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-inherit text-[0.92rem] box-border transition-[border-color,box-shadow] duration-200 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.22)]";
+        $statusFieldInvalid = "!border-red-500 dark:!border-red-400 focus:!border-red-500 focus:!shadow-[0_0_0_3px_rgba(239,68,68,0.22)]";
+        $refHasError = in_array($lookupErrorField, ['ref', 'both'], true);
+        $emailHasError = in_array($lookupErrorField, ['email', 'both'], true);
+        $toastNotification = null;
+        if ($lookupError !== '') {
+            $toastNotification = [
+                'type'    => 'error',
+                'icon'    => 'error',
+                'title'   => $lookupErrorTitle !== '' ? $lookupErrorTitle : 'Verification Failed',
+                'message' => $lookupError,
+            ];
+        } elseif ($resubmitError !== '') {
+            $toastNotification = [
+                'type'    => 'error',
+                'icon'    => 'error',
+                'title'   => 'Resubmission Failed',
+                'message' => $resubmitError,
+            ];
+        } elseif ($justSubmitted) {
+            $toastNotification = [
+                'type'    => 'success',
+                'icon'    => 'check_circle',
+                'title'   => 'Application Submitted',
+                'message' => 'Save your Enrollment Reference Number to track Registrar approval.',
+            ];
+        } elseif ($justResubmitted) {
+            $toastNotification = [
+                'type'    => 'success',
+                'icon'    => 'task_alt',
+                'title'   => 'Requirements Resubmitted',
+                'message' => 'Your updated documents are back in the Registrar review queue.',
+            ];
+        }
         $btnActionClasses = "h-[46px] px-[1.4rem] border-0 rounded-[11px] bg-linear-135 from-indigo-600 dark:from-indigo-500 to-indigo-500 text-white font-inherit text-[0.92rem] font-bold cursor-pointer inline-flex items-center justify-center gap-[0.45rem] no-underline transition-[transform,box-shadow] duration-200 ease-in-out hover:-translate-y-px hover:shadow-[0_8px_20px_-6px_rgba(79,70,229,0.5)]";
         $btnOutlineClasses = "h-11 px-5 border border-slate-200/90 dark:border-white/9 rounded-[11px] bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-50 font-inherit text-[0.9rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-[0.45rem] no-underline";
         $bannerBase = "py-4 px-5 rounded-[14px] font-semibold text-[0.92rem] flex items-start gap-3 leading-normal";
-        $bannerSuccess = "$bannerBase bg-emerald-500/12 border border-emerald-500/35 text-emerald-600 dark:text-emerald-300";
-        $bannerError = "$bannerBase bg-red-500/12 border border-red-500/35 text-red-600 dark:text-red-300";
+        $bannerSuccess = "$bannerBase bg-emerald-500/12 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300";
+        $bannerError = "$bannerBase bg-red-500/12 border border-red-500/35 text-red-700 dark:text-red-300";
         $bannerWarning = "$bannerBase bg-amber-500/12 border border-amber-500/35 text-amber-700 dark:text-amber-300";
         $detailBoxClasses = "p-[0.9rem_1rem] rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/90 dark:border-white/9 print:!p-[2mm] print:!rounded-[2mm] print:!bg-slate-50 print:!text-slate-900 print:!border-slate-300 [&_span]:block [&_span]:text-[0.74rem] [&_span]:font-bold [&_span]:uppercase [&_span]:tracking-[0.06em] [&_span]:text-slate-500 dark:[&_span]:text-slate-400 [&_span]:mb-1 print:[&_span]:!mb-[0.75mm] print:[&_span]:!text-[6.2pt] print:[&_span]:!tracking-[0.03em] print:[&_span]:!text-slate-900 [&_strong]:text-[0.95rem] [&_strong]:text-slate-900 dark:[&_strong]:text-slate-50 [&_strong]:break-words print:[&_strong]:!text-[7.4pt] print:[&_strong]:!leading-[1.25] print:[&_strong]:!text-slate-900";
     ?>
@@ -178,19 +263,21 @@ try {
     <main class="flex-1 max-w-[980px] w-full mx-auto pt-10 px-6 pb-[4.5rem] box-border flex flex-col gap-8 print:!block print:!w-[194mm] print:!max-w-[194mm] print:!m-0 print:!p-0">
 
         <?php if ($justSubmitted): ?>
-            <div class="<?= $bannerSuccess ?> print:hidden">
-                <span class="material-symbols-outlined">check_circle</span>
+            <div class="<?= $bannerSuccess ?> print:hidden" role="status">
+                <span class="material-symbols-outlined shrink-0 mt-0.5">check_circle</span>
                 <div>
-                    <strong>Application Submitted Successfully!</strong> Save your Reference Number below to track Registrar approval and print your payment receipt once approved.
+                    <div class="font-extrabold">Application Submitted Successfully!</div>
+                    <p class="mt-0.5 mb-0 text-[0.88rem] font-medium opacity-90">Save your Reference Number below to track Registrar approval and print your payment receipt once approved.</p>
                 </div>
             </div>
         <?php endif; ?>
 
         <?php if ($justResubmitted): ?>
-            <div class="<?= $bannerSuccess ?> print:hidden">
-                <span class="material-symbols-outlined">task_alt</span>
+            <div class="<?= $bannerSuccess ?> print:hidden" role="status">
+                <span class="material-symbols-outlined shrink-0 mt-0.5">task_alt</span>
                 <div>
-                    <strong>Requirements Updated!</strong> Your updated documents/notes have been resubmitted and returned to the Registrar queue for review.
+                    <div class="font-extrabold">Requirements Updated!</div>
+                    <p class="mt-0.5 mb-0 text-[0.88rem] font-medium opacity-90">Your updated documents and notes have been resubmitted and returned to the Registrar queue for review.</p>
                 </div>
             </div>
         <?php endif; ?>
@@ -198,27 +285,63 @@ try {
         <!-- Lookup Form -->
         <section class="<?= $statusCardClasses ?> print:hidden" data-spotlight>
             <h2 class="mt-0 mb-4 text-[1.15rem] font-extrabold">Look Up Your Application</h2>
-            <form action="enroll-status.php" method="GET" class="grid grid-cols-[1fr_1.2fr_auto] gap-4 items-end max-[768px]:grid-cols-1">
+            <form id="enrollmentLookupForm" action="enroll-status.php" method="GET" novalidate class="grid grid-cols-[1fr_1.2fr_auto] gap-4 items-end max-[768px]:grid-cols-1">
+                <input type="hidden" name="lookup" value="1">
                 <div class="flex flex-col gap-[0.45rem]">
                     <label for="lookup_ref" class="<?= $statusFieldLabel ?>">Enrollment Reference No.</label>
-                    <input type="text" id="lookup_ref" name="ref" class="<?= $statusFieldControl ?>" required placeholder="e.g., ENR-2026-A1B2C3" value="<?= htmlspecialchars($refParam, ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="text" id="lookup_ref" name="ref" class="<?= $statusFieldControl ?><?= $refHasError ? ' ' . $statusFieldInvalid : '' ?>" required placeholder="e.g., ENR-2026-A1B2C3" aria-invalid="<?= $refHasError ? 'true' : 'false' ?>" value="<?= htmlspecialchars($refParam, ENT_QUOTES, 'UTF-8') ?>">
                 </div>
                 <div class="flex flex-col gap-[0.45rem]">
                     <label for="lookup_email" class="<?= $statusFieldLabel ?>">Registered Email Address</label>
-                    <input type="email" id="lookup_email" name="email" class="<?= $statusFieldControl ?>" <?= $isAdminLoggedIn ? '' : 'required' ?> placeholder="student@example.com" value="<?= htmlspecialchars($emailParam !== '' ? $emailParam : (string) ($enrollment['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="email" id="lookup_email" name="email" class="<?= $statusFieldControl ?><?= $emailHasError ? ' ' . $statusFieldInvalid : '' ?>" required placeholder="student@example.com" aria-invalid="<?= $emailHasError ? 'true' : 'false' ?>" value="<?= htmlspecialchars($emailParam !== '' ? $emailParam : (string) ($enrollment['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 </div>
                 <button type="submit" class="<?= $btnActionClasses ?>">
                     <span class="material-symbols-outlined text-[19px]">search</span>
                     Check Status
                 </button>
             </form>
-            <?php if ($lookupError !== ''): ?>
-                <div class="<?= $bannerError ?> mt-4">
-                    <span class="material-symbols-outlined">error</span>
-                    <div><?= htmlspecialchars($lookupError, ENT_QUOTES, 'UTF-8') ?></div>
+            <div id="lookupInlineAlert" class="<?= $bannerError ?> mt-4 items-center justify-between border-l-4 border-l-red-500 dark:border-l-red-400<?= $lookupError === '' ? ' hidden' : '' ?>" role="alert" aria-live="assertive">
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined shrink-0 mt-0.5 text-red-600 dark:text-red-400">error</span>
+                    <div>
+                        <div id="lookupInlineAlertTitle" class="font-extrabold text-[0.94rem]"><?= htmlspecialchars($lookupErrorTitle !== '' ? $lookupErrorTitle : 'Verification Failed', ENT_QUOTES, 'UTF-8') ?></div>
+                        <p id="lookupInlineAlertMsg" class="mt-0.5 mb-0 text-[0.86rem] font-medium opacity-95"><?= htmlspecialchars($lookupError, ENT_QUOTES, 'UTF-8') ?></p>
+                    </div>
+                </div>
+                <button type="button" id="lookupInlineDismissBtn" aria-label="Dismiss alert" class="shrink-0 bg-transparent border-0 text-current opacity-65 hover:opacity-100 cursor-pointer p-1 rounded-md inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined !text-[18px]">close</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Unified Floating Notification Stack -->
+        <div id="statusToastStack" class="fixed top-24 right-6 max-[640px]:right-4 max-[640px]:left-4 w-[min(420px,calc(100vw-2rem))] z-[9999] flex flex-col gap-3 pointer-events-none print:hidden" aria-live="polite" aria-atomic="true">
+            <?php if ($toastNotification):
+                $isSuccessToast = ($toastNotification['type'] === 'success');
+                $toastAccentClasses = $isSuccessToast
+                    ? 'border-l-emerald-500 bg-white dark:bg-slate-900 border-emerald-200 dark:border-emerald-500/35 text-slate-900 dark:text-slate-50'
+                    : 'border-l-red-500 bg-white dark:bg-slate-900 border-red-200 dark:border-red-500/40 text-slate-900 dark:text-slate-50';
+                $toastIconBoxClasses = $isSuccessToast
+                    ? 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'
+                    : 'bg-red-500/12 text-red-600 dark:text-red-400';
+                $toastTitleClasses = $isSuccessToast
+                    ? 'text-emerald-700 dark:text-emerald-300'
+                    : 'text-red-700 dark:text-red-300';
+            ?>
+                <div class="status-toast-item pointer-events-auto border border-l-4 rounded-2xl p-4 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.22)] dark:shadow-[0_14px_30px_-8px_rgba(0,0,0,0.65)] flex items-start gap-3 animate-flash-in transition-all duration-300 <?= $toastAccentClasses ?>" role="<?= $isSuccessToast ? 'status' : 'alert' ?>">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 <?= $toastIconBoxClasses ?>">
+                        <span class="material-symbols-outlined !text-[20px]"><?= htmlspecialchars($toastNotification['icon'], ENT_QUOTES, 'UTF-8') ?></span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold text-sm leading-tight <?= $toastTitleClasses ?>"><?= htmlspecialchars($toastNotification['title'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <p class="mt-1 mb-0 text-[0.82rem] font-medium text-slate-600 dark:text-slate-300 leading-snug"><?= htmlspecialchars($toastNotification['message'], ENT_QUOTES, 'UTF-8') ?></p>
+                    </div>
+                    <button type="button" data-toast-dismiss aria-label="Dismiss notification" class="shrink-0 bg-transparent border-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 cursor-pointer p-1 rounded-md inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined !text-[18px]">close</span>
+                    </button>
                 </div>
             <?php endif; ?>
-        </section>
+        </div>
 
         <?php if ($enrollment): ?>
             <?php
@@ -486,5 +609,146 @@ try {
 
     <?php include 'footer.php'; ?>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('enrollmentLookupForm');
+            const refInput = document.getElementById('lookup_ref');
+            const emailInput = document.getElementById('lookup_email');
+            const inlineAlert = document.getElementById('lookupInlineAlert');
+            const inlineTitle = document.getElementById('lookupInlineAlertTitle');
+            const inlineMsg = document.getElementById('lookupInlineAlertMsg');
+            const inlineDismissBtn = document.getElementById('lookupInlineDismissBtn');
+            const toastStack = document.getElementById('statusToastStack');
+            const invalidFieldClasses = ['!border-red-500', 'dark:!border-red-400', 'focus:!border-red-500', 'focus:!shadow-[0_0_0_3px_rgba(239,68,68,0.22)]'];
+
+            const scheduleDismiss = (toastEl) => {
+                if (!toastEl) return;
+                let timerId = null;
+
+                const dismiss = () => {
+                    toastEl.classList.add('opacity-0', 'translate-x-2');
+                    window.setTimeout(() => toastEl.remove(), 280);
+                };
+
+                const startTimer = () => {
+                    timerId = window.setTimeout(dismiss, 5500);
+                };
+
+                toastEl.querySelector('[data-toast-dismiss]')?.addEventListener('click', () => {
+                    if (timerId) window.clearTimeout(timerId);
+                    dismiss();
+                });
+
+                toastEl.addEventListener('mouseenter', () => {
+                    if (timerId) window.clearTimeout(timerId);
+                });
+                toastEl.addEventListener('mouseleave', startTimer);
+                startTimer();
+            };
+
+            document.querySelectorAll('#statusToastStack .status-toast-item').forEach(scheduleDismiss);
+
+            const showClientAlert = (title, message, invalidField) => {
+                if (inlineTitle) inlineTitle.textContent = title;
+                if (inlineMsg) inlineMsg.textContent = message;
+                if (inlineAlert) inlineAlert.classList.remove('hidden');
+
+                [refInput, emailInput].forEach((input) => {
+                    if (!input) return;
+                    input.classList.remove(...invalidFieldClasses);
+                    input.setAttribute('aria-invalid', 'false');
+                });
+
+                const applyInvalid = (input) => {
+                    if (!input) return;
+                    input.classList.add(...invalidFieldClasses);
+                    input.setAttribute('aria-invalid', 'true');
+                };
+
+                if (invalidField === 'ref' || invalidField === 'both') applyInvalid(refInput);
+                if (invalidField === 'email' || invalidField === 'both') applyInvalid(emailInput);
+
+                if (invalidField === 'email') {
+                    emailInput?.focus();
+                } else {
+                    refInput?.focus();
+                }
+
+                if (toastStack) {
+                    toastStack.querySelectorAll('.status-toast-item[data-dynamic-toast]').forEach((el) => el.remove());
+                    const toast = document.createElement('div');
+                    toast.dataset.dynamicToast = '1';
+                    toast.className = 'status-toast-item pointer-events-auto border border-l-4 border-l-red-500 bg-white dark:bg-slate-900 border-red-200 dark:border-red-500/40 text-slate-900 dark:text-slate-50 rounded-2xl p-4 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.22)] dark:shadow-[0_14px_30px_-8px_rgba(0,0,0,0.65)] flex items-start gap-3 animate-flash-in transition-all duration-300';
+                    toast.setAttribute('role', 'alert');
+
+                    const iconWrap = document.createElement('div');
+                    iconWrap.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-red-500/12 text-red-600 dark:text-red-400';
+                    iconWrap.innerHTML = '<span class="material-symbols-outlined !text-[20px]">error</span>';
+
+                    const body = document.createElement('div');
+                    body.className = 'min-w-0 flex-1';
+                    const titleEl = document.createElement('div');
+                    titleEl.className = 'font-bold text-sm leading-tight text-red-700 dark:text-red-300';
+                    titleEl.textContent = title;
+                    const msgEl = document.createElement('p');
+                    msgEl.className = 'mt-1 mb-0 text-[0.82rem] font-medium text-slate-600 dark:text-slate-300 leading-snug';
+                    msgEl.textContent = message;
+                    body.appendChild(titleEl);
+                    body.appendChild(msgEl);
+
+                    const closeBtn = document.createElement('button');
+                    closeBtn.type = 'button';
+                    closeBtn.setAttribute('data-toast-dismiss', '');
+                    closeBtn.setAttribute('aria-label', 'Dismiss notification');
+                    closeBtn.className = 'shrink-0 bg-transparent border-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 cursor-pointer p-1 rounded-md inline-flex items-center justify-center';
+                    closeBtn.innerHTML = '<span class="material-symbols-outlined !text-[18px]">close</span>';
+
+                    toast.appendChild(iconWrap);
+                    toast.appendChild(body);
+                    toast.appendChild(closeBtn);
+                    toastStack.appendChild(toast);
+                    scheduleDismiss(toast);
+                }
+            };
+
+            if (inlineDismissBtn && inlineAlert) {
+                inlineDismissBtn.addEventListener('click', () => {
+                    inlineAlert.classList.add('hidden');
+                });
+            }
+
+            [refInput, emailInput].forEach((input) => {
+                input?.addEventListener('input', () => {
+                    input.classList.remove(...invalidFieldClasses);
+                    input.setAttribute('aria-invalid', 'false');
+                });
+            });
+
+            <?php if ($lookupErrorField === 'email'): ?>
+                emailInput?.focus();
+            <?php elseif ($lookupErrorField === 'ref' || $lookupErrorField === 'both'): ?>
+                refInput?.focus();
+            <?php endif; ?>
+
+            if (form && refInput && emailInput) {
+                form.addEventListener('submit', (e) => {
+                    const refVal = refInput.value.trim();
+                    const emailVal = emailInput.value.trim();
+                    const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+                    if (!refVal && !emailVal) {
+                        e.preventDefault();
+                        showClientAlert('Missing Required Information', 'Please enter both your Enrollment Reference Number and Registered Email Address.', 'both');
+                    } else if (!refVal) {
+                        e.preventDefault();
+                        showClientAlert('Invalid Enrollment Reference Number', 'Please enter your Enrollment Reference Number before checking status.', 'ref');
+                    } else if (!emailVal || !emailLooksValid) {
+                        e.preventDefault();
+                        showClientAlert('Invalid Email Address', 'Please enter a valid Registered Email Address associated with your enrollment.', 'email');
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>

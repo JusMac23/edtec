@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const slides = Array.from(track.children);
     const indicators = indicatorsContainer ? Array.from(indicatorsContainer.children) : [];
+    const backdropImgs = Array.from(document.querySelectorAll('#heroCarouselBackdrop .hero-backdrop-img'));
     
     let currentIndex = 0;
     const slideIntervalTime = 5000;
@@ -20,10 +21,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
         slides[targetIndex].classList.add('active');
         if (indicators.length) indicators[targetIndex].classList.add('active');
+
+        const activeSlideImg = slides[targetIndex]?.querySelector('.pure-carousel-img');
+        const activeSrc = activeSlideImg ? (activeSlideImg.getAttribute('src') || activeSlideImg.currentSrc) : '';
+
+        backdropImgs.forEach((backdropImg, idx) => {
+            if (idx === targetIndex) {
+                if (activeSrc && backdropImg.getAttribute('src') !== activeSrc) {
+                    backdropImg.setAttribute('src', activeSrc);
+                }
+                backdropImg.classList.add('active');
+            } else {
+                backdropImg.classList.remove('active');
+            }
+        });
         
         track.style.transform = `translateX(-${targetIndex * 100}%)`;
         currentIndex = targetIndex;
     };
+
+    updateCarousel(0);
 
     const startAutoSlide = () => {
         if (slides.length <= 1) return;
