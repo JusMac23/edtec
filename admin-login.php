@@ -261,13 +261,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <!-- ═══ BRANDED HEADER ═══ -->
         <div class="text-center mb-8">
-            <div class="inline-flex items-center justify-center w-16 h-16 max-[520px]:w-14 max-[520px]:h-14 rounded-[18px] max-[520px]:rounded-2xl bg-linear-135 from-orange-600 to-amber-500 dark:from-amber-400 dark:to-amber-500 shadow-[0_8px_24px_rgba(234,88,12,0.28)] dark:shadow-[0_8px_24px_rgba(251,191,36,0.28)] mb-5 animate-auth-icon [&_svg]:w-7 [&_svg]:h-7 max-[520px]:[&_svg]:w-6 max-[520px]:[&_svg]:h-6 [&_svg]:text-white [&_svg]:stroke-white" aria-hidden="true">
-                <!-- Shield icon — conveys security -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
+            <div class="inline-flex items-center justify-center w-16 h-16 max-[520px]:w-14 max-[520px]:h-14 rounded-[18px] max-[520px]:rounded-2xl bg-white p-1 shadow-[0_8px_24px_rgba(234,88,12,0.28)] dark:shadow-[0_8px_24px_rgba(251,191,36,0.28)] mb-5 animate-auth-icon overflow-hidden">
+                <img src="public/assets/edtec-logo.jpg" alt="EDTEC Academy Logo" class="w-full h-full object-contain rounded-[14px]">
             </div>
-            <h1 class="text-[1.625rem] max-[520px]:text-[1.375rem] text-slate-900 dark:text-slate-50 font-extrabold text-center mb-1.5 tracking-[-0.035em] leading-[1.2]">Admin Panel</h1>
+            <h1 class="text-[1.625rem] max-[520px]:text-[1.375rem] text-slate-900 dark:text-slate-50 font-extrabold text-center mb-1.5 tracking-[-0.035em] leading-[1.2]">ExpertDev and TechEd Channels (EDTEC) Academy Inc.</h1>
             <p class="text-center text-slate-500 dark:text-slate-300 text-[0.9rem] mb-0 leading-[1.5] font-normal">Sign in to access the Control Panel</p>
         </div>
 
