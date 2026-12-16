@@ -279,3 +279,64 @@ foreach (['Globe' => $footerContact['org_contact_number_globe'], 'Smart' => $foo
         </div>
     </div>
 </footer>
+
+<?php if (empty($_SESSION['user_id']) && empty($userId) && !isset($_COOKIE['edtec_cookie_consent'])): ?>
+    <div id="edtecCookieBanner" class="hidden fixed bottom-0 inset-x-0 w-full z-[9998] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-white/12 py-6 px-6 shadow-[0_-12px_35px_-8px_rgba(15,23,42,0.22)] dark:shadow-[0_-12px_35px_-8px_rgba(0,0,0,0.75)] transition-all duration-300 print:hidden" role="dialog" aria-live="polite" aria-labelledby="cookieConsentTitle">
+        <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+            <div class="inline-flex items-center justify-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/12 dark:bg-amber-400/15 text-amber-600 dark:text-amber-400 inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined !text-[24px]">cookie</span>
+                </span>
+                <h3 id="cookieConsentTitle" class="m-0 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-50 leading-snug">We Value Your Privacy</h3>
+            </div>
+            <p class="mt-2.5 mb-0 text-[0.95rem] sm:text-base leading-[1.6] text-slate-600 dark:text-slate-300 max-w-3xl">
+                This website uses cookies to enhance your browsing experience, analyze website traffic, and improve our services. You may accept all cookies or manage your preferences.
+            </p>
+            <div class="mt-5 flex items-center justify-center gap-3 flex-wrap w-full">
+                <button type="button" id="cookieAcceptAllBtn" class="min-w-[150px] py-2.5 px-7 rounded-xl border-0 bg-indigo-600 dark:bg-indigo-500 text-white font-sans text-sm font-bold cursor-pointer transition-all duration-200 hover:bg-indigo-700 dark:hover:bg-indigo-400 hover:-translate-y-px shadow-[0_4px_12px_rgba(79,70,229,0.28)]">
+                    Accept All
+                </button>
+                <button type="button" id="cookieRejectAllBtn" class="min-w-[150px] py-2.5 px-7 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-sans text-sm font-bold cursor-pointer transition-all duration-200 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    Reject All
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var banner = document.getElementById('edtecCookieBanner');
+            if (!banner) return;
+
+            var stored = null;
+            try {
+                stored = localStorage.getItem('edtec_cookie_consent');
+            } catch (e) {}
+
+            if (!stored && document.cookie.indexOf('edtec_cookie_consent=') === -1) {
+                banner.classList.remove('hidden');
+                banner.classList.add('animate-flash-in');
+            } else {
+                banner.remove();
+                return;
+            }
+
+            var saveConsent = function (choice) {
+                try {
+                    localStorage.setItem('edtec_cookie_consent', choice);
+                } catch (e) {}
+                document.cookie = 'edtec_cookie_consent=' + encodeURIComponent(choice) + '; max-age=15552000; path=/; SameSite=Lax';
+                banner.classList.add('opacity-0', 'translate-y-2');
+                window.setTimeout(function () {
+                    banner.remove();
+                }, 260);
+            };
+
+            document.getElementById('cookieAcceptAllBtn')?.addEventListener('click', function () {
+                saveConsent('accepted');
+            });
+            document.getElementById('cookieRejectAllBtn')?.addEventListener('click', function () {
+                saveConsent('rejected');
+            });
+        })();
+    </script>
+<?php endif; ?>
